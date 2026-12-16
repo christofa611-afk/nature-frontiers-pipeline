@@ -37,7 +37,7 @@ if not user and "KAGGLE_API_TOKEN" in out:
         api.authenticate()
         user = (api.get_config_value("username") or "").strip()
     except Exception as e:  # noqa: BLE001
-        print(f"Could not look up Kaggle username from token: {type(e).__name__}")
+        print(f"Could not look up Kaggle username from token: {type(e).__name__}: {str(e)[:120]}")
 
 if user and key:
     (home / "kaggle.json").write_text(json.dumps({"username": user, "key": key}))

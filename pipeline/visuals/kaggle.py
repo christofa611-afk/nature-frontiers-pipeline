@@ -60,18 +60,40 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
         if "complete" in status:
             break
         if "error" in status or "cancel" in status:
+            _show_log(user, slug, job)
+            _cleanup(user, slug)
             raise RuntimeError(f"Kaggle {kind} worker failed: {status}")
     else:
+        _cleanup(user, slug)
         raise TimeoutError(f"Kaggle {kind} worker did not finish in time")
     out = job / "out"
     _kaggle("kernels", "output", f"{user}/{slug}-run", "-p", str(out))
     for z in out.glob("*.zip"):
         zipfile.ZipFile(z).extractall(out)
+    _cleanup(user, slug)
+    return out
+
+
+def _cleanup(user: str, slug: str) -> None:
     try:   # don't leave the owner's voice sample sitting in a dataset
         _kaggle("datasets", "delete", f"{user}/{slug}", "-y")
     except subprocess.CalledProcessError:
         pass
-    return out
+
+
+def _show_log(user: str, slug: str, job: Path) -> None:
+    """Prints the tail of the Kaggle kernel log so failures can be diagnosed from the Actions log."""
+    d = job / "errlog"
+    try:
+        subprocess.run(["kaggle", "kernels", "output", f"{user}/{slug}-run", "-p", str(d)], capture_output=True, timeout=300)
+        for f in d.glob("*.log"):
+            try:
+                text = "".join(e.get("data", "") for e in json.loads(f.read_text()))
+            except Exception:  # noqa: BLE001
+                text = f.read_text()
+            print(f"---- Kaggle log tail ({f.name}) ----\n{text[-6000:]}\n----", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"could not fetch Kaggle log: {exc}", flush=True)
 
 
 def generate(shots: list[dict], outdir: Path) -> None:

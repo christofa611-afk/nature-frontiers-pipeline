@@ -13,9 +13,9 @@ on the first run (see docs/SETUP.md, "First GPU run").
 import glob
 import json
 import os
+import subprocess
+import sys
 import time
-
-import torch
 
 T0 = time.time()
 BUDGET_S = float(os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
@@ -23,6 +23,11 @@ MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 24))
 OUT = "/kaggle/working"
 IN = os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
 job = json.load(open(f"{IN}/job.json"))
+if job["kind"] in ("voice", "vc"):
+    # Install BEFORE torch is imported: chatterbox pins its own torch/numpy versions.
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], capture_output=True, text=True)
+    print("pip chatterbox-tts:", r.returncode, r.stderr[-1500:], flush=True)
+import torch  # noqa: E402
 items = job["items"]
 manifest = {}
 
@@ -73,13 +78,15 @@ EXAGGERATION = {"hushed": 0.35, "matter-of-fact": 0.45, "warm": 0.5, "awe": 0.6,
 
 
 def voice():
-    os.system("pip install -q chatterbox-tts")
     import torchaudio as ta
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
     ref = f"{IN}/voice_reference.wav"
-    model = ChatterboxMultilingualTTS.from_pretrained(device="cuda", t3_model="v3")
-    for it in items:   # {id, text, lang, delivery}
+    model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
+    print(f"voice model loaded in {(time.time() - T0) / 60:.1f} min; {len(items)} lines", flush=True)
+    for n, it in enumerate(items):   # {id, text, lang, delivery}
+        if n % 20 == 0:
+            print(f"  line {n}/{len(items)} at {(time.time() - T0) / 60:.1f} min", flush=True)
         ex = EXAGGERATION.get(it.get("delivery", ""), 0.5)
         wav = model.generate(it["text"], language_id=it.get("lang", "en"), audio_prompt_path=ref,
                              exaggeration=ex, cfg_weight=0.4 if ex > 0.6 else 0.5)
@@ -89,7 +96,6 @@ def voice():
 
 def vc():
     """Voice conversion: keeps the neutral read's accent and timing, swaps in the owner's voice tone."""
-    os.system("pip install -q chatterbox-tts")
     import torchaudio as ta
     from chatterbox.vc import ChatterboxVC
 

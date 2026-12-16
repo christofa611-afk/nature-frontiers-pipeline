@@ -37,6 +37,11 @@ def produce(args) -> int:
 
     # 1. Script (with repair loop against the gates)
     script_path = ep.build / "script.json"
+    passed_copy = ep.state / "script_passed.json"
+    if not script_path.exists() and passed_copy.exists() and not args.redo:
+        script_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(passed_copy, script_path)
+        print("  re-using the script that passed all gates in an earlier run", flush=True)
     if script_path.exists() and not args.redo:
         script = json.loads(script_path.read_text())
     else:
@@ -48,6 +53,9 @@ def produce(args) -> int:
         ep.state.mkdir(parents=True, exist_ok=True)
         shutil.copy(script_path, ep.state / "script_failed.json")  # kept for diagnosis; next run writes afresh
         return 2
+
+    ep.state.mkdir(parents=True, exist_ok=True)
+    shutil.copy(script_path, passed_copy)  # survives a later failure (state/ is committed)
 
     # 2. Narration in the owner's voice -> real timings
     try:

@@ -27,6 +27,10 @@ if job["kind"] in ("voice", "vc"):
     # Install BEFORE torch is imported: chatterbox pins its own torch/numpy versions.
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], capture_output=True, text=True)
     print("pip chatterbox-tts:", r.returncode, r.stderr[-1500:], flush=True)
+    # chatterbox pins torch 2.6; Kaggle's torchvision is built for a newer torch and breaks transformers imports.
+    # Chatterbox doesn't use torchvision, so remove it (transformers then skips its vision helpers).
+    r = subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision"], capture_output=True, text=True)
+    print("pip uninstall torchvision:", r.returncode, flush=True)
 import torch  # noqa: E402
 items = job["items"]
 manifest = {}

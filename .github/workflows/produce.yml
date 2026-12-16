@@ -9,13 +9,15 @@ on:
       episode: {description: "Episode id to (re)build (blank = next in backlog)", required: false}
       redo: {description: "Rewrite the script", type: boolean, default: false}
   push:
-    paths: ["voice/inbox/**"]          # record mode: resumes when you upload your recording
+    paths: ["voice/inbox/*/**"]        # record mode: resumes when you upload your recording
 permissions:
   contents: write
   issues: write
 concurrency: {group: produce, cancel-in-progress: false}
 jobs:
   produce:
+    # Never run before setup: needs the LLM + Kaggle secrets (see docs/SETUP.md)
+    if: vars.NF_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -25,7 +27,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt faster-whisper
       - uses: actions/cache@v4
-        with: {path: assets/cache, key: sound-${{ github.run_id }}, restore-keys: sound-}
+        with:
+          path: assets/cache
+          key: sound-${{ github.run_id }}
+          restore-keys: sound-
       - name: Episode id from uploaded recording
         id: ep
         run: |

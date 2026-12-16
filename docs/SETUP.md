@@ -12,7 +12,7 @@ Everything below uses free accounts. Keep the repository **private** (it holds y
 | `YT_REFRESH_TOKEN` | on your own computer: `pip install -r requirements.txt && python -m pipeline.cli auth --client-secrets client_secret.json` |
 | `PEXELS_API_KEY` (optional) | pexels.com/api, only if you add `pexels` to `providers.stock` |
 
-Variable (not secret) `NF_VOICE_MODE`: `clone` (default) or `record`.
+Variables (not secrets): `NF_ENABLED=true` turns on scheduled production once your secrets are in; `NF_VOICE_MODE`: `clone` (default) or `record`.
 
 ## 2. Your voice
 - **Clone** (default): put 2–3 minutes of clean speech as `assets/voice/reference.wav` (quiet room,

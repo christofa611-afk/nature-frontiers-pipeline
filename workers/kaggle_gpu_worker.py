@@ -1,0 +1,91 @@
+"""Kaggle GPU worker. Reads job.json from the attached private dataset and runs one of:
+
+  kind = "visuals"  FLUX.1-schnell stills + Wan 2.1 T2V-1.3B clips (both Apache-2.0)
+  kind = "voice"    Chatterbox (MIT) narration cloned from the owner's reference recording
+                    (voice_reference.wav in the dataset), English + dub languages,
+                    expressiveness driven by each beat's delivery cue
+
+Pushed and polled by pipeline/visuals/kaggle.py.
+NOT TESTED ON A REAL GPU from the build environment. Expect to tune batch sizes / offloading
+on the first run (see docs/SETUP.md, "First GPU run").
+"""
+import glob
+import json
+import os
+import time
+
+import torch
+
+T0 = time.time()
+BUDGET_S = float(os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
+MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 24))
+OUT = "/kaggle/working"
+IN = os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
+job = json.load(open(f"{IN}/job.json"))
+items = job["items"]
+manifest = {}
+
+
+def left():
+    return BUDGET_S - (time.time() - T0)
+
+
+def visuals():
+    os.system("pip install -q -U diffusers transformers accelerate sentencepiece imageio imageio-ffmpeg ftfy")
+    videos = [s for s in items if s["kind"] == "video"][:MAX_VIDEO]
+    if videos:
+        from diffusers import AutoencoderKLWan, WanPipeline
+        from diffusers.utils import export_to_video
+
+        mid = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+        vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
+        pipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
+        pipe.enable_model_cpu_offload()
+        per_clip = None
+        for s in videos:
+            if per_clip and left() < per_clip * 1.5 + 3600:   # keep an hour for stills
+                break
+            t = time.time()
+            frames = pipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
+                          num_frames=81, guidance_scale=5.0, num_inference_steps=30).frames[0]
+            export_to_video(frames, f"{OUT}/{s['id']}.mp4", fps=16)
+            manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B"}
+            per_clip = time.time() - t
+        del pipe
+        torch.cuda.empty_cache()
+
+    from diffusers import FluxPipeline
+
+    pipe = FluxPipeline.from_pretrained("black-forest-labs/FLUX.1-schnell", torch_dtype=torch.float16)
+    pipe.enable_model_cpu_offload()
+    for s in items:
+        if s["id"] in manifest or left() < 600:
+            continue
+        img = pipe(s["prompt"][:700], height=768, width=1344, guidance_scale=0.0, num_inference_steps=4,
+                   max_sequence_length=256,
+                   generator=torch.Generator("cpu").manual_seed(hash(s["id"]) & 0xFFFF)).images[0]
+        img.save(f"{OUT}/{s['id']}.png")
+        manifest[s["id"]] = {"model": "FLUX.1-schnell"}
+
+
+EXAGGERATION = {"hushed": 0.35, "matter-of-fact": 0.45, "warm": 0.5, "awe": 0.6, "tense": 0.65, "urgent": 0.8}
+
+
+def voice():
+    os.system("pip install -q chatterbox-tts")
+    import torchaudio as ta
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+    ref = f"{IN}/voice_reference.wav"
+    model = ChatterboxMultilingualTTS.from_pretrained(device="cuda", t3_model="v3")
+    for it in items:   # {id, text, lang, delivery}
+        ex = EXAGGERATION.get(it.get("delivery", ""), 0.5)
+        wav = model.generate(it["text"], language_id=it.get("lang", "en"), audio_prompt_path=ref,
+                             exaggeration=ex, cfg_weight=0.4 if ex > 0.6 else 0.5)
+        ta.save(f"{OUT}/{it['id']}.wav", wav, model.sr)
+        manifest[it["id"]] = {"model": "chatterbox-multilingual-v3", "exaggeration": ex}
+
+
+{"visuals": visuals, "voice": voice}[job["kind"]]()
+json.dump(manifest, open(f"{OUT}/manifest.json", "w"))
+print(f"done: {len(manifest)}/{len(items)} items in {(time.time() - T0) / 60:.0f} min")

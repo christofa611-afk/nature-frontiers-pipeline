@@ -1,0 +1,90 @@
+"""Runs GPU jobs on Kaggle's free GPU quota (about 30 GPU-hours a week).
+
+GitHub-hosted runners have no GPU, so the pipeline ships a job (visuals or voice) to a Kaggle
+notebook (workers/kaggle_gpu_worker.py), waits for it, and downloads the results.
+
+Env: KAGGLE_USERNAME, KAGGLE_KEY (from kaggle.com > Settings > API).
+Kaggle's free tier is a shared, best-effort resource: sessions are capped (~9-12 h), queues happen,
+and the weekly quota is not enough for 26-30 minutes of AI video a week. The planner therefore
+only asks for video on hero shots and uses stills with camera moves elsewhere.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import time
+import zipfile
+from pathlib import Path
+
+from .. import config
+
+WORKER = config.ROOT / "workers" / "kaggle_gpu_worker.py"
+
+
+def _kaggle(*args: str) -> str:
+    return subprocess.run(["kaggle", *args], check=True, capture_output=True, text=True).stdout
+
+
+def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] = (), timeout_hours: float = 8.0) -> Path:
+    """Uploads job.json (+ extra files) as a private dataset, runs the worker, returns the output folder."""
+    user = os.environ["KAGGLE_USERNAME"]
+    tag = hashlib.md5(f"{outdir}{kind}{time.time()}".encode()).hexdigest()[:8]
+    slug = f"nf-{kind}-{tag}"
+    job = outdir / f"kaggle_{kind}"
+    shutil.rmtree(job, ignore_errors=True)
+    (job / "data").mkdir(parents=True)
+    (job / "kernel").mkdir()
+    (job / "data" / "job.json").write_text(json.dumps({"kind": kind, "items": items}))
+    for f in extra_files:
+        shutil.copy(f, job / "data" / f.name)
+    (job / "data" / "dataset-metadata.json").write_text(json.dumps(
+        {"title": slug, "id": f"{user}/{slug}", "licenses": [{"name": "other"}], "isPrivate": True}))
+    _kaggle("datasets", "create", "-p", str(job / "data"), "-q")
+
+    shutil.copy(WORKER, job / "kernel" / "worker.py")
+    (job / "kernel" / "kernel-metadata.json").write_text(json.dumps({
+        "id": f"{user}/{slug}-run", "title": f"{slug}-run", "code_file": "worker.py",
+        "language": "python", "kernel_type": "script", "is_private": True,
+        "enable_gpu": True, "enable_internet": True, "dataset_sources": [f"{user}/{slug}"],
+    }))
+    time.sleep(45)   # dataset processing
+    _kaggle("kernels", "push", "-p", str(job / "kernel"))
+
+    deadline = time.time() + timeout_hours * 3600
+    while time.time() < deadline:
+        time.sleep(90)
+        status = _kaggle("kernels", "status", f"{user}/{slug}-run").lower()
+        if "complete" in status:
+            break
+        if "error" in status or "cancel" in status:
+            raise RuntimeError(f"Kaggle {kind} worker failed: {status}")
+    else:
+        raise TimeoutError(f"Kaggle {kind} worker did not finish in time")
+    out = job / "out"
+    _kaggle("kernels", "output", f"{user}/{slug}-run", "-p", str(out))
+    for z in out.glob("*.zip"):
+        zipfile.ZipFile(z).extractall(out)
+    try:   # don't leave the owner's voice sample sitting in a dataset
+        _kaggle("datasets", "delete", f"{user}/{slug}", "-y")
+    except subprocess.CalledProcessError:
+        pass
+    return out
+
+
+def generate(shots: list[dict], outdir: Path) -> None:
+    out = run_job("visuals", [{k: s[k] for k in ("id", "kind", "prompt", "negative", "dur")} for s in shots], outdir)
+    manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
+    for s in shots:
+        for ext in (".mp4", ".png", ".jpg"):
+            f = next(out.rglob(f"{s['id']}{ext}"), None)
+            if f:
+                dest = outdir / f.name
+                shutil.move(str(f), dest)
+                s["file"] = str(dest)
+                s["model"] = manifest.get(s["id"], {}).get("model", "open-weight")
+                if ext != ".mp4" and s["kind"] == "video":
+                    s["kind"] = "image"   # worker fell back to a still (quota/time)
+                break

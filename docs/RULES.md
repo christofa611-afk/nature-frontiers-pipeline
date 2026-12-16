@@ -1,0 +1,39 @@
+# Channel rules and where each one is enforced
+
+These rules are permanent. Each one is either an automatic gate (the episode stops and never
+reaches review), a hard-coded behaviour, or a box on the owner's review checklist. Most have a
+test in `tests/test_rules.py` that breaks the rule on purpose and expects the gate to fail.
+
+## Strict negative constraints
+
+| # | Rule | How it's enforced |
+|---|---|---|
+| N1 | Zero reused or scraped content | Stock is limited to Wikimedia Commons CC0/public-domain (Pexels optional), checked by licence; no downloader for YouTube/TV/news exists in the code (test); render gate rejects any asset without an approved licence; review checklist |
+| N2 | Zero undisclosed synthetic media | `synthetic_content_disclosure: true` and `containsSyntheticMedia: true` in every metadata payload; publish refuses if either is off; description starts with the AI disclosure; on-screen label for the first 6 s and the end bridge; label on every Short |
+| N3 | Zero repetitive templates | Trigram similarity vs every past script; shared 6-word sequences with past scripts and EP.6's signature lines; look-alike openings; duplicate lines; the writer is shown all past openings/theses to avoid; uniqueness gate on thumbnails (perceptual hash), titles and sampled video frames vs everything published |
+| N4 | Zero fabricated facts | Separate fact-check pass on every line (false/uncertain claims block); species matchup must be real (range overlap); ≥5 facts with source + URL/DOI, printed in the description; owner spot-check box |
+| N5 | Zero gore or cruelty | Lexicon check on every visual prompt, title and thumbnail brief; negative prompt on every image/video; owner checklist box for every frame |
+| N6 | Zero robotic delivery | Sentence-length variety (stdev), breathing pauses on ≥20% of beats, delivery cue on every beat (drives voice expressiveness), no 55+ word walls; your own voice or your cloned voice only |
+| N7 | Zero static visuals | Shot planner caps every shot at 6 s (3–4.5 s in the first minute); every still has a camera move; gate re-checks all shots |
+| N8 | Zero intros or fluff | Banned-phrase list (welcome back, in today's video, background-history openers); survival stakes required inside 5 s |
+| N9 | Zero misleading clickbait | Every animal named in a title and every animal in a thumbnail brief must appear in the narration; thumbnails are rendered from the episode's own briefs; owner box |
+| N10 | Zero metadata spam | Description gate: no comma-separated keyword lines, ≤3 hashtags, no overused word; titles with tag/pipe stuffing rejected; tags only in the API tags field (max 12) |
+| N11 | Never overwrite high performers | Refresh only considers CTR < 6.5% with ≥1,000 impressions, ≥28 days old, 60-day cooldown, and skips any video whose last-7-day views beat the previous 7 days; re-checked right before applying; proposals need approval by default |
+| N12 | Zero spammy engagement | The pipeline has no comment, reply or pin functions at all (test) |
+
+## Positive growth rules
+
+| # | Rule | How it's built in |
+|---|---|---|
+| P1 | High-curiosity packaging | Exactly 3 distinct titles < 55 chars; 3 thumbnail briefs (predator mid-action, threat reacting, high-contrast light, 0–2 words) that complete a title rather than repeat it; all 3 go to Test & Compare |
+| P2 | 15-second hook | In-medias-res cold open, stakes in 5 s, the central question asked before 0:15, ≥3 shot types |
+| P3 | Open-loop architecture | Exactly 5 chapters; each of the first four ends on a twist; no gap over ~3 min without an open loop; a cut about every 4 s |
+| P4 | Tier 1/2 topic selection | Backlog balanced ~50% Africa / 25% Asia / 25% Europe+global; universal theme recorded per episode |
+| P5 | Shorts funnel | Two 40–50 s Shorts per episode from the two highest-tension moments, ending before the climax, with a different spoken CTA each; Related Video link set in Studio |
+| P6 | Binge loop | Final ~20 s bridges into a named companion episode in the same playlist; every episode belongs to one series playlist |
+| P7 | SEO and multi-region | 2-paragraph description with search terms in the first lines; titles/descriptions localised into 11 languages; dubbed tracks (de, fr, ja, ko, es) in your cloned voice |
+
+## Owner rules from the brief
+- **Your voice**: narration is your recording (auto-synced) or your cloned voice. A stock voice is never used unless you change `providers.tts`.
+- **Human review before upload**: nothing reaches YouTube until you tick every box and add `approved` yourself.
+- **2 long + 2 Shorts a week**: Tue/Fri long, Wed/Sat Shorts. Each episode makes 2 Shorts, so a bank of Shorts builds up (see docs/STRATEGY.md).

@@ -1,0 +1,228 @@
+"""Command line entry point used by the GitHub workflows.
+
+  python -m pipeline.cli produce [--episode ID]       script -> voice -> visuals -> audio -> edit -> gates -> review
+  python -m pipeline.cli publish --episode ID         upload after approval (private + publishAt, AI flag on)
+  python -m pipeline.cli refresh                      monthly CTR-gated metadata refresh
+  python -m pipeline.cli kpi                          weekly KPI report -> docs/KPI.md
+  python -m pipeline.cli playlists                    create/sync the series playlists
+  python -m pipeline.cli auth --client-secrets F      one-time OAuth on your own computer
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+from . import config
+
+
+def _save(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=1, default=str))
+
+
+def produce(args) -> int:
+    from . import (assemble, audio, dubbing, planner, quality, review, schedule, seo, shorts, thumbnails, tts,
+                   uniqueness, visuals)
+    from .script import estimate_timings, write_script
+
+    plan = planner.next_episode()
+    ep = config.EpisodePaths(args.episode or plan["episode_id"])
+    plan["episode_id"] = ep.episode_id
+    print(f"== producing {ep.episode_id}: {plan['idea']}")
+
+    # 1. Script (with repair loop against the gates)
+    script_path = ep.build / "script.json"
+    script = json.loads(script_path.read_text()) if script_path.exists() and not args.redo else write_script(plan)
+    _save(script_path, script)
+    if not script["quality"]["passed"]:
+        print("SCRIPT GATE FAILED:\n- " + "\n- ".join(script["quality"]["errors"]))
+        return 2
+
+    # 2. Narration in the owner's voice -> real timings
+    try:
+        tts.narrate_script(script, ep.sub("voice"))
+    except tts.VoiceMissing as exc:
+        (ep.build / "script.md").write_text(review.script_markdown(script))
+        shutil.copy(script_path, ep.state / "script.json")
+        if os.environ.get("GITHUB_TOKEN") and not config.dry_run():
+            review.open_record_issue(ep.episode_id, script)
+        print(f"AWAITING VOICE: {exc}")
+        return 0
+    estimate_timings(script)
+    rt = script["runtime_seconds"]
+    lo, hi = (m * 60 for m in config.channel()["long_form"]["target_minutes"])
+    if not lo <= rt <= hi:
+        print(f"RUNTIME GATE FAILED after TTS: {rt / 60:.1f} min")
+        return 2
+
+    # 3. Visuals
+    shots = visuals.plan_shots(script)
+    thumb_shots = [{"id": f"thumbsrc_{i}", "beat": "thumb", "start": 0, "dur": 1, "kind": "image", "prompt": pr,
+                    "negative": visuals.NEGATIVE, "species": script.get("species", [])}
+                   for i, pr in enumerate(thumbnails.concept_prompts(script))]
+    errs = quality.check_shots(shots + thumb_shots)
+    if errs:
+        print("SHOT GATE FAILED:\n- " + "\n- ".join(errs[:20]))
+        return 2
+    allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
+    shots = [s for s in allshots if s["beat"] != "thumb"]
+    thumb_shots = [s for s in allshots if s["beat"] == "thumb"]
+    dup = uniqueness.shots_unique(shots)
+    if dup and not config.dry_run():
+        print("SHOT UNIQUENESS FAILED:\n- " + "\n- ".join(dup))
+        return 2
+    _save(ep.build / "shots.json", shots)
+
+    # 4. Audio layering
+    stems = audio.build_stems(script, shots, ep.sub("audio"))
+    mix = audio.mixdown(stems, ep.sub("audio") / "mix_en.wav")
+
+    # 5. Edit + on-screen AI disclosure
+    timeline = assemble.render_timeline(script, shots, ep.sub("edit"), label=config.channel()["policy"]["onscreen_label"])
+    final = assemble.mux(timeline, mix, ep.build / "final.mp4")
+    srt = assemble.captions(script, ep.build / "captions_en.srt")
+    render = quality.check_render(final, rt, licenses)
+    if not render["passed"]:
+        print("RENDER GATE FAILED:\n- " + "\n- ".join(render["errors"]))
+        return 2
+
+    # 6. Thumbnails: 3 briefs from the script (predator mid-action, threat reacting, high-contrast light)
+    thumbs = thumbnails.make_variants(script, [Path(s["file"]) for s in thumb_shots], ep.sub("thumbs"))
+
+    # 7. SEO + Short + dubbing
+    meta = seo.build(script)
+    derrs = quality.check_description(meta["description"], seo.search_terms(script))
+    if derrs:
+        print("DESCRIPTION GATE FAILED:\n- " + "\n- ".join(derrs))
+        return 2
+    short_list = shorts.make_all(script, final, ep.sub("shorts"), lambda text, path: tts.synth(text, path, "en", "urgent"))
+    if not all(s["passed"] for s in short_list):
+        print(f"SHORTS GATE FAILED: durations {[s['duration'] for s in short_list]}")
+        return 2
+    short_metas = [seo.short_metadata(script, meta["title"], i + 1) for i in range(len(short_list))]
+    dubs = {} if args.skip_dubs else dubbing.dub_all(script, stems, ep.sub("dubs"))
+
+    # 8. Uniqueness vs everything published before
+    uniq = uniqueness.check(ep.episode_id, thumbs, final, meta["test_titles"])
+    if not uniq["passed"]:
+        print("UNIQUENESS GATE FAILED:\n- " + "\n- ".join(uniq["errors"]))
+        return 2
+
+    # 9. Review package
+    slot = schedule.next_free("long")
+    short_slot = schedule.short_slot_after(slot)
+    short = {"files": [s["file"] for s in short_list]}
+    fallbacks = sorted({f"{n['kind']}:{n['name']}" for n in stems["notes"] if "fallback" in n["license"]} |
+                       {s["id"] for s in shots if s.get("missing")})
+    summary = {"title": meta["title"], "test_titles": meta["test_titles"], "series_title": script["series_title"],
+               "episode_number": script["episode_number"], "runtime_seconds": rt, "slot": slot.isoformat(),
+               "short_slot": short_slot.isoformat(), "quality": script["quality"], "render": render,
+               "fallbacks": ", ".join(fallbacks[:20]), "dubs": dubs}
+    _save(ep.build / "metadata.json", {"long": meta, "shorts": short_metas, "short_cuts": short_list,
+                                       "summary": summary, "uniqueness": uniq["fingerprint"]})
+    (ep.build / "script.md").write_text(review.script_markdown(script))
+    _save(script_path, script)
+
+    # persist small state (script for originality checks); media stay in the release
+    shutil.copy(script_path, ep.state / "script.json")
+    shutil.copy(ep.build / "metadata.json", ep.state / "metadata.json")
+
+    if os.environ.get("GITHUB_TOKEN") and not config.dry_run():
+        files = [final, *[Path(f) for f in short["files"]], srt, ep.build / "script.md", ep.build / "metadata.json",
+                 ep.sub("thumbs") / "thumbs_contact_sheet.jpg", *thumbs,
+                 *[Path(p) for p in dubs.values() if not str(p).startswith("FAILED")]]
+        rel = review.create_release(ep.episode_id, files)
+        url = review.open_issue(ep.episode_id, summary, rel["html_url"])
+        print(f"review issue: {url}")
+    else:
+        print(f"review package (local): {review.write_local(ep.build, summary)}")
+    return 0
+
+
+def publish(args) -> int:
+    from . import schedule, uniqueness, youtube
+
+    ep = config.EpisodePaths(args.episode)
+    d = Path(args.assets or ep.build)
+    meta = json.loads((d / "metadata.json").read_text())
+    for m in [meta["long"], *meta["shorts"]]:
+        if m.get("synthetic_content_disclosure") is not True or not m.get("contains_synthetic_media"):
+            print("refusing: synthetic_content_disclosure must be TRUE on every upload (N2)")
+            return 2
+    series_id = json.loads((ep.state / "script.json").read_text())["series"]
+    s_cfg = next(s for s in config.series()["series"] if s["id"] == series_id)
+    slot = schedule.next_free("long")
+    vid = youtube.upload(d / "final.mp4", meta["long"], slot)
+    youtube.set_thumbnail(vid, d / "thumb_A.jpg")
+    youtube.add_captions(vid, d / "captions_en.srt", "en", "English")
+    pl = youtube.ensure_playlist(s_cfg["playlist_title"], s_cfg["playlist_description"])
+    youtube.add_to_playlist(pl, vid)
+    schedule.book(slot)
+
+    short_ids, short_slots = [], []
+    after = slot
+    for i, sm in enumerate(meta["shorts"]):
+        st = schedule.short_slot_after(after)
+        sm = dict(sm)
+        sm["description"] = sm["description"].replace("(linked above)", f"https://youtu.be/{vid}")
+        short_ids.append(youtube.upload(d / f"short_{i + 1}.mp4", sm, st))
+        schedule.book(st)
+        short_slots.append(st.isoformat())
+        after = st
+    uniqueness.record(ep.episode_id, meta["uniqueness"])
+    _save(ep.state / "published.json", {"video_id": vid, "short_ids": short_ids, "publish_at": slot.isoformat(),
+                                        "short_publish_at": short_slots, "playlist": pl})
+    print(json.dumps({"video": vid, "shorts": short_ids, "slot": slot.isoformat(), "short_slots": short_slots}))
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="pipeline")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    pr = sub.add_parser("produce")
+    pr.add_argument("--episode")
+    pr.add_argument("--redo", action="store_true")
+    pr.add_argument("--skip-dubs", action="store_true")
+    pu = sub.add_parser("publish")
+    pu.add_argument("--episode", required=True)
+    pu.add_argument("--assets")
+    sub.add_parser("refresh")
+    sub.add_parser("kpi")
+    sub.add_parser("playlists")
+    au = sub.add_parser("auth")
+    au.add_argument("--client-secrets", required=True)
+    a = p.parse_args(argv)
+
+    if a.cmd == "produce":
+        return produce(a)
+    if a.cmd == "publish":
+        return publish(a)
+    if a.cmd == "refresh":
+        from . import refresh
+        props = refresh.run()
+        (config.BUILD_DIR).mkdir(exist_ok=True, parents=True)
+        _save(config.BUILD_DIR / "refresh.json", props)
+        print(json.dumps(props, indent=1))
+        return 0
+    if a.cmd == "kpi":
+        from . import kpi
+        (config.ROOT / "docs" / "KPI.md").write_text(kpi.report())
+        return 0
+    if a.cmd == "playlists":
+        from . import youtube
+        for s in config.series()["series"]:
+            print(s["playlist_title"], youtube.ensure_playlist(s["playlist_title"], s["playlist_description"]))
+        return 0
+    if a.cmd == "auth":
+        from . import youtube
+        print("Store this as the YT_REFRESH_TOKEN secret:\n" + youtube.authorize_interactive(a.client_secrets))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

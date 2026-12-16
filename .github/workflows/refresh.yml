@@ -1,0 +1,37 @@
+# Monthly CTR-gated metadata refresh. Only videos with CTR < 6.5%, enough impressions, older than
+# 28 days, not changed in 60 days, and NOT rising in views. Proposals go to an issue for approval.
+name: refresh
+on:
+  schedule:
+    - cron: "0 7 1 * *"
+  workflow_dispatch:
+permissions: {contents: write, issues: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pipeline.cli refresh
+          python - <<'PY' > body.md
+          import json
+          props = json.load(open("build/refresh.json"))
+          print("Videos below the CTR threshold and not rising. Comment `apply <video_id> <1|2|3>` is not automated; "
+                "change the title in Studio or set refresh.auto_apply.\n")
+          for p in props:
+              print(f"### [{p['title']}](https://youtu.be/{p['video_id']}) - CTR {p['ctr']:.1%} on {p['impressions']:,} impressions")
+              for i, t in enumerate(p["proposed_titles"], 1):
+                  print(f"{i}. {t}")
+          if not props:
+              print("Nothing to change this month.")
+          PY
+          gh issue create --title "Metadata refresh $(date +%Y-%m)" --body-file body.md --label refresh

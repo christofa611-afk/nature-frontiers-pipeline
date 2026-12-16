@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+assets/cache/
+client_secret*.json
+.env

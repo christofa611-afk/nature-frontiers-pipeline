@@ -1,0 +1,103 @@
+# Nature Frontiers: channel-wide settings. Everything the pipeline does is driven from here.
+
+channel:
+  name: Nature Frontiers
+  handle: "@NatureFrontiers-life"
+  channel_id: UC41xXhw22o6Q2I2pTKB2kOg
+  default_language: en
+  category_id: "15"            # Pets & Animals
+  subscribe_url: https://www.youtube.com/@NatureFrontiers-life?sub_confirmation=1
+
+long_form:
+  target_minutes: [12, 15]     # hard bounds checked by the quality gate
+  words_per_minute: 140        # measured from EP.6 (9:18, ~1,300 words incl. pauses)
+  hook_seconds: 15             # climax cold open must finish inside this
+  stakes_within_seconds: 10    # biological stakes stated inside this
+  chapters: [5, 5]            # owner rule: exactly 5 chapters of ~2.5 min
+  open_loop_every_seconds: [120, 180]
+  first_minute_cut_every_seconds: [3, 4.5]
+  later_cut_every_seconds: [4, 5.5]   # owner rule: no shot over 6 s, a pacing cue about every 4 s
+  max_shot_seconds: 6
+  stakes_within_first_seconds: 5      # owner rule: tension within 5 s
+  end_tease_seconds: 20        # owner rule: 20-second bridge to a companion episode in the same playlist
+  min_sentence_len_stdev: 3.0  # varied sentence lengths (no flat walls of text)
+  min_pause_cue_ratio: 0.2     # share of beats with an explicit breathing pause
+  max_shared_6grams_with_past: 2   # no recycled catchphrases / template phrasing
+
+shorts:
+  per_long_video: 2            # owner rule: two Shorts from the two highest-tension moments
+  min_seconds: 40
+  max_seconds: 50
+  target_seconds: 45
+  spoken_cta: true             # spoken line pointing to the Related Video link, worded differently each time
+  end_before_climax: true      # cut right before payoff, link the long video
+
+schedule:                      # all times are the channel's publish slots, UTC
+  timezone: UTC
+  long:
+    - {weekday: tuesday, time: "16:00"}    # 17:00 CET / 01:00 JST next day
+    - {weekday: friday,  time: "16:00"}
+  shorts:
+    - {weekday: wednesday, time: "11:00"}  # 12:00 CET / 20:00 JST
+    - {weekday: saturday,  time: "11:00"}
+  produce_days_ahead: 5        # production runs this many days before the slot
+
+markets:
+  # Tier 1/2 Europe + Asia + English hubs. Used for metadata localisation and dubbing.
+  primary_language: en
+  localized_metadata: [de, fr, es, it, nl, ja, ko, pt, pl, hi, id]
+  dubbed_audio: [de, fr, ja, ko, es]       # uploaded in Studio (no public API, see docs/LIMITS.md)
+
+policy:
+  # Owner rule: EVERY video discloses that it was generated with AI, in four places:
+  #  1. YouTube "altered or synthetic content" flag (status.containsSyntheticMedia = true)
+  #  2. first line of the description
+  #  3. an on-screen label for the first 6 seconds and during the end tease
+  #  4. the Short's description and an on-screen label
+  altered_or_synthetic: true   # the quality gate refuses to run if this is false
+  made_for_kids: false
+  disclosure_line: >-
+    AI DISCLOSURE: The visuals and narration voice in this video were generated with AI.
+    The scenes are dramatised reconstructions of documented animal behaviour; the biology
+    and statistics are researched and cited below.
+  onscreen_label: "AI-generated visuals - dramatised reconstruction"
+  banned_visual_terms_file: config/gore_lexicon.txt
+  min_originality_distance: 0.35   # 1 - max cosine similarity vs. every previous script
+  require_human_approval: true
+
+titles:
+  count: 3
+  max_chars: 54                # owner rule: under 55 characters
+
+thumbnails:
+  variants: 3
+  size: [1280, 720]
+  max_words: 2                 # owner rule: 0-2 words
+  rule: "one predator, one threat, implied action; no blood, no wounds"
+
+refresh:
+  enabled: true
+  ctr_threshold: 0.065         # owner rule: never touch videos at or above 6.5% CTR
+  skip_if_views_rising: true   # owner rule: never touch videos with upward view velocity
+  rising_ratio: 1.0            # last 7 days views > previous 7 days = rising
+  min_impressions: 1000        # ignore videos without enough data
+  min_age_days: 28             # let new videos settle first
+  cooldown_days: 60            # never re-touch a video within 60 days of the last change
+  max_changes_per_run: 6
+  auto_apply: false            # true = apply without review (not recommended)
+
+targets:                       # targets with tracking, NOT guarantees
+  ctr: 0.10
+  avg_percentage_viewed: 0.75
+  watch_hours_goal: 4000       # YPP long-form threshold
+  stretch_watch_hours: 8000
+  months: [3, 5]
+  daily_views: 10000          # owner stretch target, tracked weekly
+
+providers:
+  llm: gemini                  # gemini | groq | openai_compatible (e.g. Ollama)
+  tts: owner                   # owner (your recordings, else your cloned voice) | edge | kokoro
+  images: kaggle               # kaggle | comfyui | none
+  video: kaggle                # kaggle | comfyui | none
+  stock: [wikimedia, nasa_fws] # CC0 / public domain only by default
+  sfx: freesound_cc0

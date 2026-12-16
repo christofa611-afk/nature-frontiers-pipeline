@@ -1,0 +1,57 @@
+# Produces the next long episode + 2 Shorts and opens a review issue. Uploads NOTHING to YouTube.
+# Runs Sunday and Wednesday so each episode is ready ~2 days before its Tue/Fri slot.
+name: produce
+on:
+  schedule:
+    - cron: "0 6 * * 0,3"
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode id to (re)build (blank = next in backlog)", required: false}
+      redo: {description: "Rewrite the script", type: boolean, default: false}
+  push:
+    paths: ["voice/inbox/**"]          # record mode: resumes when you upload your recording
+permissions:
+  contents: write
+  issues: write
+concurrency: {group: produce, cancel-in-progress: false}
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt faster-whisper
+      - uses: actions/cache@v4
+        with: {path: assets/cache, key: sound-${{ github.run_id }}, restore-keys: sound-}
+      - name: Episode id from uploaded recording
+        id: ep
+        run: |
+          EP="${{ inputs.episode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            EP=$(git diff --name-only HEAD~1 HEAD -- voice/inbox | head -1 | cut -d/ -f3)
+          fi
+          echo "id=$EP" >> "$GITHUB_OUTPUT"
+      - name: Produce
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS=""
+          [ -n "${{ steps.ep.outputs.id }}" ] && ARGS="--episode ${{ steps.ep.outputs.id }}"
+          [ "${{ inputs.redo }}" = "true" ] && ARGS="$ARGS --redo"
+          python -m pipeline.cli produce $ARGS
+      - name: Save script/state (small text files only)
+        if: always()
+        run: |
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          git add state/ && git commit -m "state: produce ${{ steps.ep.outputs.id }}" || true
+          git push || true

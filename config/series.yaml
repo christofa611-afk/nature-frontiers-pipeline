@@ -1,0 +1,50 @@
+# Series = playlists. Each episode belongs to exactly one series, and every episode's
+# end tease points to the next episode in the same series (bingeable chains).
+# Regions are balanced by the planner so Europe/Asia predators appear regularly.
+
+series:
+  - id: lion-vs-croc
+    playlist_title: "Lion vs Crocodile Files"
+    playlist_description: "Every episode of the Lion vs Crocodile Files, in order. Who really wins at the water's edge, and why."
+    region: africa
+    existing: true              # matches the channel's current series
+    published_episodes: 6       # EP.1-EP.6 already on the channel; next is EP.7
+  - id: honey-badger-wars
+    playlist_title: "Apex Files: Honey Badger Wars"
+    playlist_description: "The most fearless animal on Earth, one rival at a time."
+    region: africa
+    existing: true
+    published_episodes: 5
+  - id: built-different
+    playlist_title: "Built Different"
+    playlist_description: "The biology that lets one animal survive what kills the others."
+    region: global
+    existing: true
+  - id: apex-asia
+    playlist_title: "Apex Predators of Asia"
+    playlist_description: "Siberian tigers, Komodo dragons, king cobras, dholes and the animals that live beside them."
+    region: asia
+  - id: wild-europe
+    playlist_title: "Wild Europe: Predators Return"
+    playlist_description: "Wolves, Eurasian brown bears, lynx and wolverines across Europe's wild places."
+    region: europe
+  - id: venom-files
+    playlist_title: "Deadliest Venomous Encounters"
+    playlist_description: "Venom, resistance and the animals that gamble on both."
+    region: global
+
+# Episode backlog. The planner takes the next unproduced idea, keeping the rolling mix at
+# roughly 50% Africa, 25% Asia, 25% Europe/global. Add ideas freely; one line each.
+backlog:
+  - {series: lion-vs-croc, idea: "After the storm: the safe bank floods overnight and the lioness must re-read the river", species: [lion, nile crocodile]}
+  - {series: apex-asia, idea: "Siberian tiger vs Eurasian brown bear over a salmon river in the Russian Far East", species: [amur tiger, brown bear]}
+  - {series: honey-badger-wars, idea: "Honey badger vs a puff adder at a termite mound, and why venom works slower on him", species: [honey badger, puff adder]}
+  - {series: wild-europe, idea: "A lone wolf crosses into a brown bear's valley in the Carpathians during autumn", species: [grey wolf, brown bear]}
+  - {series: venom-files, idea: "King cobra vs reticulated python: the snake that eats other snakes meets one too big", species: [king cobra, reticulated python]}
+  - {series: apex-asia, idea: "Komodo dragon patience: one bite, two weeks, and the island that decides the outcome", species: [komodo dragon, water buffalo]}
+  - {series: lion-vs-croc, idea: "Hippo pool politics: when the lioness needs the hippos to cross safely", species: [lion, hippo, nile crocodile]}
+  - {series: built-different, idea: "Why dholes make tigers give up a kill: teamwork vs raw power", species: [dhole, bengal tiger]}
+  - {series: wild-europe, idea: "Eurasian lynx vs red fox in a snowbound Swiss forest", species: [eurasian lynx, red fox]}
+  - {series: honey-badger-wars, idea: "Honey badger vs a leopard at a bee hive: the fight nobody wants to finish", species: [honey badger, leopard]}
+  - {series: apex-asia, idea: "Snow leopard vs Himalayan ibex on a cliff where one slip ends it", species: [snow leopard, ibex]}
+  - {series: venom-files, idea: "Mongoose vs black mamba: reflexes, receptors and the 1-second window", species: [mongoose, black mamba]}

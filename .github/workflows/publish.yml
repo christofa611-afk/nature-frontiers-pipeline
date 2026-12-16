@@ -1,0 +1,54 @@
+# Human review gate: runs ONLY when the channel owner adds the `approved` label to a review issue
+# and every checklist box is ticked. Uploads as private with a scheduled publish time and the
+# altered/synthetic flag on, then schedules both Shorts after the long video.
+name: publish
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  publish:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Check approval
+        id: gate
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SENDER: ${{ github.event.sender.login }}
+          ISSUE: ${{ toJson(github.event.issue) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pipeline.review import approval_ok
+          ok, info = approval_ok(json.loads(os.environ["ISSUE"]), os.environ["SENDER"], os.environ["OWNER"])
+          print(info)
+          if not ok:
+              raise SystemExit(f"blocked: {info}")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"episode={info}\n")
+          PY
+      - name: Download review package
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          mkdir -p pkg
+          gh release download "ep-${{ steps.gate.outputs.episode }}" -D pkg
+      - name: Upload to YouTube (private + scheduled)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m pipeline.cli publish --episode "${{ steps.gate.outputs.episode }}" --assets pkg | tee result.json
+      - name: Report back
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Scheduled: $(tail -1 result.json). Now do the 4 Studio steps listed above."
+          gh issue close ${{ github.event.issue.number }}
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          git add state/ && git commit -m "state: published ${{ steps.gate.outputs.episode }}" && git push || true

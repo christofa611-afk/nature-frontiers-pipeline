@@ -1,0 +1,32 @@
+# Words that must not appear in visual prompts, thumbnail text or titles.
+# Narration may describe predation factually; visuals and thumbnails may not show it.
+blood
+bloody
+bleeding
+gore
+gory
+guts
+entrails
+intestines
+disembowel
+dismember
+dismembered
+severed
+decapitate
+carcass torn
+ripped apart
+torn apart
+wound
+wounded
+open wound
+mauled
+mutilated
+corpse
+dead body
+skinned
+flesh
+eaten alive
+suffering
+agony
+death scream
+kill shot

@@ -1,0 +1,39 @@
+# Setup (about 45 minutes, once)
+
+Everything below uses free accounts. Keep the repository **private** (it holds your voice sample).
+
+## 1. Secrets (repo > Settings > Secrets and variables > Actions)
+| Secret | Where to get it |
+|---|---|
+| `GEMINI_API_KEY` | aistudio.google.com > Get API key (free tier) |
+| `KAGGLE_USERNAME`, `KAGGLE_KEY` | kaggle.com > Settings > API > Create new token (verify your phone to unlock GPUs) |
+| `FREESOUND_API_KEY` | freesound.org/apiv2/apply |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | console.cloud.google.com: new project, enable *YouTube Data API v3*, *YouTube Analytics API* and *YouTube Reporting API*; OAuth consent screen (External, add yourself as test user, then publish it so tokens don't expire after 7 days); Credentials > OAuth client ID > Desktop app |
+| `YT_REFRESH_TOKEN` | on your own computer: `pip install -r requirements.txt && python -m pipeline.cli auth --client-secrets client_secret.json` |
+| `PEXELS_API_KEY` (optional) | pexels.com/api, only if you add `pexels` to `providers.stock` |
+
+Variable (not secret) `NF_VOICE_MODE`: `clone` (default) or `record`.
+
+## 2. Your voice
+- **Clone** (default): put 2–3 minutes of clean speech as `assets/voice/reference.wav` (quiet room,
+  no music, your normal narration energy). Used for English and all dubs.
+- **Record**: set `NF_VOICE_MODE=record`. Each episode opens a *[Record]* issue with the script and
+  delivery marks. Upload your take(s) to `voice/inbox/<episode_id>/` and production resumes.
+- You can always override a cloned episode by uploading a recording and re-running *produce*.
+
+## 3. Labels
+Create labels `review`, `approved`, `changes-requested`, `record`, `refresh`.
+
+## 4. First runs
+1. Actions > produce > Run workflow. Watch the log; the first GPU run may need batch-size tuning
+   in `workers/kaggle_gpu_worker.py`.
+2. Open the review issue, watch the draft release video, tick every box, add `approved`.
+3. In Studio: Test & Compare thumbnails, end screen, Shorts' Related Video, dubbed audio.
+4. `python -m pipeline.cli playlists` (or let publish create them) and pin the series playlists on
+   the channel homepage (Customise channel > Layout).
+
+## Local dry run (no accounts needed)
+```
+NF_DRY_RUN=1 python -m pipeline.cli produce --skip-dubs
+pytest -q
+```

@@ -20,10 +20,10 @@ Back-catalogue views add to this. The YPP threshold is 4,000 hours in 12 months;
 10,000 daily views is about 300k a month, roughly 20x today; it's tracked as a stretch target.
 
 ## Schedule
-- Long: Tuesday and Friday 16:00 UTC (17:00 CET, 01:00 JST, 21:30 IST).
-- Shorts: Wednesday and Saturday 11:00 UTC, always after the long video they link to is public.
+- Long: Wednesday and Saturday 16:00 UTC (18:00 SAST, 17:00 CET, 01:00 JST, 21:30 IST).
+- Shorts: Thursday and Sunday 11:00 UTC (13:00 SAST), always after the long video they link to is public.
 - Each episode yields 2 Shorts and 2 slots a week publish 2, so a bank of ~2 extra Shorts a week
-  builds up. Options: keep the bank for slow weeks, or add 2 more Shorts slots (Mon/Thu) in
+  builds up. Options: keep the bank for slow weeks, or add 2 more Shorts slots (e.g. Mon/Tue) in
   `config/channel.yaml`.
 
 ## Series playlists (bingeable)

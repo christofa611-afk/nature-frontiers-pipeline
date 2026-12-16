@@ -32,14 +32,14 @@ shorts:
   spoken_cta: true             # spoken line pointing to the Related Video link, worded differently each time
   end_before_climax: true      # cut right before payoff, link the long video
 
-schedule:                      # all times are the channel's publish slots, UTC
+schedule:                      # publish slots in UTC (owner is on Africa/Johannesburg, UTC+2)
   timezone: UTC
-  long:
-    - {weekday: tuesday, time: "16:00"}    # 17:00 CET / 01:00 JST next day
-    - {weekday: friday,  time: "16:00"}
-  shorts:
-    - {weekday: wednesday, time: "11:00"}  # 12:00 CET / 20:00 JST
-    - {weekday: saturday,  time: "11:00"}
+  long:                        # owner rule (Dec 16 2026): long videos every Wednesday and Saturday
+    - {weekday: wednesday, time: "16:00"}  # 18:00 SAST / 17:00 CET / 01:00 JST next day
+    - {weekday: saturday,  time: "16:00"}
+  shorts:                      # the day after each long video, so every Short links to a live episode
+    - {weekday: thursday, time: "11:00"}   # 13:00 SAST / 12:00 CET / 20:00 JST
+    - {weekday: sunday,   time: "11:00"}
   produce_days_ahead: 5        # production runs this many days before the slot
 
 markets:

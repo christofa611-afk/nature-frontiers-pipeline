@@ -1,5 +1,5 @@
 # Produces the next long episode + 2 Shorts and opens a review issue. Uploads NOTHING to YouTube.
-# Runs Sunday and Wednesday so each episode is ready ~2 days before its Tue/Fri slot.
+# Runs Sunday and Wednesday so each episode is ready ~3 days before its Wed/Sat slot.
 name: produce
 on:
   schedule:

@@ -16,8 +16,8 @@ permissions:
 concurrency: {group: produce, cancel-in-progress: false}
 jobs:
   produce:
-    # Never run before setup: needs the LLM + Kaggle secrets (see docs/SETUP.md)
-    if: vars.NF_ENABLED == 'true'
+    # Schedule/push runs need NF_ENABLED=true; a manual run always goes
+    if: vars.NF_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

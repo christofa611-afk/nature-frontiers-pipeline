@@ -15,7 +15,7 @@ Everything below uses free accounts. Keep the repository **private** (it holds y
 Variables (not secrets): `NF_ENABLED=true` turns on scheduled production once your secrets are in; `NF_VOICE_MODE`: `clone` (default) or `record`.
 
 ## 2. Your voice
-- **Clone** (default): put 2–3 minutes of clean speech as `assets/voice/reference.wav` (quiet room,
+- **Clone** (default): put 30 seconds to 3 minutes of clean speech as `assets/voice/reference.wav` (quiet room,
   no music, your normal narration energy). Used for English and all dubs.
 - **Record**: set `NF_VOICE_MODE=record`. Each episode opens a *[Record]* issue with the script and
   delivery marks. Upload your take(s) to `voice/inbox/<episode_id>/` and production resumes.

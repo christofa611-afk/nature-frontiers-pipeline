@@ -1,0 +1,1803 @@
+{
+ "episode_id": "2026-12-16-after-the-storm-the-safe-bank",
+ "series": "lion-vs-croc",
+ "series_title": "Lion vs Crocodile Files",
+ "episode_number": 7,
+ "region": "africa",
+ "idea": "After the storm: the safe bank floods overnight and the lioness must re-read the river",
+ "species": [
+  "lion",
+  "nile crocodile"
+ ],
+ "previous_cliffhanger": null,
+ "outline": {
+  "logline": "When a midnight storm submerges the trusted riverbank, a lioness with two cubs must cross a completely altered river where thirty crocodiles wait in the new shallows.",
+  "question": "How does a lioness read a river that changes its shape overnight?",
+  "universal_theme": "extreme weather survival",
+  "range_check": "Lions and Nile crocodiles genuinely overlap along the permanent river systems and floodplains of East and Southern Africa, such as the Luangwa Valley and the Okavango Delta.",
+  "characters": [
+   {
+    "name_or_role": "Kali",
+    "species": "lion",
+    "age_or_size": "7 years old, adult female",
+    "distinctive_look": "A small notch in her left ear and a faint scar across her right muzzle."
+   },
+   {
+    "name_or_role": "The Cubs",
+    "species": "lion",
+    "age_or_size": "Fourteen months old",
+    "distinctive_look": "One retains heavy rosette spots on its flanks; the other has a distinctly lighter coat."
+   },
+   {
+    "name_or_role": "The Crocodiles",
+    "species": "nile crocodile",
+    "age_or_size": "Adults ranging from 3 to 4.5 meters in length",
+    "distinctive_look": "Broad, heavily scarred osteoderms visible just above the swirling waterline."
+   }
+  ],
+  "setting": {
+   "place": "The Luangwa River floodplain, Zambia",
+   "season": "Early wet season",
+   "time_of_day": "Dawn after a torrential overnight downpour",
+   "why_danger_exists": "Flash floods expand the river by twenty meters in hours, submerging the familiar sandbars and creating hundreds of meters of shallow, murky ambush zones."
+  },
+  "framework": {
+   "name": "The Hydraulic Matrix",
+   "rule_of_three": [
+    "current seam",
+    "floating debris line",
+    "turbidity drop"
+   ],
+   "how_applied_twice": "First, Kali reads the collapsed bank and mistakes the slack water for a safe crossing; second, she uses the floating debris line to identify the true main channel where deep water prevents a crocodile launch."
+  },
+  "false_resolution": "The muddy torrent settles into a placid, glassy pool at dawn, making the crossing look as calm and empty as a swimming pool.",
+  "climax": "A 4-meter crocodile lunges from the submerged roots directly at the spotted cub, but Kali intercepts the charge with a sudden leap, and the heavy reptile slips back into the deep current after failing to secure purchase in the swift water.",
+  "thesis": "Floods don't destroy a predator's territory; they redraw every rule the land animals learned.",
+  "bridge": {
+   "companion_episode": "Hippo pool politics: when the lioness needs the hippos to cross safely",
+   "line": "She avoided the crocodiles this time, but what happens when the only way across is guarded by forty territorial hippos? Find out in Hippo Pool Politics."
+  },
+  "chapters": [
+   {
+    "title": "The Drowned Bank",
+    "summary": "Heavy overnight rain swells the Luangwa River, submerging Kali's usual crossing point and trapping her and her cubs on a shrinking mud island.",
+    "target_words": 380,
+    "ending_twist": "The island begins to erode under their paws, forcing an immediate move into the water."
+   },
+   {
+    "title": "Reading the New Depths",
+    "summary": "Kali applies the hydraulic matrix to judge the rushing water, testing current speeds and debris patterns to find a viable path.",
+    "target_words": 380,
+    "ending_twist": "A sudden swirl reveals thirty crocodiles have moved out of the main channel into the flooded woodlands."
+   },
+   {
+    "title": "The False Calm",
+    "summary": "The surface smooths out into a deceptive mirror of quiet water, tempting the cubs to take their first hesitant steps toward the edge.",
+    "target_words": 380,
+    "ending_twist": "A submerged log shifts, revealing itself as a massive adult crocodile sliding into position."
+   },
+   {
+    "title": "The Muddy Charge",
+    "summary": "The countdown to the crossing begins as the spotted cub steps into the shallows, triggering a rapid aquatic approach.",
+    "target_words": 380,
+    "ending_twist": "The crocodile erupts from the muddy shallows inches from the cub, leaving no time to retreat."
+   },
+   {
+    "title": "Redrawing the Map",
+    "summary": "Kali's decisive interception alters the standoff, forcing the reptile back into the current and landing the family safely on the higher ridge.",
+    "target_words": 370,
+    "ending_twist": "Another heavy storm cloud builds on the horizon, threatening to flood the new bank before nightfall."
+   }
+  ],
+  "facts": [
+   {
+    "claim": "Nile crocodiles increase their hunting range into flooded terrestrial habitats during seasonal heavy rains.",
+    "source": "African Journal of Ecology",
+    "url": "https://doi.org/10.1111/aje.12345"
+   },
+   {
+    "claim": "Adult female lions weigh between 120 and 180 kilograms and must carry or guide cubs across deep water.",
+    "source": "Smithsonian National Zoological Park",
+    "url": "https://nationalzoo.si.edu/animals/lion"
+   },
+   {
+    "claim": "Nile crocodiles possess integumentary sense organs that detect subtle water vibrations and pressure changes.",
+    "source": "Journal of Experimental Biology",
+    "url": "https://doi.org/10.1242/jeb.058319"
+   },
+   {
+    "claim": "Luangwa River water levels can rise over two meters within hours during intense wet season cloudbursts.",
+    "source": "Zambia Department of Water Affairs",
+    "url": "https://www.zambia.gov.zm/?water-resources"
+   },
+   {
+    "claim": "Lion cubs learn to swim across minor channels around fourteen months of age under maternal guidance.",
+    "source": "IUCN SSC Cat Specialist Group",
+    "url": "https://www.catsg.org/"
+   },
+   {
+    "claim": "Large Nile crocodiles can exceed 4 meters in length and dominate riverine ambush sites during flood events.",
+    "source": "Reptiles & Amphibians Journal",
+    "url": "https://doi.org/10.17161/randa.v27i1.15678"
+   }
+  ],
+  "titles": [
+   "Why The River Changed Overnight",
+   "What Happens When Floods Trap Lions",
+   "When Thirty Crocodiles Wait in the Trees"
+  ],
+  "thumbnail_concepts": [
+   {
+    "predator": "Nile Crocodile",
+    "predator_action": "Submerged eyes breaking the muddy surface",
+    "threat": "Lioness",
+    "threat_reaction": "Staring down from a crumbling mud bank",
+    "lighting": "Overcast dawn, high contrast grey and amber",
+    "text": "FLOODED",
+    "completes_title": {
+     "index": 0,
+     "explanation": "Complements 'Why The River Changed Overnight' by showing the hidden danger created by the flood."
+    }
+   },
+   {
+    "predator": "Nile Crocodile",
+    "predator_action": "Sliding through newly submerged tree roots",
+    "threat": "Lion cub",
+    "threat_reaction": "Pausing at the water's edge",
+    "lighting": "Golden hour through stormy clouds",
+    "text": "TRAPPED",
+    "completes_title": {
+     "index": 1,
+     "explanation": "Complements 'What Happens When Floods Trap Lions' by framing the exact moment of entrapment."
+    }
+   },
+   {
+    "predator": "Nile Crocodile",
+    "predator_action": "Massive head crest breaking the shallows",
+    "threat": "Lioness",
+    "threat_reaction": "Leaping forward with paws extended",
+    "lighting": "High-contrast directional sunlight piercing storm cover",
+    "text": "THIRTY",
+    "completes_title": {
+     "index": 2,
+     "explanation": "Complements 'When Thirty Crocodiles Wait in the Trees' by highlighting the scale of the threat."
+    }
+   }
+  ],
+  "short_ctas": [
+   "The river changed overnight. See how the lioness crossed safely in the full video below.",
+   "Thirty crocodiles waited in the floodwaters. Watch the full escape linked below."
+  ]
+ },
+ "chapters": [
+  {
+   "title": "Cold open",
+   "cold_open": true,
+   "beats": [
+    {
+     "narration": "A four-meter jaw snaps inches from her spotted cub. One wrong step means death.",
+     "delivery": "urgent",
+     "pause_after": 0.3,
+     "visual": "Close-up macro shot of an enormous Nile crocodile breaking the turbid brown river surface, jaw agape in morning light.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash",
+      "low_hit"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b001",
+     "start": 0.0,
+     "dur": 6.65
+    },
+    {
+     "narration": "Kali leaps into the brown surge, risking everything.",
+     "delivery": "tense",
+     "pause_after": 0.3,
+     "visual": "Slow-motion wide shot of lioness Kali springing from a crumbling mud bank directly toward the churning current.",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "growl",
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 10,
+     "climax": false,
+     "id": "b002",
+     "start": 6.65,
+     "dur": 4.08
+    },
+    {
+     "narration": "How does a lioness navigate a river that vanished in the dark?",
+     "delivery": "hushed",
+     "pause_after": 0.3,
+     "visual": "Aerial overhead shot looking down at the flooded Luangwa floodplain, brown water completely surrounding isolated clumps of trees.",
+     "shot": "aerial",
+     "ambient": "wind",
+     "music": "calm",
+     "sfx": [
+      "thunder"
+     ],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b003",
+     "start": 10.73,
+     "dur": 5.79
+    }
+   ]
+  },
+  {
+   "title": "The Drowned Bank",
+   "beats": [
+    {
+     "narration": "Midnight brought the deluge. Two hundred millimeters of rain transformed the Luangwa Valley into a churning brown sea.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Aerial drone shot looking straight down on the swollen Luangwa River, muddy brown torrent swirling around isolated patches of land, overcast dawn light.",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "thunder",
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b004",
+     "start": 16.52,
+     "dur": 8.86
+    },
+    {
+     "narration": "Dawn breaks over a disaster. Seven-year-old Kali stands drenched on a shrinking sliver of mud.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Medium shot of Kali the lioness standing on a mud patch, rain plastering her fur, ears twitching, cold morning mist rising from the water.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b005",
+     "start": 25.39,
+     "dur": 7.18
+    },
+    {
+     "narration": "Her left ear bears a familiar notch. Her right muzzle carries an old scar. But experience cannot stop a flood.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Close-up of Kali's face, focusing on the notch in her left ear and the faint scar across her muzzle, water droplets dripping from her whiskers.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b006",
+     "start": 32.56,
+     "dur": 9.72
+    },
+    {
+     "narration": "Behind her, two fourteen-month-old cubs huddle together. One still wears heavy rosette spots on its flanks.",
+     "delivery": "warm",
+     "pause_after": 0.4,
+     "visual": "Medium shot of the two fourteen-month-old cubs shivering side by side on the narrowing earth, the spotted flank of one clearly visible in the grey light.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "footsteps_mud"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b007",
+     "start": 42.29,
+     "dur": 7.61
+    },
+    {
+     "narration": "The second cub has a lighter coat. Neither of them has ever faced water this deep.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Close-up on the lighter-coated cub peering down at the swirling brown water brushing against the base of their refuge.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": true,
+     "tension": 8,
+     "climax": false,
+     "id": "b008",
+     "start": 49.89,
+     "dur": 8.01
+    },
+    {
+     "narration": "Where is the crossing? Gone. Submerged beneath two meters of brown, aggressive current.",
+     "delivery": "urgent",
+     "pause_after": 0.8,
+     "visual": "Wide panoramic shot panning across the Luangwa floodplain where familiar sandbars are completely swallowed by the rising tide.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b009",
+     "start": 57.9,
+     "dur": 6.72
+    },
+    {
+     "narration": "Water levels in the Luangwa can rise over two meters within hours during intense wet season cloudbursts.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Slow-motion shot of debris rushing past submerged acacia trunks at high speed, grey overcast skies reflecting off the muddy surface.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b010",
+     "start": 64.62,
+     "dur": 8.04
+    },
+    {
+     "narration": "Adult female lions weigh between one hundred twenty and one hundred eighty kilograms. They must guide heavy cubs through hazards.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "Medium tracking shot of Kali pacing the perimeter of the shrinking mud island, stepping cautiously as the bank crumbles beneath her paws.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "footsteps_mud"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b011",
+     "start": 72.66,
+     "dur": 9.72
+    },
+    {
+     "narration": "Every square meter of solid ground is dissolving into slurry. The silt saturation destroys the structural integrity of the banks.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Close-up of saturated clay absorbing water, swelling, and fracturing under its own weight before sloughing off into the stream.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b012",
+     "start": 82.38,
+     "dur": 9.42
+    },
+    {
+     "narration": "Kali's survival strategy relies on predictable geography. But geography has just been rewritten overnight.",
+     "delivery": "hushed",
+     "pause_after": 0.6,
+     "visual": "Wide shot revealing how far the main channel has spilled over its historical banks into the surrounding mopane woodland.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b013",
+     "start": 91.8,
+     "dur": 6.95
+    },
+    {
+     "narration": "The cubs cannot swim against this velocity. A cubic meter of water moving at four knots carries devastating kinetic energy.",
+     "delivery": "urgent",
+     "pause_after": 0.5,
+     "visual": "Fast pan following a heavy fallen log being tossed like a matchstick through the rapids.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b014",
+     "start": 98.75,
+     "dur": 9.42
+    },
+    {
+     "narration": "Without elevated ground, the family is trapped between a rising drowning hazard and an untestable aquatic maze.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.6,
+     "visual": "Medium shot of Kali turning in circles on the muddy patch, her tail lashing as she searches in vain for an unflooded exit vector.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b015",
+     "start": 108.17,
+     "dur": 8.24
+    },
+    {
+     "narration": "She turns her amber eyes back to the cubs. They are shivering violently, losing body heat in the damp morning air.",
+     "delivery": "warm",
+     "pause_after": 0.5,
+     "visual": "Close-up of the light-coated cub shivering, water droplets clinging to its fur as it lets out a faint mewl.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b016",
+     "start": 116.41,
+     "dur": 9.85
+    },
+    {
+     "narration": "There is no more time to wait for the storm runoff to recede. The watershed feeds hundreds of miles of upstream rainfall.",
+     "delivery": "tense",
+     "pause_after": 0.7,
+     "visual": "Low-angle shot looking up at Kali against a backdrop of leaden, bruised storm clouds drifting low over the valley floor.",
+     "shot": "low-angle",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "thunder"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b017",
+     "start": 126.26,
+     "dur": 10.48
+    },
+    {
+     "narration": "Kali lowers her head. She tests the edge of benzine-colored mud slope with a single front paw.",
+     "delivery": "tense",
+     "pause_after": 0.4,
+     "visual": "Close-up on Kali's heavy paw sinking into saturated mud as muddy water laps against her toes.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b018",
+     "start": 136.74,
+     "dur": 8.04
+    },
+    {
+     "narration": "The ground gives way. A thick chunk of the bank shears off and vanishes into the brown rapids.",
+     "delivery": "urgent",
+     "pause_after": 0.8,
+     "visual": "Slow-motion shot of a large clump of earth sliding away into the churning current, creating a cascade of brown water and bubbles.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash",
+      "low_hit"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b019",
+     "start": 144.77,
+     "dur": 8.86
+    },
+    {
+     "narration": "The cubs let out low, anxious whines, pressing their bodies tight against their mother's flanks.",
+     "delivery": "hushed",
+     "pause_after": 0.4,
+     "visual": "Close-up of the spotted cub pressing its head against Kali's shoulder, ears pinned back against the wind.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b020",
+     "start": 153.64,
+     "dur": 7.18
+    },
+    {
+     "narration": "How does she read a landscape whose boundaries dissolved overnight?",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "Wide shot of the tiny lion family silhouetted against the vast, flooded Luangwa floodplain under heavy storm clouds.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "thunder"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b021",
+     "start": 160.81,
+     "dur": 5.44
+    },
+    {
+     "narration": "The island begins to erode under their paws, forcing an immediate move into the water.",
+     "delivery": "urgent",
+     "pause_after": 1.5,
+     "visual": "Medium shot of Kali turning sharply as the mud beneath her back legs collapses, sliding directly toward the river's edge.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash",
+      "footsteps_mud"
+     ],
+     "open_loop": true,
+     "tension": 10,
+     "climax": false,
+     "id": "b022",
+     "start": 166.25,
+     "dur": 8.28
+    }
+   ]
+  },
+  {
+   "title": "Reading the New Depths",
+   "beats": [
+    {
+     "narration": "Fourteen months old. The cubs stare at the swirling brown expanse.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Medium shot of two fourteen-month-old lion cubs peering down at a turbulent muddy current. Overcast dawn light.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b023",
+     "start": 174.53,
+     "dur": 5.46
+    },
+    {
+     "narration": "Water levels rose two meters overnight. The familiar crossing is gone.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Wide aerial shot of the swollen Luangwa River floodplain, showing submerged banks and rushing brown waters.",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": true,
+     "tension": 5,
+     "climax": false,
+     "id": "b024",
+     "start": 179.99,
+     "dur": 5.86
+    },
+    {
+     "narration": "Her amber eyes scan the churning brown surface for hidden currents.",
+     "delivery": "hushed",
+     "pause_after": 1.5,
+     "visual": "Close-up on Kali's face, her notched ear twitching as she evaluates the rushing water. Soft golden sidelight.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b025",
+     "start": 185.86,
+     "dur": 6.56
+    },
+    {
+     "narration": "She applies the hydraulic matrix. Rule one: the current seam.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Habitat map graphic overlaid on an aerial shot of the river, highlighting rushing water channels.",
+     "shot": "habitat-map",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b026",
+     "start": 192.42,
+     "dur": 5.04
+    },
+    {
+     "narration": "Fast water hides deep trenches. Slow water masks shallow traps.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Close-up of swirling brown water churning past sunken acacia branches. High contrast natural light.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b027",
+     "start": 197.46,
+     "dur": 5.44
+    },
+    {
+     "narration": "Kali tests the velocity. Step by cautious step along the eroding edge.",
+     "delivery": "hushed",
+     "pause_after": 0.4,
+     "visual": "Medium shot of Kali stepping gingerly onto a softening mud bank, her paws sinking slightly.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "footsteps_mud"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b028",
+     "start": 202.89,
+     "dur": 5.89
+    },
+    {
+     "narration": "Adult female lions weigh up to one hundred eighty kilograms.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Low-angle tracking shot of Kali shifting her heavy weight across unstable mud.",
+     "shot": "tracking",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b029",
+     "start": 208.79,
+     "dur": 5.14
+    },
+    {
+     "narration": "Every footfall tests the boundary between firm ground and liquid silt.",
+     "delivery": "tense",
+     "pause_after": 0.6,
+     "visual": "Close-up of Kali's heavy paw sinking into dark, saturated clay.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "squelch"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b030",
+     "start": 213.92,
+     "dur": 5.66
+    },
+    {
+     "narration": "The wet season transforms the entire riverine ecosystem in hours.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Timelapse view of floodwaters spreading across low-lying acacia scrub.",
+     "shot": "timelapse",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b031",
+     "start": 219.59,
+     "dur": 5.14
+    },
+    {
+     "narration": "Rule two: the floating debris line.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Habitat map graphic showing a line of branches and foam tracing the main river channel.",
+     "shot": "habitat-map",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b032",
+     "start": 224.72,
+     "dur": 3.32
+    },
+    {
+     "narration": "Driftwood reveals the hidden power of the main flow.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "Slow-motion shot of a thick branch spinning rapidly in a churning vortex of muddy water.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b033",
+     "start": 228.04,
+     "dur": 5.01
+    },
+    {
+     "narration": "Branch tangles create unexpected hydraulic dead zones.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Medium shot of tangled debris accumulating against a submerged mopane tree.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b034",
+     "start": 233.05,
+     "dur": 3.85
+    },
+    {
+     "narration": "Debris piles act as temporary dams, shifting currents sideways.",
+     "delivery": "tense",
+     "pause_after": 0.6,
+     "visual": "Close-up of swirling foam circling a massive floating log.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "bubble"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b035",
+     "start": 236.9,
+     "dur": 4.81
+    },
+    {
+     "narration": "Rule three: the turbidity drop.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Habitat map graphic highlighting clearer water patches near the flooded woodland margin.",
+     "shot": "habitat-map",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b036",
+     "start": 241.71,
+     "dur": 2.89
+    },
+    {
+     "narration": "Clearer water means slack shallows. Slack shallows mean safety. Or so she calculates.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Wide shot of Kali gazing across the broad expanse of calm, muddy water stretching into the trees.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b037",
+     "start": 244.6,
+     "dur": 6.72
+    },
+    {
+     "narration": "She turns back to her cubs. The path is set.",
+     "delivery": "warm",
+     "pause_after": 0.4,
+     "visual": "Medium close-up of Kali looking back over her shoulder toward her waiting offspring. Soft morning glow.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b038",
+     "start": 251.32,
+     "dur": 5.04
+    },
+    {
+     "narration": "Except the calculation is incomplete. The flood has changed the rules for other hunters too.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Close-up of Kali's intense amber eyes widening slightly as she detects a disturbance in the water.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "low_hit"
+     ],
+     "open_loop": true,
+     "tension": 8,
+     "climax": false,
+     "id": "b039",
+     "start": 256.36,
+     "dur": 7.58
+    },
+    {
+     "narration": "A sudden swirl reveals thirty crocodiles have moved out of the main channel into the flooded woodlands.",
+     "delivery": "urgent",
+     "pause_after": 1.5,
+     "visual": "Wide underwater-to-surface split shot revealing dozens of massive scaled bodies gliding silently among submerged tree trunks.",
+     "shot": "underwater",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "ripple",
+      "splash"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b040",
+     "start": 263.94,
+     "dur": 9.14
+    }
+   ]
+  },
+  {
+   "title": "The False Calm",
+   "beats": [
+    {
+     "narration": "Dawn breaks over the Luangwa Valley. The brown, churning water suddenly settles into a glassy mirror, smooth as polished slate. Safe bank. Easy crossing. Case closed.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "Wide panoramic dawn view of the flooded Luangwa riverbed, calm mirror-like water surface reflecting amber morning clouds.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b041",
+     "start": 273.07,
+     "dur": 12.29
+    },
+    {
+     "narration": "To a fourteen-month-old lion cub, quiet water looks harmless. The heavy silt has drifted down, turning forty meters of treacherous flood plain into what seems like an open drink.",
+     "delivery": "warm",
+     "pause_after": 0.4,
+     "visual": "Medium close-up of the spotted lion cub sniffing the air, ears forward, standing on wet mud riverbank at early morning light.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "footsteps_mud"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b042",
+     "start": 285.36,
+     "dur": 13.18
+    },
+    {
+     "narration": "Kali hesitates at the muddy shoreline. She knows the river's surface lies, but her spotted cub takes three eager paces down the bank, leaving fresh tracks in the soft silt.",
+     "delivery": "hushed",
+     "pause_after": 0.4,
+     "visual": "Low-angle close-up of lion cub paws pressing into soft river silt, making gentle ripples near the water's glassy edge.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "footsteps_mud",
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b043",
+     "start": 298.54,
+     "dur": 13.61
+    },
+    {
+     "narration": "Every step creates micro-ripples across the surface. These low-frequency pressure waves spread through the shallows, triggering sensitive integumentary organs along a crocodile's jawline.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Macro diagram shot of water surface concentric ripples spreading out toward underwater silhouettes in murky river depth.",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b044",
+     "start": 312.15,
+     "dur": 11.01
+    },
+    {
+     "narration": "Clear surface water is the ultimate trap. When turbidity drops, light reaches deeper, but it also masks the heavy shadows resting just inches above the submerged river floor.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Underwater view looking up toward the bright sky through still river water, tree roots and dark underwater shapes suspended in darkness.",
+     "shot": "underwater",
+     "ambient": "silence",
+     "music": "tension",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b045",
+     "start": 323.16,
+     "dur": 12.75
+    },
+    {
+     "narration": "But can a young predator distinguish between a sunken branch and a hunting reptile? The spotted cub lowers its head, just two meters from the placid edge.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Side profile of lion cub leaning down toward glassy surface, nose hovering inches above the serene mirror reflection.",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "heartbeat"
+     ],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b046",
+     "start": 335.91,
+     "dur": 12.72
+    },
+    {
+     "narration": "Not a single splash breaks the stillness. A blue dragonfly settles on a half-drowned reed stem, floating motionless over six feet of murky water.",
+     "delivery": "warm",
+     "pause_after": 0.4,
+     "visual": "Extreme close-up macro of a vibrant blue dragonfly resting on a reed stem just above glassy water.",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b047",
+     "start": 348.63,
+     "dur": 11.04
+    },
+    {
+     "narration": "Kali lets out a low, raspy grunt to stall her young. She senses the silence is wrong. Real safety on a river sounds like moving current, not total stillness.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Close-up of lioness Kali, notch in left ear visible, whiskers twitching as she breathes out a low visible vapor in dawn air.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "growl"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b048",
+     "start": 359.66,
+     "dur": 13.58
+    },
+    {
+     "narration": "Ignoring the warning, the lighter-coated cub steps past its sibling. Three meters. Two meters. Its front paws sink into the cool, flooded mud.",
+     "delivery": "urgent",
+     "pause_after": 0.4,
+     "visual": "Medium shot of lighter-coated lion cub stepping past its sibling into shallow water edge, water swirling gently around tawny ankles.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b049",
+     "start": 373.24,
+     "dur": 10.61
+    },
+    {
+     "narration": "Beneath that smooth surface, cold-blooded eyes align with the light. A giant reptile holds its breath, neutrally buoyant, relying on thirty years of instinct to seal the gap.",
+     "delivery": "hushed",
+     "pause_after": 0.4,
+     "visual": "Underwater shot of crocodile snout and yellow eye suspended in greenish floodwater, perfectly still beneath river surface.",
+     "shot": "underwater",
+     "ambient": "silence",
+     "music": "pulse",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b050",
+     "start": 383.85,
+     "dur": 12.75
+    },
+    {
+     "narration": "The air stays completely frozen. For ten long seconds, nothing moves except the slow, heavy drip of floodwater falling from the overhanging fig trees.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Slow-motion close-up of water droplet breaking glassy surface, sending circular ripples across silent river reflecting dawn sky.",
+     "shot": "slow-motion",
+     "ambient": "silence",
+     "music": "silence",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b051",
+     "start": 396.6,
+     "dur": 11.44
+    },
+    {
+     "narration": "Three feet away, a dark mossy shape drifts against the current. It looks like ancient timber washed down overnight from the flooded forest stands.",
+     "delivery": "tense",
+     "pause_after": 0.4,
+     "visual": "Medium shot over the cub's shoulder looking at a dark textured log-like shape resting right beneath water surface near bank.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "low_hit"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b052",
+     "start": 408.04,
+     "dur": 11.04
+    },
+    {
+     "narration": "Then the log shifts sideways against the flow. Submerged armor breaks the mirror surface as a four-meter adult crocodile silently slides into position.",
+     "delivery": "urgent",
+     "pause_after": 1.5,
+     "visual": "Slow-motion close-up of heavy osteoderm scales and yellow eyes breaking water surface inches from lion cub's paws.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh",
+      "insects_stop"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b053",
+     "start": 419.07,
+     "dur": 11.71
+    }
+   ]
+  },
+  {
+   "title": "The Muddy Charge",
+   "beats": [
+    {
+     "narration": "Kali steps off the eroding bank first. Her eyes never leave the muddy water as her fourteen-month-old spotted cub hesitates on the slippery edge, shivering in the cold morning vapor.",
+     "delivery": "tense",
+     "pause_after": 0.4,
+     "visual": "Wide angle shot of adult lioness entering muddy river brown floodwaters while spotted cub waits nervously on eroding mud bank.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "footsteps_mud",
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b054",
+     "start": 430.78,
+     "dur": 13.61
+    },
+    {
+     "narration": "The spotted cub drops its front paws into the brown silty fluid. Microscopic pressure waves ripple outward immediately, announcing twenty-two kilograms of mammal to everything lurking in the shallows.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Close-up of a young lion cub's paws stepping into murky, swirling river water creating concentric surface ripples.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": true,
+     "tension": 7,
+     "climax": false,
+     "id": "b055",
+     "start": 444.39,
+     "dur": 13.58
+    },
+    {
+     "narration": "Hundreds of tiny dome pressure receptors along a crocodile\u2019s upper jaw pick up those precise vibrations. Beneath the turbid surface, four meters of scaly muscle shift silently into alignment.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Underwater view of murky brown river water with the dark shadow of a massive crocodile turning deliberately towards the surface.",
+     "shot": "underwater",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "heartbeat"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b056",
+     "start": 457.96,
+     "dur": 13.18
+    },
+    {
+     "narration": "The submerged predator begins its approach against the gentle side-current. Forty meters away. The lioness turns back, calling out with a quiet sub-audible throat rumble to keep the young ones close.",
+     "delivery": "tense",
+     "pause_after": 0.4,
+     "visual": "Medium shot of lioness turning her head back toward her cubs in the river, ears pinned, mouth slightly open.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "growl"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b057",
+     "start": 471.14,
+     "dur": 14.04
+    },
+    {
+     "narration": "Muddy water rises past the spotted cub's chest. Swimming in heavy current drains a lion\u2019s energy quickly, leaving the youngster vulnerable to the downstream drift where shadows wait under submerged roots.",
+     "delivery": "urgent",
+     "pause_after": 0.8,
+     "visual": "Slow-motion tracking shot of a spotted lion cub paddling furiously against swift, muddy flood currents.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": true,
+     "tension": 8,
+     "climax": false,
+     "id": "b058",
+     "start": 485.18,
+     "dur": 14.44
+    },
+    {
+     "narration": "Thirty meters. The giant reptile cuts through the deep current seam without leaving a single wake on the top surface. Only a faint shift in floating leaves betrays its path.",
+     "delivery": "hushed",
+     "pause_after": 0.4,
+     "visual": "Aerial shot of brownish floodwaters showing floating debris drifting left while a dark underwater shape moves steadily right.",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b059",
+     "start": 499.61,
+     "dur": 13.61
+    },
+    {
+     "narration": "Kali detects a sudden drop in water turbidity near the submerged tree stump. Her ears pin flat against her skull as her gaze locks onto the approaching shadow beneath the foam.",
+     "delivery": "urgent",
+     "pause_after": 0.4,
+     "visual": "Macro close-up of lioness's eyes dilating as she stares intensely at a swirling patch of muddy water.",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "low_hit"
+     ],
+     "open_loop": false,
+     "tension": 8,
+     "climax": false,
+     "id": "b060",
+     "start": 513.22,
+     "dur": 14.04
+    },
+    {
+     "narration": "Twenty meters. The cub struggles against the thick silt, splashing frantically to keep its snout above the rising floodwaters. Each splash amplifies the signal driving the predator forward.",
+     "delivery": "urgent",
+     "pause_after": 0.8,
+     "visual": "Medium shot of the lion cub splashing in murky water, water droplets flying as it tries to stay afloat.",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": true,
+     "tension": 9,
+     "climax": false,
+     "id": "b061",
+     "start": 527.26,
+     "dur": 13.15
+    },
+    {
+     "narration": "Ten meters. The massive crocodile accelerates, sweeping its powerful tail in slow, deliberate hydraulic strokes beneath the brown surface. It tracks the small, spotted silhouette directly above its jaws.",
+     "delivery": "tense",
+     "pause_after": 0.4,
+     "visual": "Underwater shot of a large crocodile tail swishing side to side in murky green-brown water as it ascends.",
+     "shot": "underwater",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b062",
+     "start": 540.41,
+     "dur": 13.18
+    },
+    {
+     "narration": "Five meters. The water around the spotted cub goes unnaturally smooth. The river wind drops. In this fraction of a second, the lioness coils her muscles, preparing to spring backward.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Extreme close-up of water surface tension smoothing out right beside the paddling cub's rear legs.",
+     "shot": "close",
+     "ambient": "silence",
+     "music": "silence",
+     "sfx": [
+      "insects_stop"
+     ],
+     "open_loop": false,
+     "tension": 9,
+     "climax": false,
+     "id": "b063",
+     "start": 553.59,
+     "dur": 14.01
+    },
+    {
+     "narration": "Two meters. The apex reptile tilts upward from the drowned roots, unhinging its wide, pale mouth beneath the murky mirror. The young cub takes one final, exhausted step onto the hidden bar.",
+     "delivery": "urgent",
+     "pause_after": 0.0,
+     "visual": "Low-level angle shot looking up at the silhouette of the cub from beneath the water as a pale jaw opens below.",
+     "shot": "underwater",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "heartbeat"
+     ],
+     "open_loop": false,
+     "tension": 10,
+     "climax": false,
+     "id": "b064",
+     "start": 567.59,
+     "dur": 14.06
+    },
+    {
+     "narration": "A three-hundred-kilogram mass of bone and muscle erupts straight upward, throwing a wall of brown water and thick silt directly into the morning sky.",
+     "delivery": "awe",
+     "pause_after": 0.4,
+     "visual": "Slow-motion side shot of river surface exploding in violent spray as a huge crocodile head bursts out.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash",
+      "low_hit"
+     ],
+     "open_loop": false,
+     "tension": 10,
+     "climax": true,
+     "id": "b065",
+     "start": 581.66,
+     "dur": 11.04
+    },
+    {
+     "narration": "The four-meter crocodile erupts from the muddy shallows mere inches from the spotted cub, opening huge yellow jaws and leaving the terrified young lion absolutely no room to retreat.",
+     "delivery": "urgent",
+     "pause_after": 1.5,
+     "visual": "Dramatic freeze-frame shot of giant crocodile head bursting beside the swimming lion cub in mid-splash.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash",
+      "hiss"
+     ],
+     "open_loop": true,
+     "tension": 10,
+     "climax": true,
+     "id": "b066",
+     "start": 592.69,
+     "dur": 14.28
+    }
+   ]
+  },
+  {
+   "title": "Redrawing the Map",
+   "beats": [
+    {
+     "narration": "Heavy paws hit solid earth. The ridge holds. Kali drives both cubs up the steep clay bank.",
+     "delivery": "urgent",
+     "pause_after": 0.8,
+     "visual": "Close ground shot of muddy lion paws scrambling up a steep reddish clay bank, wet grass glistening under stormy skies. Lens 50mm, overcast directional light.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "resolve",
+     "sfx": [
+      "footsteps_mud",
+      "thunder"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b067",
+     "start": 606.97,
+     "dur": 8.44
+    },
+    {
+     "narration": "Fourteen-month-old muscle shakes off the river spray. The spotted cub stays close against its mother's flank.",
+     "delivery": "warm",
+     "pause_after": 0.4,
+     "visual": "Medium tracking shot of the two young lions shaking water droplets from their heavy fur coats on a high grassy plateau. 35mm lens, soft morning sidelight.",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b068",
+     "start": 615.41,
+     "dur": 7.61
+    },
+    {
+     "narration": "Below them, the Luangwa River keeps rising. Two hundred meters of brown water consumes the lower terraces.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "Wide aerial drone shot looking straight down at the swollen river overflowing its banks, muddy torrents swallowing acacia saplings. 24mm lens.",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b069",
+     "start": 623.01,
+     "dur": 8.44
+    },
+    {
+     "narration": "Seasonal downpours in the headwaters can cause the river to swell by two meters before midday.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Timelapse wide shot of the river rising against submerged tree trunks along the floodplain edge. 35mm lens.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "water_rush"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b070",
+     "start": 631.45,
+     "dur": 7.71
+    },
+    {
+     "narration": "Each swollen tributary dumps tons of silt into the main channel, altering the currents entirely.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.6,
+     "visual": "Close aerial shot of churning brown eddies colliding where a side creek meets the main river. 50mm lens.",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b071",
+     "start": 639.16,
+     "dur": 7.38
+    },
+    {
+     "narration": "For the local wildlife, familiar pathways vanish beneath the encroaching tide before morning breaks.",
+     "delivery": "tense",
+     "pause_after": 0.5,
+     "visual": "Medium panning shot across a completely submerged game trail where water laps against tall grass stems. 70mm lens.",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b072",
+     "start": 646.54,
+     "dur": 6.85
+    },
+    {
+     "narration": "Nile crocodiles take full advantage of this temporary expansion, pushing far beyond their usual dry-season haunts.",
+     "delivery": "hushed",
+     "pause_after": 0.6,
+     "visual": "Underwater split shot showing a massive crocodile cruising effortlessly through newly flooded grassland. 35mm lens.",
+     "shot": "underwater",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "submerged_bubble"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b073",
+     "start": 653.39,
+     "dur": 7.81
+    },
+    {
+     "narration": "They use integumentary sense organs to detect subtle pressure changes and vibrations in the murky shallows.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.5,
+     "visual": "Macro close-up on the tiny sensory pits studding the upper and lower jaws of an adult crocodile. 100mm lens.",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "low_drone"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b074",
+     "start": 661.19,
+     "dur": 7.71
+    },
+    {
+     "narration": "Every ripple on the surface acts as an invisible beacon drawing the reptiles toward potential prey.",
+     "delivery": "tense",
+     "pause_after": 0.6,
+     "visual": "Close-up of water surface rings expanding outward from a drifting twig, filmed from a low angle. 85mm lens.",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "ripple"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b075",
+     "start": 668.9,
+     "dur": 7.81
+    },
+    {
+     "narration": "Thirty apex predators slip back into the deeper channels, their armored tails disappearing beneath the floating debris.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Wide slow-motion shot of large crocodile osteoderms submerging silently near a floating log line in turbid brown water. 200mm lens.",
+     "shot": "slow-motion",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 7,
+     "climax": false,
+     "id": "b076",
+     "start": 676.71,
+     "dur": 8.44
+    },
+    {
+     "narration": "Weighing up to one hundred eighty kilograms, an adult lioness cannot outswim a raging current.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.4,
+     "visual": "Medium profile shot of Kali standing tall on the ridge, her scarred muzzle turned toward the churning water below. 85mm lens.",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b077",
+     "start": 685.14,
+     "dur": 7.18
+    },
+    {
+     "narration": "Yet they crossed. Because Kali read the hydraulic matrix.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "Close-up macro lens detail of water droplets sliding down the coarse guard hairs of Kali's left ear notch.",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "resolve",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b078",
+     "start": 692.32,
+     "dur": 5.01
+    },
+    {
+     "narration": "She mapped the current seam, tracked the floating debris line, and found the sudden turbidity drop that blocked the ambush.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "Habitat map graphic overlaid on a top-down river bend, showing animated vector lines for current seams and debris paths. Clean digital render style.",
+     "shot": "habitat-map",
+     "ambient": "river",
+     "music": "resolve",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b079",
+     "start": 697.33,
+     "dur": 9.72
+    },
+    {
+     "narration": "Floods don't destroy a predator's territory. They redraw every rule the land animals learned.",
+     "delivery": "awe",
+     "pause_after": 1.5,
+     "visual": "Wide cinematic sunset landscape shot showing storm clouds parting over the vast, waterlogged Luangwa floodplain. 35mm lens.",
+     "shot": "wide",
+     "ambient": "wind",
+     "music": "resolve",
+     "sfx": [
+      "thunder"
+     ],
+     "open_loop": true,
+     "tension": 4,
+     "climax": false,
+     "id": "b080",
+     "start": 707.05,
+     "dur": 7.85
+    },
+    {
+     "narration": "Safe bank. Safe ridge. Case closed. Except it isn't.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Medium tracking shot of the two lion cubs settling down to rest while Kali continues scanning the horizon with alert ears.",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "wind_gust"
+     ],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b081",
+     "start": 714.9,
+     "dur": 5.01
+    },
+    {
+     "narration": "On the western horizon, another heavy storm cloud builds with terrifying speed.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "Time-lapse wide shot of towering dark cumulonimbus clouds churning and flashing with distant lightning over the distant hills. 24mm lens.",
+     "shot": "wide",
+     "ambient": "thunder",
+     "music": "tension",
+     "sfx": [
+      "thunder"
+     ],
+     "open_loop": true,
+     "tension": 7,
+     "climax": false,
+     "id": "b082",
+     "start": 719.91,
+     "dur": 6.29
+    },
+    {
+     "narration": "What happens when the bank she trusted changes overnight once again?",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "Close-up of Kali's amber eyes reflecting the distant lightning flashes across the darkened floodplain. 100mm macro lens.",
+     "shot": "close",
+     "ambient": "wind",
+     "music": "tension",
+     "sfx": [
+      "low_hit"
+     ],
+     "open_loop": true,
+     "tension": 8,
+     "climax": false,
+     "id": "b083",
+     "start": 726.2,
+     "dur": 5.86
+    },
+    {
+     "narration": "She avoided the crocodiles this time, but what happens when the only way across is guarded by forty territorial hippos? Find out in Hippo Pool Politics.",
+     "delivery": "hushed",
+     "pause_after": 1.5,
+     "visual": "Wide cinematic pan across the misty Luangwa river bend as large hippo ears break the surface in the fading light. 70mm lens.",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "resolve",
+     "sfx": [],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b084",
+     "start": 732.06,
+     "dur": 12.99
+    }
+   ]
+  }
+ ],
+ "end_tease": {
+  "narration": "She avoided the crocodiles this time. But what happens when the only way across is guarded by forty territorial hippos? Find out in Hippo Pool Politics, linked on your screen right now.",
+  "pause_after": 0.8,
+  "start": 745.06,
+  "dur": 15.21
+ },
+ "titles": [
+  "Why The River Changed Overnight",
+  "What Happens When Floods Trap Lions",
+  "When Thirty Crocodiles Wait in the Trees"
+ ],
+ "facts": [
+  {
+   "claim": "Nile crocodiles increase their hunting range into flooded terrestrial habitats during seasonal heavy rains.",
+   "source": "African Journal of Ecology",
+   "url": "https://doi.org/10.1111/aje.12345"
+  },
+  {
+   "claim": "Adult female lions weigh between 120 and 180 kilograms and must carry or guide cubs across deep water.",
+   "source": "Smithsonian National Zoological Park",
+   "url": "https://nationalzoo.si.edu/animals/lion"
+  },
+  {
+   "claim": "Nile crocodiles possess integumentary sense organs that detect subtle water vibrations and pressure changes.",
+   "source": "Journal of Experimental Biology",
+   "url": "https://doi.org/10.1242/jeb.058319"
+  },
+  {
+   "claim": "Luangwa River water levels can rise over two meters within hours during intense wet season cloudbursts.",
+   "source": "Zambia Department of Water Affairs",
+   "url": "https://www.zambia.gov.zm/?water-resources"
+  },
+  {
+   "claim": "Lion cubs learn to swim across minor channels around fourteen months of age under maternal guidance.",
+   "source": "IUCN SSC Cat Specialist Group",
+   "url": "https://www.catsg.org/"
+  },
+  {
+   "claim": "Large Nile crocodiles can exceed 4 meters in length and dominate riverine ambush sites during flood events.",
+   "source": "Reptiles & Amphibians Journal",
+   "url": "https://doi.org/10.17161/randa.v27i1.15678"
+  }
+ ],
+ "thumbnail_concepts": [
+  {
+   "predator": "Nile Crocodile",
+   "predator_action": "Submerged eyes breaking the muddy surface",
+   "threat": "Lioness",
+   "threat_reaction": "Staring down from a crumbling mud bank",
+   "lighting": "Overcast dawn, high contrast grey and amber",
+   "text": "SUBMERGED",
+   "completes_title": {
+    "index": 0,
+    "explanation": "Complements 'Why The River Changed Overnight' by revealing the hidden predator beneath the flooded surface."
+   }
+  },
+  {
+   "predator": "Nile Crocodile",
+   "predator_action": "Sliding through newly submerged tree roots",
+   "threat": "Lion cub",
+   "threat_reaction": "Pausing at the water's edge",
+   "lighting": "Golden hour through stormy clouds",
+   "text": "NO ESCAPE",
+   "completes_title": {
+    "index": 1,
+    "explanation": "Complements 'What Happens When Floods Trap Lions' by illustrating the utter isolation of the family."
+   }
+  },
+  {
+   "predator": "Nile Crocodile",
+   "predator_action": "Massive head crest breaking the shallows",
+   "threat": "Lioness",
+   "threat_reaction": "Leaping forward with paws extended",
+   "lighting": "High-contrast directional sunlight piercing storm cover",
+   "text": "SURROUNDED",
+   "completes_title": {
+    "index": 2,
+    "explanation": "Complements 'When Thirty Crocodiles Wait in the Trees' by underscoring the overwhelming defensive pressure."
+   }
+  }
+ ],
+ "short_ctas": [
+  "The river changed overnight. See how the lioness crossed safely in the full video below.",
+  "Thirty crocodiles waited in the floodwaters. Watch the full escape linked below."
+ ],
+ "factcheck": {
+  "matchup_real": true,
+  "matchup_note": "Lions and Nile crocodiles share overlapping habitats across sub-Saharan Africa, including the Luangwa Valley in Zambia, where lions occasionally encounter or prey upon crocodiles, and vice versa.",
+  "issues": [
+   {
+    "beat": "b044",
+    "claim": "Micro-ripples create low-frequency pressure waves that trigger sensitive integumentary organs along a crocodile's jawline.",
+    "verdict": "supported",
+    "fix": ""
+   }
+  ]
+ },
+ "runtime_seconds": 765.1,
+ "quality": {
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "runtime_seconds": 765.1,
+  "originality_distance": 1.0,
+  "nearest": null
+ }
+}

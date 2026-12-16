@@ -195,11 +195,16 @@ def write_script(plan: dict, max_repairs: int = 3) -> dict:
         script["quality"] = report
         if report["passed"]:
             return script
-        fixed = llm.complete_json(REPAIR_PROMPT.format(
-            issues="\n".join(f"- {i}" for i in report["errors"]),
-            draft=json.dumps({"chapters": script["chapters"], "end_tease": script["end_tease"],
-                              "titles": script["titles"], "thumbnail_concepts": script["thumbnail_concepts"]})),
-            system=_sys())
+        print("  script gate issues:\n" + "\n".join(f"   - {e}" for e in report["errors"][:25]), flush=True)
+        try:
+            fixed = llm.complete_json(REPAIR_PROMPT.format(
+                issues="\n".join(f"- {i}" for i in report["errors"]),
+                draft=json.dumps({"chapters": script["chapters"], "end_tease": script["end_tease"],
+                                  "titles": script["titles"], "thumbnail_concepts": script["thumbnail_concepts"]})),
+                system=_sys(), max_tokens=60000)
+        except llm.LLMError as exc:
+            print(f"  repair pass failed: {exc}", flush=True)
+            break
         if not isinstance(fixed, dict) or "chapters" not in fixed:
             break
         for k in ("chapters", "end_tease", "titles", "thumbnail_concepts"):

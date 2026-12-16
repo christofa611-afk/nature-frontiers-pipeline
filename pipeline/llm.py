@@ -28,7 +28,8 @@ def _provider() -> str:
     return os.environ.get("NF_LLM") or config.channel()["providers"]["llm"]
 
 
-def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens: int = 8192) -> str:
+def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens: int = 8192,
+             json_mode: bool = False) -> str:
     if config.dry_run():
         from .dryrun import fake_llm
         return fake_llm(prompt, system)
@@ -36,7 +37,7 @@ def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens
     for attempt in range(6):
         try:
             if provider == "gemini":
-                return _gemini(prompt, system, temperature, max_tokens)
+                return _gemini(prompt, system, temperature, max_tokens, json_mode)
             if provider == "groq":
                 return _openai_compat(
                     "https://api.groq.com/openai/v1",
@@ -63,8 +64,17 @@ def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens
 
 def complete_json(prompt: str, system: str = "", **kw) -> dict | list:
     """Ask for JSON and parse it, tolerating ```json fences and trailing prose."""
-    text = complete(prompt + "\n\nReturn ONLY valid JSON. No prose, no markdown fences.", system, **kw)
-    return parse_json(text)
+    kw.setdefault("json_mode", True)
+    last = None
+    for attempt in range(3):
+        text = complete(prompt + "\n\nReturn ONLY valid JSON. No prose, no markdown fences.", system, **kw)
+        try:
+            return parse_json(text)
+        except json.JSONDecodeError as exc:  # malformed or truncated output: ask again, a bit cooler
+            last = exc
+            print(f"  LLM returned invalid JSON ({exc}); retry {attempt + 1}/2", flush=True)
+            kw["temperature"] = min(kw.get("temperature", 0.8), 0.5)
+    raise LLMError(f"LLM kept returning invalid JSON: {last}")
 
 
 def parse_json(text: str):
@@ -77,20 +87,25 @@ def parse_json(text: str):
     return json.loads(text[start:end])
 
 
-def _gemini(prompt, system, temperature, max_tokens) -> str:
+def _gemini(prompt, system, temperature, max_tokens, json_mode=False) -> str:
     model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
     }
+    if json_mode:
+        body["generationConfig"]["responseMimeType"] = "application/json"
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     r = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=300)
     r.raise_for_status()
     data = r.json()
     try:
-        return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+        cand = data["candidates"][0]
+        if cand.get("finishReason") == "MAX_TOKENS":
+            print("  warning: Gemini output hit the token limit", flush=True)
+        return "".join(p.get("text", "") for p in cand["content"]["parts"])
     except (KeyError, IndexError) as exc:
         raise LLMError(f"unexpected Gemini response: {json.dumps(data)[:500]}") from exc
 

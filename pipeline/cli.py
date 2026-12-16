@@ -40,6 +40,8 @@ def produce(args) -> int:
     _save(script_path, script)
     if not script["quality"]["passed"]:
         print("SCRIPT GATE FAILED:\n- " + "\n- ".join(script["quality"]["errors"]))
+        ep.state.mkdir(parents=True, exist_ok=True)
+        shutil.copy(script_path, ep.state / "script_failed.json")  # kept for diagnosis; next run writes afresh
         return 2
 
     # 2. Narration in the owner's voice -> real timings

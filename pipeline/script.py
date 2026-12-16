@@ -68,7 +68,8 @@ EPISODE OUTLINE:
 {outline}
 
 WRITE NOW: {part}
-Target narration words for this part: {words}
+Length is a HARD requirement: write {beats} beats, each beat's narration {lo}-{hi} words, so the
+part totals about {words} words (never fewer than {min_words}).
 {extra}
 
 Return JSON: a list of beats. Each beat is
@@ -158,6 +159,36 @@ def write_outline(plan: dict) -> dict:
         system=_sys())
 
 
+EXPAND_PROMPT = """This chapter is too short: {got} words, it needs {words}. Rewrite it as a longer chapter,
+adding about {n} NEW beats (about {add} more words) of real story and well-documented science in the
+middle, keeping the opening beat and the final twist beat exactly. Same JSON beat format as given.
+
+EPISODE OUTLINE:
+{outline}
+
+CURRENT BEATS:
+{beats}
+
+Return JSON: the full list of beats for the chapter."""
+
+
+def _words(beats) -> int:
+    return sum(len(str(b.get("narration", "")).split()) for b in beats if isinstance(b, dict)) \
+        if isinstance(beats, list) else 0
+
+
+def _chapter_words(outline: dict) -> int:
+    lf = config.channel()["long_form"]
+    mid = sum(lf["target_minutes"]) / 2 * lf["words_per_minute"] * 0.9  # leave room for pauses
+    return int((mid - lf["hook_seconds"] / 60 * lf["words_per_minute"]) / max(1, len(outline.get("chapters", [])) or 5))
+
+
+def _len(words: int, cold: bool = False) -> dict:
+    if cold:
+        return {"words": words, "min_words": int(words * 0.7), "beats": 3, "lo": 6, "hi": max(8, words // 3)}
+    return {"words": words, "min_words": int(words * 0.9), "beats": max(4, round(words / 30)), "lo": 18, "hi": 40}
+
+
 def write_script(plan: dict, max_repairs: int = 3) -> dict:
     outline = write_outline(plan)
     outline_txt = json.dumps(outline, indent=1)
@@ -167,15 +198,25 @@ def write_script(plan: dict, max_repairs: int = 3) -> dict:
         outline=outline_txt, part="COLD OPEN (0:00-0:15). In medias res: the first 3 sentences drop the viewer into "
         "the tense standoff at the climax. Survival stakes within 5 seconds. End by asking the episode's question. "
         "4-5 different shots.",
-        words=int(lf["hook_seconds"] / 60 * lf["words_per_minute"]),
-        extra="No channel intro. No background history. Do not reuse any past opening."), system=_sys())
+        **_len(int(lf["hook_seconds"] / 60 * lf["words_per_minute"]) - 4, cold=True),
+        extra="No channel intro. No background history. Do not reuse any past opening. The FIRST beat must "
+              "state the survival stakes (who could die or lose everything) in under 12 words."), system=_sys())
     chapters = [{"title": "Cold open", "cold_open": True, "beats": cold_open}]
     for i, ch in enumerate(outline["chapters"]):
         extra = f"The final beat must deliver this twist as an open loop: {ch.get('ending_twist')}" if i < 4 else \
             "Resolve the question and land the thesis."
+        target = max(int(ch.get("target_words") or 0), _chapter_words(outline))
         beats = llm.complete_json(CHAPTER_PROMPT.format(
             outline=outline_txt, part=f"CHAPTER {i + 1}: {ch['title']}. {ch['summary']}",
-            words=ch.get("target_words", 350), extra=extra), system=_sys())
+            **_len(target), extra=extra), system=_sys())
+        got = _words(beats)
+        if got < 0.85 * target:  # free models under-write: one targeted expansion pass
+            print(f"  chapter {i + 1}: {got} of {target} words; expanding", flush=True)
+            more = llm.complete_json(EXPAND_PROMPT.format(
+                outline=outline_txt, beats=json.dumps(beats), got=got, words=target, add=target - got,
+                n=max(3, round((target - got) / 30))), system=_sys())
+            if isinstance(more, list) and _words(more) > got:
+                beats = more
         chapters.append({"title": ch["title"], "beats": beats})
 
     tease = llm.complete_json(

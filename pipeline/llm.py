@@ -91,21 +91,65 @@ GEMINI_CHAIN = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-la
 _dead: set[str] = set()  # models whose free quota is used up (or unknown) for this run
 
 
+_available: list[str] | None = None
+_last_call = 0.0
+
+
+def _discover() -> list[str]:
+    """Text 'flash' models this key can use right now (names change; ask the API instead of guessing)."""
+    global _available
+    if _available is None:
+        try:
+            r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                             params={"key": os.environ["GEMINI_API_KEY"], "pageSize": 200}, timeout=60)
+            r.raise_for_status()
+            names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+                     if "generateContent" in m.get("supportedGenerationMethods", [])]
+            bad = ("image", "tts", "audio", "live", "embedding", "vision", "thinking-exp", "learnlm", "gemma")
+            _available = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+            print(f"  Gemini models available: {', '.join(_available[:12])}", flush=True)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  could not list Gemini models ({type(exc).__name__}); using defaults", flush=True)
+            _available = []
+    return _available
+
+
+def _pace():
+    """Free tiers allow only a few requests per minute: space calls out instead of hammering 429s."""
+    global _last_call
+    gap = float(os.environ.get("GEMINI_MIN_INTERVAL", "13"))
+    wait = _last_call + gap - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last_call = time.time()
+
+
 def _gemini_chain(prompt, system, temperature, max_tokens, json_mode) -> str:
     """Each Gemini model has its own free quota: when one is exhausted, move to the next."""
-    models = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()] or \
+    avail = _discover()
+    preferred = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()] or \
         ([os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []) + GEMINI_CHAIN
+    if avail:  # keep preferred order, drop what the key can't use, then add the other flash models
+        rest = sorted((m for m in avail if m not in preferred), key=lambda m: ("lite" in m, "preview" in m, m))
+        models = [m for m in preferred if m in avail or m.endswith("-latest")] + rest
+    else:
+        models = preferred
     last = None
     for model in dict.fromkeys(models):
         if model in _dead:
             continue
         for attempt in range(3):
             try:
+                _pace()
                 return _gemini(prompt, system, temperature, max_tokens, json_mode, model)
             except requests.HTTPError as exc:
-                last = exc
+                code = exc.response.status_code if exc.response is not None else 0
+                if code != 404 or last is None:
+                    last = exc
                 code = exc.response.status_code if exc.response is not None else 0
                 body = exc.response.text[:400] if exc.response is not None else ""
+                if code == 429:
+                    print(f"  {model}: 429 {' '.join(body.split())[:220]}", flush=True)
                 if code == 404 or (code == 429 and ("PerDay" in body or "per day" in body.lower())):
                     print(f"  {model}: {'not available' if code == 404 else 'daily free quota used'}; next model",
                           flush=True)

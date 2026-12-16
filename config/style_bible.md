@@ -14,6 +14,8 @@ the quality gate checks the measurable rules.
   introduced at the moment the cub's ripple reaches the crocodile).
 - A teachable framework in rule-of-three form ("Tell one: slope. Tell two: cover. Tell three:
   depth.") that the viewer can apply, then applies it twice (the trap vs. the safe option).
+  The framework is the NARRATOR'S lens for the viewer, never a named method the animal
+  consciously performs. Animals act on instinct and experience; no human-style planning claims.
 - Rhetorical questions as chapter bridges: "But which bank can she trust?"
 - A false resolution before the real climax: "Safe bank. Safe drink. Case closed. Except it isn't."
 - Countdowns for tension: "Thirty meters. Twenty. Ten meters. Five meters."

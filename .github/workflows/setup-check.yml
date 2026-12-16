@@ -20,7 +20,7 @@ jobs:
           echo "  KAGGLE_KEY        ${{ vars.KAGGLE_KEY != '' }}"
           echo "  FREESOUND_API_KEY ${{ vars.FREESOUND_API_KEY != '' }}"
           echo "  NF_ENABLED        '${{ vars.NF_ENABLED }}'"
-      - run: pip install -q 'kaggle>=2.0'
+      - run: python3 -m pip install -q --user 'kaggle>=2.0'
       - name: Kaggle credential type
         env:
           NF_KAGGLE_RAW: ${{ secrets.NATURE_FRONTIERS_KAGGLE_API }}

@@ -10,3 +10,4 @@ google-auth-oauthlib>=1.2
 kaggle>=2.0
 # optional: kokoro>=0.9 (self-hosted TTS on CPU)
 pytest>=8
+six

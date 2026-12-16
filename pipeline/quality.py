@@ -8,6 +8,8 @@ Every owner rule that can be measured is checked here (rule numbers refer to doc
  N10 description: no tag lists, max 3 hashtags      P1  3 titles < 55 chars, 0-2 word thumbnail text
  P2  question + stakes before 15 s                  P3  5 chapters, twist at end of each
  P5  two 40-50 s Shorts before the climax           P6  20 s bridge to a companion episode
+ Y1-Y8 YouTube AI & automation safety guidelines (docs/YOUTUBE_POLICY.md): YMYL/fake-news, likeness and
+       profanity lexicons, runtime variety, plus the disclosure and review gates above
 """
 from __future__ import annotations
 
@@ -210,6 +212,16 @@ def check_script(script: dict) -> dict:
     if dupes:
         errors.append(f"repeated narration lines inside the script: {dupes[:2]} (N3)")
 
+    # Y-rules: YouTube AI & automation safety guidelines (docs/YOUTUBE_POLICY.md)
+    meta_text = " ".join([*map(str, script.get("titles", [])), *map(str, script.get("thumbnail_concepts", []))])
+    for sec, code in (("ymyl", "Y4"), ("likeness", "Y5"), ("profanity", "Y7")):
+        hits = policy_hits(script_text(script) + " " + meta_text, sec)
+        if hits:
+            errors.append(f"policy terms ({sec}) in script/titles: {hits[:4]} ({code})")
+    same = [p for p in _past_runtimes() if rt and abs(p - rt) < 10]
+    if same:
+        warnings.append(f"runtime {rt:.0f}s is within 10 s of a recent episode: vary lengths (Y2)")
+
     return {"passed": not errors, "errors": errors, "warnings": warnings,
             "runtime_seconds": rt, "originality_distance": round(dist, 3), "nearest": nearest}
 
@@ -294,6 +306,21 @@ def template_overlap(script: dict) -> tuple[list[str], str | None]:
 
 # --- visuals / render-level checks ----------------------------------------------------------
 
+def policy_hits(text: str, section: str) -> list[str]:
+    low = text.lower()
+    return [w for w in config.policy_lexicon().get(section, []) if re.search(rf"\b{re.escape(w)}\b", low)]
+
+
+def _past_runtimes(limit: int = 4) -> list[float]:
+    out = []
+    for p in sorted((config.ROOT / "state").glob("*/metadata.json"))[-limit:]:
+        try:
+            out.append(float(json.loads(p.read_text())["summary"]["runtime_seconds"]))
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
 def check_shots(shots: list[dict]) -> list[str]:
     """N7: no shot longer than max_shot_seconds; N5: no gore in any prompt."""
     mx = config.channel()["long_form"]["max_shot_seconds"]
@@ -302,12 +329,15 @@ def check_shots(shots: list[dict]) -> list[str]:
     from .visuals import LOOK   # LOOK itself says "no blood": check only the shot-specific part
     errs += [f"shot {s['id']} prompt has banned terms {_contains_gore(s['prompt'].replace(LOOK, ''))} (N5)"
              for s in shots if _contains_gore(s["prompt"].replace(LOOK, ""))]
+    errs += [f"shot {s['id']} prompt depicts a real/identifiable person {policy_hits(s['prompt'], 'likeness')} (Y5)"
+             for s in shots if policy_hits(s["prompt"], "likeness")]
     return errs
 
 
 def check_description(desc: str, primary_terms: list[str]) -> list[str]:
     """N10 / P7: natural prose, front-loaded terms, no tag dumps, max 3 hashtags."""
-    errs = []
+    errs = [f"description has policy terms ({sec}) {policy_hits(desc, sec)[:3]} (Y4/Y5/Y7)"
+            for sec in ("ymyl", "likeness", "profanity") if policy_hits(desc, sec)]
     head = " ".join(desc.splitlines()[:4]).lower()   # line 1-2 after the AI disclosure line + blank
     if primary_terms and not any(t.lower() in head for t in primary_terms):
         errs.append("description does not front-load the main search terms in its first lines (P7)")

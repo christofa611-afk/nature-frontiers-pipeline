@@ -29,6 +29,8 @@ CHECKLIST = [
     "Both Shorts end on a cliffhanger before the climax, have the AI label and a spoken link to the full video",
     "Narration sounds like me, natural and expressive, with no glitches or mispronunciations",
     "Nothing is reused from other creators, documentaries or news footage",
+    "No garbled on-screen text, no identifiable real people, no health/money/political advice (Y4, Y5)",
+    "Advertiser-friendly: no profanity, shock clips or distressing scenes; Altered content = Yes in Studio (Y1, Y7)",
 ]
 
 

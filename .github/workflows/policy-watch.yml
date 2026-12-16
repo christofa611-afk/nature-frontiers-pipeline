@@ -1,0 +1,25 @@
+# Weekly check of YouTube's official policy pages. Changes open an issue with proposed rule
+# updates for the owner to approve; rules are never rewritten automatically.
+name: policy-watch
+on:
+  schedule: [{cron: "0 5 * * 1"}]   # Mondays 07:00 SAST
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pyyaml
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
+        run: python scripts/policy_watch.py
+      - run: |
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          git add state/policy && git commit -m "policy-watch snapshot" || true
+          git pull --rebase && git push || true

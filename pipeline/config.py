@@ -64,3 +64,18 @@ class EpisodePaths:
 def dry_run() -> bool:
     """NF_DRY_RUN=1 replaces every network call with local placeholders (used by tests/CI)."""
     return os.environ.get("NF_DRY_RUN", "0") == "1"
+
+
+def policy_lexicon() -> dict[str, list[str]]:
+    """Sections of config/policy_lexicon.txt (ymyl, likeness, profanity)."""
+    out: dict[str, list[str]] = {}
+    sec = "misc"
+    for line in (ROOT / "config" / "policy_lexicon.txt").read_text().splitlines():
+        line = line.strip().lower()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            sec = line[1:-1]
+            continue
+        out.setdefault(sec, []).append(line)
+    return out

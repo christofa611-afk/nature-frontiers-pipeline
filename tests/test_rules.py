@@ -190,3 +190,21 @@ def test_no_scraping_sources():
     stock = (ROOT / "pipeline" / "visuals" / "stock.py").read_text().lower()
     for banned in ("youtube.com", "yt-dlp", "youtube_dl", "netflix", "bbc", "natgeo"):
         assert banned not in stock
+
+
+def test_y5_likeness_gate_blocks_real_people():
+    from pipeline import quality
+    shots = [{"id": "s1", "dur": 4, "beat": "b001", "prompt": "lioness at dawn, narrated by Attenborough"}]
+    assert any("Y5" in e for e in quality.check_shots(shots))
+
+
+def test_y8_no_headless_browser_or_scraper_in_pipeline():
+    import pathlib
+    src = " ".join(p.read_text() for p in pathlib.Path("pipeline").rglob("*.py")).lower()
+    for bad in ("selenium", "playwright", "puppeteer", "yt_dlp", "youtube-dl", "pytube"):
+        assert bad not in src
+
+
+def test_y4_ymyl_terms_caught():
+    from pipeline import quality
+    assert quality.policy_hits("This is not financial advice", "ymyl")

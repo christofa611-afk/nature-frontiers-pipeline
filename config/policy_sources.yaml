@@ -1,0 +1,20 @@
+# Official YouTube policy pages the weekly policy watch compares against its last snapshot.
+# A change opens a GitHub issue with the diff and proposed rule updates. Rules are NEVER changed
+# without the owner's approval (owner decision, Dec 16 2026).
+sources:
+  - id: altered-synthetic-disclosure
+    url: https://support.google.com/youtube/answer/14328491?hl=en
+  - id: ypp-monetization-policies   # inauthentic (formerly repetitious) + reused content
+    url: https://support.google.com/youtube/answer/1311392?hl=en
+  - id: spam-deceptive-practices
+    url: https://support.google.com/youtube/answer/2801973?hl=en
+  - id: advertiser-friendly-guidelines
+    url: https://support.google.com/youtube/answer/6162278?hl=en
+  - id: privacy-guidelines
+    url: https://support.google.com/youtube/answer/7671399?hl=en
+  - id: misinformation-policies
+    url: https://support.google.com/youtube/answer/10834785?hl=en
+  - id: community-guidelines
+    url: https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
+  - id: api-services-developer-policies
+    url: https://developers.google.com/youtube/terms/developer-policies

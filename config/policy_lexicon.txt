@@ -1,0 +1,32 @@
+# Y4/Y5/Y7 terms: a hit in narration, titles, description or shot prompts blocks the episode.
+# section: ymyl (advice on health, money, law, politics; fake news)
+[ymyl]
+medical advice
+financial advice
+investment tip
+investment advice
+health advice
+home remedy
+stock tip
+legal advice
+vote for
+election
+breaking news
+emergency alert
+# section: likeness (real identifiable people, impersonation, endorsements)
+[likeness]
+attenborough
+steve irwin
+bear grylls
+celebrity
+famous presenter
+in the voice of
+endorsed by
+# section: profanity (advertiser-friendly; none anywhere, strictest in first 30 s)
+[profanity]
+fuck
+shit
+bitch
+damn
+bastard
+asshole

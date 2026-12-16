@@ -28,6 +28,17 @@ elif raw and (raw.startswith("KGAT") or len(raw) > 40 or not re.fullmatch(r"[0-9
 elif raw:
     key = raw
 
+if not user and "KAGGLE_API_TOKEN" in out:
+    # New-style tokens carry the account: ask Kaggle who owns it (no extra secret needed).
+    os.environ["KAGGLE_API_TOKEN"] = out["KAGGLE_API_TOKEN"]
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        api = KaggleApi()
+        api.authenticate()
+        user = (api.get_config_value("username") or "").strip()
+    except Exception as e:  # noqa: BLE001
+        print(f"Could not look up Kaggle username from token: {type(e).__name__}")
+
 if user and key:
     (home / "kaggle.json").write_text(json.dumps({"username": user, "key": key}))
     (home / "kaggle.json").chmod(0o600)

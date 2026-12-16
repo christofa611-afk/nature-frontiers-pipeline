@@ -7,6 +7,6 @@ edge-tts>=6.1
 google-api-python-client>=2.120
 google-auth>=2.28
 google-auth-oauthlib>=1.2
-kaggle>=1.7.4
+kaggle>=2.0
 # optional: kokoro>=0.9 (self-hosted TTS on CPU)
 pytest>=8

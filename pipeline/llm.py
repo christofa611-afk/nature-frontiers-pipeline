@@ -117,7 +117,7 @@ def _discover() -> list[str]:
 def _pace():
     """Free tiers allow only a few requests per minute: space calls out instead of hammering 429s."""
     global _last_call
-    gap = float(os.environ.get("GEMINI_MIN_INTERVAL", "13"))
+    gap = float(os.environ.get("GEMINI_MIN_INTERVAL", "20"))
     wait = _last_call + gap - time.time()
     if wait > 0:
         time.sleep(wait)

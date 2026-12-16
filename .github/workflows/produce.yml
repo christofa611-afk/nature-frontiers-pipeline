@@ -52,6 +52,7 @@ jobs:
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY || secrets.FREESOUND_API }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
+          NF_PREVIEW_SECONDS: ${{ vars.NF_PREVIEW_SECONDS || '150' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ARGS=""

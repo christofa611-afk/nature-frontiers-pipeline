@@ -189,7 +189,61 @@ def _len(words: int, cold: bool = False) -> dict:
     return {"words": words, "min_words": int(words * 0.9), "beats": max(4, round(words / 30)), "lo": 18, "hi": 40}
 
 
-def write_script(plan: dict, max_repairs: int = 3) -> dict:
+def _sentences(text: str) -> list[str]:
+    import re
+    return [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]
+
+
+def _overlap(a: str, b: str) -> float:
+    import re
+    wa, wb = set(re.findall(r"[a-z0-9']+", a.lower())), set(re.findall(r"[a-z0-9']+", b.lower()))
+    return len(wa & wb) / max(1, min(len(wa), len(wb)))
+
+
+def normalize(script: dict) -> dict:
+    """Deterministic structure fixes the LLM keeps missing: a tight cold open and a late climax."""
+    lf = config.channel()["long_form"]
+    cold = script["chapters"][0]
+    limit = int(lf["hook_seconds"] / 60 * lf["words_per_minute"])
+    for b in cold["beats"]:
+        b["climax"] = False
+        b["pause_after"] = min(float(b.get("pause_after") or 0), 0.3)
+    while sum(len(b["narration"].split()) for b in cold["beats"]) > limit and len(cold["beats"]) > 2:
+        cold["beats"].pop(-2)  # keep the stakes line and the question
+    # climax lives in the last two chapters only
+    chs = script["chapters"]
+    for ch in chs[:-2]:
+        for b in ch["beats"]:
+            b["climax"] = False
+    late = [b for ch in chs[-2:] for b in ch["beats"]]
+    if late and not any(b.get("climax") for b in late):
+        max(late, key=lambda b: int(b.get("tension", 0) or 0))["climax"] = True
+    return number_beats(script)
+
+
+def strip_flagged(script: dict) -> int:
+    """Last resort for N4: delete the sentences the fact-checker flagged (false or uncertain)."""
+    beats = \
+        {b["id"]: (ch, b) for ch in script["chapters"] for b in ch["beats"]}
+    removed = 0
+    for i in (script.get("factcheck") or {}).get("issues", []):
+        if i.get("verdict") not in ("false", "uncertain") or i.get("beat") not in beats:
+            continue
+        ch, b = beats[i["beat"]]
+        keep = [x for x in _sentences(b["narration"]) if _overlap(x, i.get("claim", "")) < 0.6]
+        if len(keep) == len(_sentences(b["narration"])):
+            keep = []  # could not localise the claim: drop the whole line
+        removed += 1
+        if keep:
+            b["narration"] = " ".join(keep)
+        elif b in ch["beats"] and len(ch["beats"]) > 2:
+            ch["beats"].remove(b)
+        else:
+            b["narration"] = ""
+    return removed
+
+
+def write_script(plan: dict, max_repairs: int = 2) -> dict:
     outline = write_outline(plan)
     outline_txt = json.dumps(outline, indent=1)
     lf = config.channel()["long_form"]
@@ -228,7 +282,7 @@ def write_script(plan: dict, max_repairs: int = 3) -> dict:
               "titles": outline.get("titles", []), "facts": outline.get("facts", []),
               "thumbnail_concepts": outline.get("thumbnail_concepts", []),
               "short_ctas": outline.get("short_ctas", [])}
-    script = number_beats(script)
+    script = normalize(number_beats(script))
 
     for _ in range(max_repairs):
         script["factcheck"] = factcheck(script)
@@ -251,8 +305,12 @@ def write_script(plan: dict, max_repairs: int = 3) -> dict:
         for k in ("chapters", "end_tease", "titles", "thumbnail_concepts"):
             if fixed.get(k):
                 script[k] = fixed[k]
-        script = number_beats(script)
+        script = normalize(number_beats(script))
     script["factcheck"] = factcheck(script)
+    if strip_flagged(script):
+        script = normalize(script)
+        print("  removed fact-checker-flagged lines; re-checking", flush=True)
+        script["factcheck"] = factcheck(script)
     script["quality"] = quality.check_script(script)
     return script
 

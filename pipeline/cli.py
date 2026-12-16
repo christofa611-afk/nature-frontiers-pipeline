@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -73,7 +74,17 @@ def produce(args) -> int:
     if errs:
         print("SHOT GATE FAILED:\n- " + "\n- ".join(errs[:20]))
         return 2
-    allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
+    licenses = []
+    pv = int(os.environ.get("NF_PREVIEW_SECONDS", "0") or 0)
+    if pv > 0:  # fast watchable preview of the opening minutes before the long full render
+        first = [s for s in shots if s["start"] < pv]
+        first, licenses = visuals.source_all(script, first, ep.sub("visuals"))
+        _preview(script, first, ep, pv)
+        rest = [s for s in shots if s["start"] >= pv] + thumb_shots
+        rest, lic2 = visuals.source_all(script, rest, ep.sub("visuals"))
+        allshots, licenses = first + rest, licenses + lic2
+    else:
+        allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
     shots = [s for s in allshots if s["beat"] != "thumb"]
     thumb_shots = [s for s in allshots if s["beat"] == "thumb"]
     dup = uniqueness.shots_unique(shots)
@@ -146,6 +157,29 @@ def produce(args) -> int:
     else:
         print(f"review package (local): {review.write_local(ep.build, summary)}")
     return 0
+
+
+def _preview(script, shots, ep, seconds) -> None:
+    """Renders the opening `seconds` (voice, music, sfx, AI label) and puts it on a draft release."""
+    from . import assemble, audio, review
+    try:
+        d = ep.sub("preview")
+        stems = audio.build_stems(script, shots, d / "audio")
+        mix = audio.mixdown(stems, d / "mix.wav")
+        tl = assemble.render_timeline(script, shots, d / "edit", label=config.channel()["policy"]["onscreen_label"])
+        out = ep.build / f"PREVIEW_{ep.episode_id}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-i", str(tl), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "192k", "-t", str(seconds), "-shortest", "-movflags", "+faststart",
+                        str(out)], check=True, capture_output=True)
+        (ep.build / "script.md").write_text(review.script_markdown(script))
+        if os.environ.get("GITHUB_TOKEN") and not config.dry_run():
+            rel = review.create_release(f"preview-{ep.episode_id}", [out, ep.build / "script.md",
+                                                                    ep.build / "script.json"])
+            print(f"PREVIEW READY: {rel['html_url']}", flush=True)
+        else:
+            print(f"PREVIEW READY: {out}", flush=True)
+    except Exception as exc:  # noqa: BLE001  the preview must never stop the real episode
+        print(f"preview failed: {type(exc).__name__}: {exc}", flush=True)
 
 
 def publish(args) -> int:

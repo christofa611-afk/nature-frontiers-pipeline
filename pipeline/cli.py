@@ -37,7 +37,11 @@ def produce(args) -> int:
 
     # 1. Script (with repair loop against the gates)
     script_path = ep.build / "script.json"
-    script = json.loads(script_path.read_text()) if script_path.exists() and not args.redo else write_script(plan)
+    if script_path.exists() and not args.redo:
+        script = json.loads(script_path.read_text())
+    else:
+        from .script import resume_failed
+        script = (None if args.redo else resume_failed(ep.state / "script_failed.json")) or write_script(plan)
     _save(script_path, script)
     if not script["quality"]["passed"]:
         print("SCRIPT GATE FAILED:\n- " + "\n- ".join(script["quality"]["errors"]))

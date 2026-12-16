@@ -208,8 +208,19 @@ def normalize(script: dict) -> dict:
     for b in cold["beats"]:
         b["climax"] = False
         b["pause_after"] = min(float(b.get("pause_after") or 0), 0.3)
-    while sum(len(b["narration"].split()) for b in cold["beats"]) > limit and len(cold["beats"]) > 2:
+    while sum(len(b["narration"].split()) for b in cold["beats"]) > limit and len(cold["beats"]) > 3:
         cold["beats"].pop(-2)  # keep the stakes line and the question
+    for b in sorted(cold["beats"], key=lambda b: -len(b["narration"].split())):
+        if sum(len(x["narration"].split()) for x in cold["beats"]) <= limit:
+            break
+        sent = _sentences(b["narration"])
+        if len(sent) > 1:  # keep the sentence that carries the question/stakes
+            b["narration"] = next((x for x in sent if "?" in x), sent[0])
+    used = set()
+    for b in cold["beats"]:  # at least 3 different shot types in the hook
+        if b.get("shot") in used:
+            b["shot"] = next(t for t in ("close", "wide", "aerial", "medium", "slow-motion", "macro") if t not in used)
+        used.add(b.get("shot"))
     # climax lives in the last two chapters only
     chs = script["chapters"]
     for ch in chs[:-2]:
@@ -241,6 +252,26 @@ def strip_flagged(script: dict) -> int:
         else:
             b["narration"] = ""
     return removed
+
+
+def resume_failed(path) -> dict | None:
+    """Re-use the last run's script when only deterministic fixes are needed (saves ~45 min of free-tier calls)."""
+    from pathlib import Path
+    path = Path(path)
+    if not path.exists():
+        return None
+    script = normalize(json.loads(path.read_text()))
+    if strip_flagged(script):
+        script = normalize(script)
+    for _ in range(2):  # strip whatever the fresh fact-check flags, then check again
+        estimate_timings(script)
+        script["factcheck"] = factcheck(script)
+        script["quality"] = quality.check_script(script)
+        if script["quality"]["passed"] or not strip_flagged(script):
+            break
+        script = normalize(script)
+    print(f"  resumed last script: passed={script['quality']['passed']} {script['quality']['errors'][:6]}", flush=True)
+    return script if script["quality"]["passed"] else None
 
 
 def write_script(plan: dict, max_repairs: int = 2) -> dict:

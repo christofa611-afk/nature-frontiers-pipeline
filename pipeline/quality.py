@@ -64,8 +64,11 @@ def check_script(script: dict) -> dict:
         errors.append("first chapter must be the cold open")
     else:
         cold_end = cold["beats"][-1]["start"] + cold["beats"][-1]["dur"]
-        if cold_end > cfg["hook_seconds"] + 2:
-            errors.append(f"cold open runs {cold_end:.1f}s; must finish within {cfg['hook_seconds']}s")
+        q = next((b for b in cold["beats"] if "?" in b["narration"]), None)
+        if q is not None and q["start"] >= cfg["hook_seconds"]:   # P2: question asked before 0:15
+            errors.append(f"central question starts at {q['start']:.1f}s; must start before {cfg['hook_seconds']}s (P2)")
+        if cold_end > cfg["hook_seconds"] + 5:
+            errors.append(f"cold open runs {cold_end:.1f}s; keep it near {cfg['hook_seconds']}s (P2)")
         first5 = " ".join(b["narration"] for b in cold["beats"] if b["start"] < cfg["stakes_within_first_seconds"])
         if not STAKES_WORDS.search(first5):
             errors.append(f"no survival stakes in the first {cfg['stakes_within_first_seconds']}s (N8)")

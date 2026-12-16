@@ -1,1 +1,1 @@
-Put reference.wav here (2-3 min of your clean speech). Keep the repo private.
+Put reference.wav (or reference.mp3 / .m4a) here: 2-3 min of your clean speech. Keep the repo private.

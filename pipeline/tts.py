@@ -21,7 +21,8 @@ from pathlib import Path
 
 from . import config
 
-REFERENCE = config.ROOT / "assets" / "voice" / "reference.wav"
+REFERENCE = next((p for p in sorted((config.ROOT / "assets" / "voice").glob("reference.*"))
+                  if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".flac")), config.ROOT / "assets" / "voice" / "reference.wav")
 INBOX = config.ROOT / "voice" / "inbox"
 
 EDGE_VOICES = {"en": "en-GB-RyanNeural", "de": "de-DE-ConradNeural", "fr": "fr-FR-HenriNeural",

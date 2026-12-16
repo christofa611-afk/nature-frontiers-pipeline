@@ -46,6 +46,9 @@ def produce(args) -> int:
     try:
         tts.narrate_script(script, ep.sub("voice"))
     except tts.VoiceMissing as exc:
+        if tts.voice_mode() != "record":
+            print(f"VOICE MISSING: {exc}")
+            return 2
         (ep.build / "script.md").write_text(review.script_markdown(script))
         shutil.copy(script_path, ep.state / "script.json")
         if os.environ.get("GITHUB_TOKEN") and not config.dry_run():

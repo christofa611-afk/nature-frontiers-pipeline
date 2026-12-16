@@ -1,0 +1,22 @@
+# Reports which keys the pipeline can see, WITHOUT printing any value.
+name: setup-check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Repository SECRETS (true = found):"
+          echo "  GEMINI_API_KEY    ${{ secrets.GEMINI_API_KEY != '' }}"
+          echo "  KAGGLE_USERNAME   ${{ secrets.KAGGLE_USERNAME != '' }}"
+          echo "  KAGGLE_KEY        ${{ secrets.KAGGLE_KEY != '' }}"
+          echo "  FREESOUND_API_KEY ${{ secrets.FREESOUND_API_KEY != '' }}"
+          echo "  YT_CLIENT_ID      ${{ secrets.YT_CLIENT_ID != '' }}"
+          echo "  YT_CLIENT_SECRET  ${{ secrets.YT_CLIENT_SECRET != '' }}"
+          echo "  YT_REFRESH_TOKEN  ${{ secrets.YT_REFRESH_TOKEN != '' }}"
+          echo "Repository VARIABLES with the same names (should all be false):"
+          echo "  GEMINI_API_KEY    ${{ vars.GEMINI_API_KEY != '' }}"
+          echo "  KAGGLE_USERNAME   ${{ vars.KAGGLE_USERNAME != '' }}"
+          echo "  KAGGLE_KEY        ${{ vars.KAGGLE_KEY != '' }}"
+          echo "  FREESOUND_API_KEY ${{ vars.FREESOUND_API_KEY != '' }}"
+          echo "  NF_ENABLED        '${{ vars.NF_ENABLED }}'"

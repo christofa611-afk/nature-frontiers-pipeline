@@ -97,6 +97,7 @@ targets:                       # targets with tracking, NOT guarantees
 providers:
   llm: gemini                  # gemini | groq | openai_compatible (e.g. Ollama)
   tts: owner                   # owner (your recordings, else your cloned voice) | edge | kokoro
+  voice_accent: neutral_us     # owner chose neutral American (Dec 16 2026); native (your accent) | neutral_gb | neutral_us (neutral read converted to your voice)
   images: kaggle               # kaggle | comfyui | none
   video: kaggle                # kaggle | comfyui | none
   stock: [wikimedia, nasa_fws] # CC0 / public domain only by default

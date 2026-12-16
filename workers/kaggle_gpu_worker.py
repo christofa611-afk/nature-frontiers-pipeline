@@ -1,6 +1,7 @@
 """Kaggle GPU worker. Reads job.json from the attached private dataset and runs one of:
 
   kind = "visuals"  FLUX.1-schnell stills + Wan 2.1 T2V-1.3B clips (both Apache-2.0)
+  kind = "vc"       Chatterbox voice conversion: neutral-accent read -> owner's voice tone
   kind = "voice"    Chatterbox (MIT) narration cloned from the owner's reference recording
                     (voice_reference.wav in the dataset), English + dub languages,
                     expressiveness driven by each beat's delivery cue
@@ -86,6 +87,20 @@ def voice():
         manifest[it["id"]] = {"model": "chatterbox-multilingual-v3", "exaggeration": ex}
 
 
-{"visuals": visuals, "voice": voice}[job["kind"]]()
+def vc():
+    """Voice conversion: keeps the neutral read's accent and timing, swaps in the owner's voice tone."""
+    os.system("pip install -q chatterbox-tts")
+    import torchaudio as ta
+    from chatterbox.vc import ChatterboxVC
+
+    ref = f"{IN}/voice_reference.wav"
+    model = ChatterboxVC.from_pretrained("cuda")
+    for it in items:   # {id, src}
+        wav = model.generate(f"{IN}/{it['src']}", target_voice_path=ref)
+        ta.save(f"{OUT}/{it['id']}.wav", wav, model.sr)
+        manifest[it["id"]] = {"model": "chatterbox-vc"}
+
+
+{"visuals": visuals, "voice": voice, "vc": vc}[job["kind"]]()
 json.dump(manifest, open(f"{OUT}/manifest.json", "w"))
 print(f"done: {len(manifest)}/{len(items)} items in {(time.time() - T0) / 60:.0f} min")

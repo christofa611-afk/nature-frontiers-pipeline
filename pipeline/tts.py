@@ -6,7 +6,10 @@ providers.tts = owner (default). For each episode, in this order:
      chapter or one file for everything). They're transcribed with faster-whisper and split into
      beats automatically. Real recordings always win.
   2. Your cloned voice: Chatterbox (MIT, open-weight) on Kaggle's free GPU, conditioned on
-     assets/voice/reference.wav (2-3 min of your clean speech). Expressiveness follows each beat's
+     assets/voice/reference.wav (studio-cleaned with voicefx.clean_reference).
+     providers.voice_accent: native keeps your accent; neutral_gb / neutral_us make a neutral read
+     first and convert it to your voice's tone with Chatterbox voice conversion (English only;
+     dubs always use the multilingual clone). Expressiveness follows each beat's
      delivery cue (hushed / tense / urgent ...). Used for English when NF_VOICE_MODE=clone and for
      every dubbed language.
 Fallback providers (only if you switch providers.tts): edge (Microsoft neural voices) | kokoro.
@@ -56,11 +59,18 @@ def _dry(text: str, out: Path) -> Path:
 
 
 def _norm(src: Path, out: Path) -> Path:
-    """48 kHz mono, gentle broadcast chain: high-pass, de-ess-ish EQ, light compression."""
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af",
-                    "highpass=f=70,equalizer=f=6500:t=q:w=2:g=-3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120",
-                    "-ar", "48000", "-ac", "1", str(out)], check=True)
-    return out
+    """Studio polish on every narration clip (see voicefx.py)."""
+    from .voicefx import polish
+    return polish(src, out)
+
+
+def accent() -> str:
+    """native = your clone with your accent; neutral_gb / neutral_us = a neutral read converted to your voice's tone."""
+    return os.environ.get("NF_VOICE_ACCENT") or config.channel()["providers"].get("voice_accent", "native")
+
+
+NEUTRAL_SOURCE = {"neutral_gb": "en-GB-RyanNeural", "neutral_us": "en-US-AndrewNeural"}
+RATE_BY_DELIVERY = {"hushed": "-12%", "tense": "-4%", "urgent": "+6%", "awe": "-10%", "warm": "-6%", "matter-of-fact": "-2%"}
 
 
 def synth_batch(items: list[dict], outdir: Path, lang: str = "en") -> dict[str, Path]:
@@ -72,7 +82,24 @@ def synth_batch(items: list[dict], outdir: Path, lang: str = "en") -> dict[str, 
             _dry(it["text"], outdir / f"{it['id']}.wav")
     elif todo:
         prov = _provider()
-        if prov == "owner":
+        if prov == "owner" and lang == "en" and accent() in NEUTRAL_SOURCE:
+            if not REFERENCE.exists():
+                raise VoiceMissing("assets/voice/reference.wav is missing")
+            # 1) neutral-accent read on the runner (free), 2) converted to your voice's tone on the GPU
+            src_dir = outdir / "_neutral_src"
+            src_dir.mkdir(exist_ok=True)
+            for it in todo:
+                _edge(it["text"], src_dir / f"{it['id']}.wav", "en", NEUTRAL_SOURCE[accent()],
+                      RATE_BY_DELIVERY.get(it.get("delivery", ""), "-6%"))
+            from .visuals import kaggle
+            out = kaggle.run_job("vc", [{"id": it["id"], "src": f"{it['id']}.wav"} for it in todo], outdir,
+                                 extra_files=[_ref_copy(outdir), *[src_dir / f"{it['id']}.wav" for it in todo]])
+            for it in todo:
+                f = next(out.rglob(f"{it['id']}.wav"), None)
+                if f is None:
+                    raise VoiceMissing(f"voice conversion returned no audio for {it['id']}")
+                _norm(f, outdir / f"{it['id']}.wav")
+        elif prov == "owner":
             if not REFERENCE.exists():
                 raise VoiceMissing("assets/voice/reference.wav is missing: add 2-3 minutes of your clean speech")
             from .visuals import kaggle
@@ -102,16 +129,22 @@ def synth(text: str, out: Path, lang: str = "en", delivery: str = "warm") -> Pat
     return synth_batch([{"id": out.stem, "text": text, "delivery": delivery}], out.parent, lang)[out.stem]
 
 
-def _edge(text: str, out: Path, lang: str) -> Path:
+def _edge(text: str, out: Path, lang: str, voice: str | None = None, rate: str = "-6%") -> Path:
     import edge_tts
 
     mp3 = out.with_suffix(".mp3")
 
     async def run():
-        await edge_tts.Communicate(text, EDGE_VOICES.get(lang, EDGE_VOICES["en"]), rate="-6%").save(str(mp3))
+        await edge_tts.Communicate(text, voice or EDGE_VOICES.get(lang, EDGE_VOICES["en"]), rate=rate).save(str(mp3))
 
-    asyncio.run(run())
-    _norm(mp3, out)
+    for attempt in range(4):
+        try:
+            asyncio.run(run())
+            break
+        except Exception:
+            if attempt == 3:
+                raise
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1", str(out)], check=True)
     mp3.unlink(missing_ok=True)
     return out
 

@@ -37,7 +37,7 @@ def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens
     for attempt in range(6):
         try:
             if provider == "gemini":
-                return _gemini(prompt, system, temperature, max_tokens, json_mode)
+                return _gemini_chain(prompt, system, temperature, max_tokens, json_mode)
             if provider == "groq":
                 return _openai_compat(
                     "https://api.groq.com/openai/v1",
@@ -87,8 +87,43 @@ def parse_json(text: str):
     return json.loads(text[start:end])
 
 
-def _gemini(prompt, system, temperature, max_tokens, json_mode=False) -> str:
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_CHAIN = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"]
+_dead: set[str] = set()  # models whose free quota is used up (or unknown) for this run
+
+
+def _gemini_chain(prompt, system, temperature, max_tokens, json_mode) -> str:
+    """Each Gemini model has its own free quota: when one is exhausted, move to the next."""
+    models = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()] or \
+        ([os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []) + GEMINI_CHAIN
+    last = None
+    for model in dict.fromkeys(models):
+        if model in _dead:
+            continue
+        for attempt in range(3):
+            try:
+                return _gemini(prompt, system, temperature, max_tokens, json_mode, model)
+            except requests.HTTPError as exc:
+                last = exc
+                code = exc.response.status_code if exc.response is not None else 0
+                body = exc.response.text[:400] if exc.response is not None else ""
+                if code == 404 or (code == 429 and ("PerDay" in body or "per day" in body.lower())):
+                    print(f"  {model}: {'not available' if code == 404 else 'daily free quota used'}; next model",
+                          flush=True)
+                    _dead.add(model)
+                    break
+                if code in (429, 500, 502, 503, 504):
+                    time.sleep(min(60, 15 * 2 ** attempt))
+                    continue
+                raise
+        else:
+            print(f"  {model}: still rate limited; trying next model", flush=True)
+    if last is not None:
+        raise last
+    raise LLMError("no Gemini model available")
+
+
+def _gemini(prompt, system, temperature, max_tokens, json_mode=False, model=None) -> str:
+    model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],

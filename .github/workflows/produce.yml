@@ -39,13 +39,17 @@ jobs:
             EP=$(git diff --name-only HEAD~1 HEAD -- voice/inbox | head -1 | cut -d/ -f3)
           fi
           echo "id=$EP" >> "$GITHUB_OUTPUT"
-      - name: Produce
+      - name: Kaggle credentials
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NF_KAGGLE_RAW: ${{ secrets.NATURE_FRONTIERS_KAGGLE_API }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+        run: python -I scripts/kaggle_auth.py
+      - name: Produce
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY || secrets.FREESOUND_API }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

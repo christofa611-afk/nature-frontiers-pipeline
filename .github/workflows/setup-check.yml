@@ -5,12 +5,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           echo "Repository SECRETS (true = found):"
-          echo "  GEMINI_API_KEY    ${{ secrets.GEMINI_API_KEY != '' }}"
-          echo "  KAGGLE_USERNAME   ${{ secrets.KAGGLE_USERNAME != '' }}"
-          echo "  KAGGLE_KEY        ${{ secrets.KAGGLE_KEY != '' }}"
-          echo "  FREESOUND_API_KEY ${{ secrets.FREESOUND_API_KEY != '' }}"
+          echo "  Gemini    ${{ (secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION) != '' }}"
+          echo "  Kaggle    ${{ (secrets.NATURE_FRONTIERS_KAGGLE_API || secrets.KAGGLE_KEY) != '' }}"
+          echo "  Freesound ${{ (secrets.FREESOUND_API_KEY || secrets.FREESOUND_API) != '' }}"
           echo "  YT_CLIENT_ID      ${{ secrets.YT_CLIENT_ID != '' }}"
           echo "  YT_CLIENT_SECRET  ${{ secrets.YT_CLIENT_SECRET != '' }}"
           echo "  YT_REFRESH_TOKEN  ${{ secrets.YT_REFRESH_TOKEN != '' }}"
@@ -20,3 +20,10 @@ jobs:
           echo "  KAGGLE_KEY        ${{ vars.KAGGLE_KEY != '' }}"
           echo "  FREESOUND_API_KEY ${{ vars.FREESOUND_API_KEY != '' }}"
           echo "  NF_ENABLED        '${{ vars.NF_ENABLED }}'"
+      - name: Kaggle credential type
+        env:
+          NF_KAGGLE_RAW: ${{ secrets.NATURE_FRONTIERS_KAGGLE_API }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python3 -I scripts/kaggle_auth.py
+

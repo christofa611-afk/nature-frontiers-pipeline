@@ -59,6 +59,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
           NF_FORCE_LOCAL: ${{ vars.NF_FORCE_LOCAL || '0' }}
+          NF_KAGGLE_QUEUE_MAX_MIN: ${{ vars.NF_KAGGLE_QUEUE_MAX_MIN || '45' }}
           NF_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

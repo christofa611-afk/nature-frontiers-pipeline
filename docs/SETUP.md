@@ -9,7 +9,7 @@ Everything below uses free accounts. Keep the repository **private** (it holds y
 | `KAGGLE_USERNAME`, `KAGGLE_KEY` | kaggle.com > Settings > API > Create new token (verify your phone to unlock GPUs) |
 | `FREESOUND_API_KEY` | freesound.org/apiv2/apply |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | console.cloud.google.com: new project, enable *YouTube Data API v3*, *YouTube Analytics API* and *YouTube Reporting API*; OAuth consent screen (External, add yourself as test user, then publish it so tokens don't expire after 7 days); Credentials > OAuth client ID > Desktop app |
-| `YT_REFRESH_TOKEN` | on your own computer: `pip install -r requirements.txt && python -m pipeline.cli auth --client-secrets client_secret.json` |
+| `YT_REFRESH_TOKEN` | browser only, no downloads: see *YouTube token in the browser* below (or on a computer: `python -m pipeline.cli auth --client-secrets client_secret.json`) |
 | `PEXELS_API_KEY` (optional) | pexels.com/api, only if you add `pexels` to `providers.stock` |
 
 Variables (not secrets): `NF_ENABLED=true` turns on scheduled production once your secrets are in; `NF_VOICE_MODE`: `clone` (default) or `record`.
@@ -55,3 +55,17 @@ Repository secrets (Settings > Secrets and variables > Actions):
 
 Then run **Actions > zerogpu-test** once: it makes one test clip and attaches it to the run.
 Optional: **Actions > deploy-worker** deploys the nf-brain Worker (MCP endpoint `/mcp`, still endpoint `/still`).
+
+
+## YouTube token in the browser (no downloads)
+
+1. console.cloud.google.com > APIs & Services > Credentials > Create credentials > OAuth client ID > **Web application**.
+   Under *Authorised redirect URIs* add `https://developers.google.com/oauthplayground`. Save the client ID and secret
+   as the `YT_CLIENT_ID` and `YT_CLIENT_SECRET` secrets.
+2. Open https://developers.google.com/oauthplayground, click the gear (top right), tick *Use your own OAuth credentials*,
+   paste the client ID and secret.
+3. In *Step 1*, paste these three scopes into the box and click *Authorize APIs*, then sign in with the channel's
+   Google account and allow:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly`
+4. *Step 2* > *Exchange authorization code for tokens*. Copy the **Refresh token** into the `YT_REFRESH_TOKEN` secret.
+   (Publish the consent screen to "In production" first, or the token expires after 7 days.)

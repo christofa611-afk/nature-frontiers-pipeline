@@ -19,12 +19,12 @@ import sys
 import time
 
 T0 = time.time()
-BUDGET_S = float(os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
 MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 6))
 OUT = os.environ.get("NF_WORKER_OUT", "/kaggle/working")
 IN = os.environ.get("NF_WORKER_IN") or os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
 DEV = os.environ.get("NF_DEVICE", "cuda")   # "cpu" when run as a local fallback on the GitHub runner
 job = json.load(open(f"{IN}/job.json"))
+BUDGET_S = float(job.get("budget_s") or os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
 if job["kind"] in ("voice", "vc") and DEV == "cuda":
     # Install BEFORE torch is imported: chatterbox pins its own torch/numpy versions.
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], capture_output=True, text=True)

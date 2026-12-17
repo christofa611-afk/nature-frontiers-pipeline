@@ -124,8 +124,11 @@ def _show_log(user: str, slug: str, job: Path) -> None:
 def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> None:
     if max_video is None:
         max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "6"))
+    # One daily slice of GPU time that fits inside the 6-hour GitHub job (Kaggle ~30 h/week = ~4.3 h/day).
+    budget = float(os.environ.get("NF_GPU_BUDGET_S", 4 * 3600))
     out = run_job("visuals", [{k: s.get(k) for k in ("id", "kind", "prompt", "negative", "dur", "species")} for s in shots], outdir,
-                  extra={"max_video": max_video,
+                  timeout_hours=budget / 3600 + 0.6,
+                  extra={"max_video": max_video, "budget_s": budget,
                          "video_only": bool(config.channel()["policy"].get("video_only"))})
     manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
     for s in shots:

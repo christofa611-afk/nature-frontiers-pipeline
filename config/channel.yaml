@@ -35,10 +35,12 @@ shorts:
 schedule:                      # publish slots in UTC (owner is on Africa/Johannesburg, UTC+2)
   timezone: UTC
   long:                        # owner decision (Dec 17 2026): ONE long video a week (free GPU budget, EP.6 quality)
-    - {weekday: wednesday, time: "16:00"}  # 18:00 SAST / 17:00 CET / 01:00 JST next day
+    - {weekday: wednesday, time: "01:00"}  # 03:00 SAST, 1 h before the channel's strongest window
+    # Times from vidIQ subscriber activity (Dec 17 2026, 90-day sample, SAST): Wed 03:00-06:00 is the
+    # channel's best 3-hour window of the week (peak 04:00); Thu peak 21:00; Sun peak 02:00. Post ~1 h before.
   shorts:                      # both Shorts of the week's episode; each links to the live long video
-    - {weekday: thursday, time: "11:00"}   # 13:00 SAST / 12:00 CET / 20:00 JST
-    - {weekday: sunday,   time: "11:00"}
+    - {weekday: thursday, time: "18:00"}   # 20:00 SAST, before Thursday's 21:00 peak
+    - {weekday: saturday, time: "23:00"}   # Sunday 01:00 SAST, before Sunday's 02:00 peak
   skip_dates: ["2026-12-19"]   # owner decision Dec 17 2026: first episode moves to Wed Dec 23 (video-only rule, GPU quota)
   produce_days_ahead: 6        # a full week of free GPU per episode (Kaggle ~30 h + Colab)
 

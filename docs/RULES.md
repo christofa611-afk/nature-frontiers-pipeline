@@ -36,7 +36,7 @@ test in `tests/test_rules.py` that breaks the rule on purpose and expects the ga
 ## Owner rules from the brief
 - **Your voice**: narration is your recording (auto-synced) or your cloned voice. A stock voice is never used unless you change `providers.tts`.
 - **Human review before upload**: nothing reaches YouTube until you tick every box and add `approved` yourself.
-- **1 long + 2 Shorts a week** (owner decision Dec 17 2026, keeps production free at EP.6 quality): Wednesday long (18:00 SAST), Thu + Sun Shorts from that episode.
+- **1 long + 2 Shorts a week** (owner decision Dec 17 2026, keeps production free at EP.6 quality): Wednesday long at 03:00 SAST, Shorts Thu 20:00 SAST and Sun 01:00 SAST (times from the channel's own subscriber activity, Dec 17 2026).
 
 ## YouTube AI and automation safety guidelines (permanent, Dec 16 2026)
 Rules Y1-Y8 and how each is enforced: see [YOUTUBE_POLICY.md](YOUTUBE_POLICY.md). A weekly policy watch flags YouTube policy changes and proposes updates; the owner approves every change.

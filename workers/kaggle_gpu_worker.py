@@ -111,17 +111,71 @@ def _videos():
     vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
     vpipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
     vpipe.enable_model_cpu_offload()
+    qc = _ClipQC()
     per_clip = None
     for s in videos:
         if per_clip and left() < per_clip * 1.3 + 300:
             break
         t = time.time()
-        frames = vpipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
-                       num_frames=49, guidance_scale=5.0, num_inference_steps=20).frames[0]
+        best = None
+        for attempt in range(1 + QC_RETRIES):
+            g = torch.Generator("cpu").manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16) + attempt)
+            frames = vpipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
+                           num_frames=49, guidance_scale=5.0, num_inference_steps=20, generator=g).frames[0]
+            score = qc.score(frames, s)
+            if best is None or score["total"] > best[1]["total"]:
+                best = (frames, score)
+            print(f"  {s['id']} try {attempt + 1}: photoreal {score['photoreal']:.2f} "
+                  f"subject {score['subject']:.2f}", flush=True)
+            if score["pass"] or left() < 900:
+                break
+        frames, score = best
         export_to_video(frames, f"{OUT}/{s['id']}.mp4", fps=16)
-        manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B"}
-        per_clip = time.time() - t
-        print(f"  clip {s['id']} in {per_clip / 60:.1f} min", flush=True)
+        manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B", "qc": score}
+        per_clip = (time.time() - t) / (attempt + 1)
+        print(f"  clip {s['id']} in {(time.time() - t) / 60:.1f} min, qc pass={score['pass']}", flush=True)
+
+
+QC_RETRIES = int(os.environ.get("NF_QC_RETRIES", "2"))
+PHOTOREAL_MIN = float(os.environ.get("NF_PHOTOREAL_MIN", "0.70"))
+SUBJECT_MIN = float(os.environ.get("NF_SUBJECT_MIN", "0.50"))
+
+
+class _ClipQC:
+    """Zero-shot CLIP check on 3 frames: is it a real photograph (not cartoon/CGI/painting), and does the
+    animal the narration names actually appear? Owner rule: photoreal only, visuals match narration."""
+
+    STYLES = ["a real wildlife documentary photograph", "a cartoon", "an anime drawing", "an illustration",
+              "a 3D render, CGI", "a painting", "a video game screenshot"]
+
+    def __init__(self):
+        from transformers import CLIPModel, CLIPProcessor
+        mid = "openai/clip-vit-large-patch14"
+        self.model = CLIPModel.from_pretrained(mid, torch_dtype=torch.float16).to(DEV).eval()
+        self.proc = CLIPProcessor.from_pretrained(mid)
+
+    @torch.no_grad()
+    def _probs(self, images, texts):
+        x = self.proc(text=texts, images=images, return_tensors="pt", padding=True).to(DEV)
+        x["pixel_values"] = x["pixel_values"].half()
+        return self.model(**x).logits_per_image.float().softmax(-1).mean(0).cpu()
+
+    def score(self, frames, shot):
+        import numpy as np
+        from PIL import Image
+        picks = [frames[i] for i in (len(frames) // 6, len(frames) // 2, len(frames) * 5 // 6)]
+        imgs = [Image.fromarray((np.asarray(f) * 255).astype("uint8")) if np.asarray(f).dtype != np.uint8
+                else Image.fromarray(np.asarray(f)) for f in picks]
+        photoreal = float(self._probs(imgs, self.STYLES)[0])
+        named = [sp for sp in shot.get("species", []) if sp.lower() in shot["prompt"].lower()]
+        subject = 1.0
+        if named:
+            labels = [f"a photo of a {sp}" for sp in named] + [
+                "a photo of an empty landscape", "a photo of a river with no animals", "a photo of a person"]
+            subject = float(self._probs(imgs, labels)[: len(named)].sum())
+        ok = photoreal >= PHOTOREAL_MIN and subject >= SUBJECT_MIN
+        return {"photoreal": round(photoreal, 3), "subject": round(subject, 3), "pass": ok,
+                "total": round(photoreal + subject, 3)}
 
 
 EXAGGERATION = {"hushed": 0.35, "matter-of-fact": 0.45, "warm": 0.5, "awe": 0.6, "tense": 0.65, "urgent": 0.8}

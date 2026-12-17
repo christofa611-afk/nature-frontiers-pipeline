@@ -111,9 +111,9 @@ def produce(args) -> int:
     allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
     shots = [s for s in allshots if s["beat"] != "thumb"]
     thumb_shots = [s for s in allshots if s["beat"] == "thumb"]
-    vo = quality.check_video_only(shots)
+    vo = quality.check_video_only(shots) + quality.check_photoreal(shots)
     if vo and not config.dry_run():
-        print("VIDEO-ONLY GATE FAILED:\n- " + "\n- ".join(vo))
+        print("VIDEO-ONLY / PHOTOREAL GATE FAILED:\n- " + "\n- ".join(vo))
         return 2
     dup = uniqueness.shots_unique(shots)
     if dup and not config.dry_run():

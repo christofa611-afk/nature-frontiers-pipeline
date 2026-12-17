@@ -223,3 +223,21 @@ def test_dry_run_never_writes_real_state():
     out = subprocess.run([sys.executable, "-c", "from pipeline import config; print(config.STATE_DIR)"],
                          env={**os.environ, "NF_DRY_RUN": "1"}, capture_output=True, text=True, cwd=ROOT).stdout
     assert "_dryrun_state" in out
+
+
+def test_photoreal_gate_and_negatives():
+    from pipeline import quality
+    from pipeline.visuals import NEGATIVE
+    for word in ("cartoon", "anime", "3d render", "CGI", "illustration", "painting"):
+        assert word in NEGATIVE
+    ok = {"id": "a", "qc": {"pass": True, "photoreal": 0.9, "subject": 0.8}}
+    bad = {"id": "b", "qc": {"pass": False, "photoreal": 0.3, "subject": 0.8}}
+    assert quality.check_photoreal([ok]) == []
+    assert quality.check_photoreal([ok, bad])
+
+
+def test_planner_only_picks_existing_pillars():
+    from pipeline import config, planner
+    active = {s["id"] for s in config.series()["series"] if s.get("active")}
+    assert active == {"lion-vs-croc", "honey-badger-wars", "built-different"}
+    assert planner.next_episode()["series"] in active

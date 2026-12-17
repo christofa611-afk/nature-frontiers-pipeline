@@ -37,9 +37,13 @@ def next_episode(today: dt.date | None = None) -> dict:
 
     def deficit(item):
         region = series_by_id[item["series"]]["region"]
-        return REGION_TARGET.get(region, 0.1) - recent_regions[region] / total
+        # Pillars only: balance across the active series instead of across world regions.
+        n_recent = sum(1 for e in done[-6:] if e.get("series") == item["series"])
+        return -n_recent
 
-    candidates = [b for b in config.series()["backlog"] if b["idea"] not in done_ideas]
+    active = {sid for sid, s in series_by_id.items() if s.get("active", s.get("existing", False))}
+    candidates = [b for b in config.series()["backlog"]
+                  if b["idea"] not in done_ideas and b["series"] in active]
     if not candidates:
         raise SystemExit("Backlog is empty: add ideas to config/series.yaml")
     # Highest regional deficit first; stable on backlog order otherwise.

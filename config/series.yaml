@@ -1,34 +1,41 @@
 # Series = playlists. Each episode belongs to exactly one series, and every episode's
 # end tease points to the next episode in the same series (bingeable chains).
-# Regions are balanced by the planner so Europe/Asia predators appear regularly.
+# PILLARS ONLY (owner rule, Dec 17 2026): the planner picks only series with active: true,
+# which are the channel's three existing pillars. Others stay listed but inactive.
 
 series:
   - id: lion-vs-croc
+    active: true
     playlist_title: "Lion vs Crocodile Files"
     playlist_description: "Every episode of the Lion vs Crocodile Files, in order. Who really wins at the water's edge, and why."
     region: africa
     existing: true              # matches the channel's current series
     published_episodes: 6       # EP.1-EP.6 already on the channel; next is EP.7
   - id: honey-badger-wars
+    active: true
     playlist_title: "Apex Files: Honey Badger Wars"
     playlist_description: "The most fearless animal on Earth, one rival at a time."
     region: africa
     existing: true
     published_episodes: 5
   - id: built-different
+    active: true
     playlist_title: "Built Different"
     playlist_description: "The biology that lets one animal survive what kills the others."
     region: global
     existing: true
   - id: apex-asia
+    active: false
     playlist_title: "Apex Predators of Asia"
     playlist_description: "Siberian tigers, Komodo dragons, king cobras, dholes and the animals that live beside them."
     region: asia
   - id: wild-europe
+    active: false
     playlist_title: "Wild Europe: Predators Return"
     playlist_description: "Wolves, Eurasian brown bears, lynx and wolverines across Europe's wild places."
     region: europe
   - id: venom-files
+    active: false
     playlist_title: "Deadliest Venomous Encounters"
     playlist_description: "Venom, resistance and the animals that gamble on both."
     region: global
@@ -48,3 +55,10 @@ backlog:
   - {series: honey-badger-wars, idea: "Honey badger vs a leopard at a bee hive: the fight nobody wants to finish", species: [honey badger, leopard]}
   - {series: apex-asia, idea: "Snow leopard vs Himalayan ibex on a cliff where one slip ends it", species: [snow leopard, ibex]}
   - {series: venom-files, idea: "Mongoose vs black mamba: reflexes, receptors and the 1-second window", species: [mongoose, black mamba]}
+  # Pillar ideas added Dec 17 2026 (pillars-only rule)
+  - {series: lion-vs-croc, idea: "Dry season ambush: the last waterhole and the crocodile that refuses to leave it", species: [lion, nile crocodile]}
+  - {series: honey-badger-wars, idea: "Honey badger vs a pride of lionesses: why the smallest fighter walks away", species: [honey badger, lion]}
+  - {series: built-different, idea: "Built Different: the Nile crocodile's 2-hour breath-hold and the ambush it makes possible", species: [nile crocodile, wildebeest]}
+  - {series: lion-vs-croc, idea: "The crossing season: a young male lion learns the river the hard way", species: [lion, nile crocodile, wildebeest]}
+  - {series: built-different, idea: "Built Different: why a honey badger's skin lets it turn and bite back", species: [honey badger, leopard]}
+  - {series: honey-badger-wars, idea: "Honey badger vs a Cape cobra in the Kalahari: the fight decided by patience", species: [honey badger, cape cobra]}

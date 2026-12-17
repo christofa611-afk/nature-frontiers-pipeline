@@ -124,7 +124,7 @@ def _show_log(user: str, slug: str, job: Path) -> None:
 def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> None:
     if max_video is None:
         max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "6"))
-    out = run_job("visuals", [{k: s[k] for k in ("id", "kind", "prompt", "negative", "dur")} for s in shots], outdir,
+    out = run_job("visuals", [{k: s.get(k) for k in ("id", "kind", "prompt", "negative", "dur", "species")} for s in shots], outdir,
                   extra={"max_video": max_video,
                          "video_only": bool(config.channel()["policy"].get("video_only"))})
     manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
@@ -136,6 +136,8 @@ def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> N
                 shutil.move(str(f), dest)
                 s["file"] = str(dest)
                 s["model"] = manifest.get(s["id"], {}).get("model", "open-weight")
+                if manifest.get(s["id"], {}).get("qc"):
+                    s["qc"] = manifest[s["id"]]["qc"]
                 if ext != ".mp4" and s["kind"] == "video":
                     s["kind"] = "image"   # worker fell back to a still (quota/time)
                 break

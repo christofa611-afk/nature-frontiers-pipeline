@@ -21,8 +21,11 @@ from .. import config
 
 LOOK = ("photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth "
         "of field, realistic animal anatomy and fur/scale texture, no text, no watermark, no blood, no injury")
-NEGATIVE = ("blood, gore, wound, injury, dead animal, cartoon, illustration, painting, text, watermark, "
-            "logo, extra limbs, deformed, distorted anatomy, humans")
+# Photoreal only (owner rule Dec 17 2026): every stylized look is negated.
+NEGATIVE = ("blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, "
+            "painting, watercolor, 3d render, CGI, CG, video game, unreal engine, clay, toy, plastic, "
+            "stylized, cel shading, comic, pixar, disney, low quality, blurry, oversaturated, "
+            "text, subtitles, watermark, logo, extra limbs, deformed, distorted anatomy, morphing, humans")
 
 
 def _shot_lengths(total: float, start: float, cfg: dict, tense: bool) -> list[float]:

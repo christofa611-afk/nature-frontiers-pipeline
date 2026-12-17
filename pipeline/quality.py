@@ -366,6 +366,15 @@ def check_video_only(shots: list[dict]) -> list[str]:
     return [f"{len(bad)} shots are not video footage (video-only rule): {bad[:8]}"] if bad else []
 
 
+def check_photoreal(shots: list[dict]) -> list[str]:
+    """Owner rule (Dec 17 2026): photoreal only, no cartoon/CGI look, and the animal the narration names must be
+    on screen. The GPU worker scores each clip with CLIP and retries on new seeds; any clip that still fails
+    blocks the episode."""
+    bad = [f"{s['id']} (photoreal {s['qc']['photoreal']}, subject {s['qc']['subject']})"
+           for s in shots if s.get("qc") and not s["qc"].get("pass")]
+    return [f"{len(bad)} clips failed the photoreal/subject check: {bad[:6]}"] if bad else []
+
+
 def check_render(video_path, expected_seconds: float, licenses: list[dict]) -> dict:
     """Checks the finished file: duration, loudness, and that every asset has a usable licence (N1)."""
     import subprocess

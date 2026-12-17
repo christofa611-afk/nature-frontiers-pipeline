@@ -78,7 +78,7 @@ def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
     return shots
 
 
-def source_all(script: dict, shots: list[dict], outdir: Path) -> tuple[list[dict], list[dict]]:
+def source_all(script: dict, shots: list[dict], outdir: Path, max_video: int | None = None) -> tuple[list[dict], list[dict]]:
     """Fills shot['file'] for every shot. Returns (shots, licences)."""
     from . import placeholder, stock
 
@@ -125,7 +125,7 @@ def source_all(script: dict, shots: list[dict], outdir: Path) -> tuple[list[dict
                 s["kind"] = "image"
     if pending and "kaggle" in (provider_img, provider_vid):
         from . import kaggle
-        kaggle.generate(pending, outdir)
+        kaggle.generate(pending, outdir, max_video)
     elif pending and "comfyui" in (provider_img, provider_vid):
         from . import comfyui
         comfyui.generate(pending, outdir)

@@ -206,7 +206,7 @@ def _early_preview(script, ep, seconds) -> None:
         estimate_timings(s)
         s["runtime_seconds"] = round(s["end_tease"]["start"] + 1.0, 1)
         shots = visuals.plan_shots(s)
-        shots, _ = visuals.source_all(s, shots, ep.sub("preview_visuals"))
+        shots, _ = visuals.source_all(s, shots, ep.sub("preview_visuals"), max_video=0)  # stills only: fast
         _preview(s, shots, ep, s["runtime_seconds"])
     except Exception as exc:  # noqa: BLE001  the preview must never stop the real episode
         print(f"early preview failed: {type(exc).__name__}: {exc}", flush=True)

@@ -28,7 +28,8 @@ def _kaggle(*args: str) -> str:
     return subprocess.run(["kaggle", *args], check=True, capture_output=True, text=True).stdout
 
 
-def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] = (), timeout_hours: float = 8.0) -> Path:
+def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] = (), timeout_hours: float = 8.0,
+            extra: dict | None = None) -> Path:
     """Uploads job.json (+ extra files) as a private dataset, runs the worker, returns the output folder."""
     user = os.environ["KAGGLE_USERNAME"]
     tag = hashlib.md5(f"{outdir}{kind}{time.time()}".encode()).hexdigest()[:8]
@@ -37,7 +38,7 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
     shutil.rmtree(job, ignore_errors=True)
     (job / "data").mkdir(parents=True)
     (job / "kernel").mkdir()
-    (job / "data" / "job.json").write_text(json.dumps({"kind": kind, "items": items}))
+    (job / "data" / "job.json").write_text(json.dumps({"kind": kind, "items": items, **(extra or {})}))
     for f in extra_files:
         shutil.copy(f, job / "data" / f.name)
     (job / "data" / "dataset-metadata.json").write_text(json.dumps(
@@ -101,8 +102,11 @@ def _show_log(user: str, slug: str, job: Path) -> None:
         print(f"could not fetch Kaggle log: {exc}", flush=True)
 
 
-def generate(shots: list[dict], outdir: Path) -> None:
-    out = run_job("visuals", [{k: s[k] for k in ("id", "kind", "prompt", "negative", "dur")} for s in shots], outdir)
+def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> None:
+    if max_video is None:
+        max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "6"))
+    out = run_job("visuals", [{k: s[k] for k in ("id", "kind", "prompt", "negative", "dur")} for s in shots], outdir,
+                  extra={"max_video": max_video})
     manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
     for s in shots:
         for ext in (".mp4", ".png", ".jpg"):

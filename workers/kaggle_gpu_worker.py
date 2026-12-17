@@ -11,6 +11,7 @@ NOT TESTED ON A REAL GPU from the build environment. Expect to tune batch sizes 
 on the first run (see docs/SETUP.md, "First GPU run").
 """
 import glob
+import hashlib
 import json
 import os
 import subprocess
@@ -19,7 +20,7 @@ import time
 
 T0 = time.time()
 BUDGET_S = float(os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
-MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 24))
+MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 6))
 OUT = "/kaggle/working"
 IN = os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
 job = json.load(open(f"{IN}/job.json"))
@@ -41,41 +42,55 @@ def left():
 
 
 def visuals():
+    """Stills for EVERY shot first (fast), then hero video clips in the time left (mp4 wins over png)."""
     os.system("pip install -q -U diffusers transformers accelerate sentencepiece imageio imageio-ffmpeg ftfy")
-    videos = [s for s in items if s["kind"] == "video"][:MAX_VIDEO]
-    if videos:
-        from diffusers import AutoencoderKLWan, WanPipeline
-        from diffusers.utils import export_to_video
+    from diffusers import EulerDiscreteScheduler, StableDiffusionXLPipeline, UNet2DConditionModel
+    from huggingface_hub import hf_hub_download
+    from safetensors.torch import load_file
 
-        mid = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
-        vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
-        pipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
-        pipe.enable_model_cpu_offload()
-        per_clip = None
-        for s in videos:
-            if per_clip and left() < per_clip * 1.5 + 3600:   # keep an hour for stills
-                break
-            t = time.time()
-            frames = pipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
-                          num_frames=81, guidance_scale=5.0, num_inference_steps=30).frames[0]
-            export_to_video(frames, f"{OUT}/{s['id']}.mp4", fps=16)
-            manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B"}
-            per_clip = time.time() - t
-        del pipe
-        torch.cuda.empty_cache()
-
-    from diffusers import FluxPipeline
-
-    pipe = FluxPipeline.from_pretrained("black-forest-labs/FLUX.1-schnell", torch_dtype=torch.float16)
-    pipe.enable_model_cpu_offload()
-    for s in items:
-        if s["id"] in manifest or left() < 600:
-            continue
-        img = pipe(s["prompt"][:700], height=768, width=1344, guidance_scale=0.0, num_inference_steps=4,
-                   max_sequence_length=256,
-                   generator=torch.Generator("cpu").manual_seed(hash(s["id"]) & 0xFFFF)).images[0]
+    # SDXL base 1.0 (CreativeML Open RAIL++-M) + SDXL-Lightning 4-step UNet (OpenRAIL++): ungated, commercial use OK
+    base = "stabilityai/stable-diffusion-xl-base-1.0"
+    unet = UNet2DConditionModel.from_config(base, subfolder="unet").to("cuda", torch.float16)
+    unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_unet.safetensors"),
+                                   device="cuda"))
+    pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=unet, torch_dtype=torch.float16, variant="fp16").to("cuda")
+    pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
+    print(f"stills model ready at {(time.time() - T0) / 60:.1f} min; {len(items)} shots", flush=True)
+    for n, s in enumerate(items):
+        if left() < 600:
+            break
+        img = pipe(s["prompt"][:600], num_inference_steps=4, guidance_scale=0.0, width=1344, height=768,
+                   generator=torch.Generator("cuda").manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16))
+                   ).images[0]
         img.save(f"{OUT}/{s['id']}.png")
-        manifest[s["id"]] = {"model": "FLUX.1-schnell"}
+        manifest[s["id"]] = {"model": "SDXL-Lightning"}
+        if n % 25 == 0:
+            print(f"  still {n}/{len(items)} at {(time.time() - T0) / 60:.1f} min", flush=True)
+    del pipe, unet
+    torch.cuda.empty_cache()
+
+    max_video = int(job.get("max_video", MAX_VIDEO))
+    videos = [s for s in items if s["kind"] == "video"][:max_video]
+    if not videos:
+        return
+    from diffusers import AutoencoderKLWan, WanPipeline
+    from diffusers.utils import export_to_video
+
+    mid = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"   # Apache-2.0
+    vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
+    vpipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
+    vpipe.enable_model_cpu_offload()
+    per_clip = None
+    for s in videos:
+        if per_clip and left() < per_clip * 1.3 + 300:
+            break
+        t = time.time()
+        frames = vpipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
+                       num_frames=49, guidance_scale=5.0, num_inference_steps=20).frames[0]
+        export_to_video(frames, f"{OUT}/{s['id']}.mp4", fps=16)
+        manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B"}
+        per_clip = time.time() - t
+        print(f"  clip {s['id']} in {per_clip / 60:.1f} min", flush=True)
 
 
 EXAGGERATION = {"hushed": 0.35, "matter-of-fact": 0.45, "warm": 0.5, "awe": 0.6, "tense": 0.65, "urgent": 0.8}

@@ -11,7 +11,7 @@ a 13-minute video is rare even for top channels; 45 to 60% is a strong result.
 | Part | Free tool | Where it falls short |
 |---|---|---|
 | AI video | Wan 2.1 1.3B on Kaggle's free GPU (~30 h/week) | ~5 s clips at 480p, upscaled. Animal anatomy can warp. The free quota gives roughly 20–25 hero clips per episode, not 13 minutes of motion. Most of each episode is AI stills with camera moves. |
-| AI stills | FLUX.1-schnell on Kaggle | Good photorealism, but the same lioness can look different between shots. Prompts carry a fixed character description to limit this. |
+| AI stills | SDXL base 1.0 + SDXL-Lightning 4-step on Kaggle (ungated, Open RAIL++; FLUX.1-schnell needs a Hugging Face login) | Good photorealism, but the same lioness can look different between shots. Prompts carry a fixed character description to limit this. |
 | Voice clone | Chatterbox (MIT) on Kaggle | Close to your voice, sometimes with odd emphasis. Your own recordings will always sound better. Output carries an inaudible watermark. |
 | Script/fact-check | Gemini free tier | Rate-limited, and it can still be wrong. The fact-check pass catches a lot, not everything: your spot-check box stays. |
 | Stock | Wikimedia CC0/PD | Few high-quality wildlife clips; mostly stills. |

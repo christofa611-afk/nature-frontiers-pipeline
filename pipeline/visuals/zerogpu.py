@@ -123,7 +123,7 @@ def generate(shots: list[dict], outdir: Path, max_clips: int | None = None) -> i
                 print(f"  {s['id']}: no photoreal first frame after 3 tries {sq}", flush=True)
                 fails += 1
                 continue
-            vid = _i2v(client, frame, s["prompt"], s["negative"], min(5.0, max(2.0, float(s["dur"]))), seed)
+            vid = _i2v(client, frame, s["prompt"], s["negative"], min(5.0, max(2.0, float(s["dur"]) + 0.3)), seed)
             dest = outdir / f"{s['id']}.mp4"
             shutil.copy(vid, dest)
             qc = qc_cpu.score_video(dest, s)

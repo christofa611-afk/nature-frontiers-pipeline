@@ -292,3 +292,13 @@ def test_zerogpu_stops_on_quota(tmp_path, monkeypatch):
     monkeypatch.setattr(zerogpu, "still", boom)
     shots = [{"id": str(i), "kind": "video", "prompt": "lion", "negative": "", "dur": 4} for i in range(5)]
     assert zerogpu.generate(shots, tmp_path) == 0 and len(calls) == 1
+
+
+def test_natural_speed_no_slow_motion():
+    # Owner rule (Dec 17 2026): animals move at natural real-time pace.
+    src = (ROOT / "pipeline" / "assemble.py").read_text()
+    assert "setpts=" not in src and "minterpolate" in src
+    cfg = config.channel()["long_form"]
+    assert cfg["natural_speed"] and cfg["max_shot_seconds"] <= 5
+    from pipeline.visuals import LOOK, NEGATIVE
+    assert "natural real-time speed" in LOOK and "slow motion" in NEGATIVE

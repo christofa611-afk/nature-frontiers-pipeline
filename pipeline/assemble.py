@@ -9,6 +9,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from . import config
+
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1920, 1080, 30
@@ -65,9 +67,16 @@ def render_shot(shot: dict, outdir: Path, beat_text: str = "", label_filter: str
     else:
         src_dur = float(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)]).strip() or dur)
-        stretch = min(1.6, max(1.0, dur / max(src_dur, 0.1)))    # slow-mo up to 1.6x, then hold last frame
-        vf = (f"setpts={stretch:.3f}*PTS,fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
-              f"crop={W}:{H},tpad=stop_mode=clone:stop_duration={dur},{GRADE}{label_filter}")
+        # Owner rule (Dec 17 2026): natural pace. Never slow down or speed up a clip (setpts stays 1.0).
+        # 16 -> 30 fps by motion interpolation (adds in-between frames, same real-time speed); a clip longer
+        # than the shot is trimmed; a clip up to 0.25 s short holds its last frame (clips are made >= shot length).
+        short = dur - src_dur
+        if short > 0.25 and config.channel()["long_form"].get("natural_speed", True):
+            raise ValueError(f"{shot['id']}: clip {src_dur:.2f}s is shorter than its {dur:.2f}s shot; "
+                             "it would need slow motion (natural-speed rule)")
+        vf = (f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,"
+              f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={W}:{H},tpad=stop_mode=clone:stop_duration=0.3,{GRADE}{label_filter}")
         _run(["ffmpeg", "-y", "-i", str(src), "-vf", vf, "-frames:v", str(frames), *ENC, "-an", str(out)])
     return out
 

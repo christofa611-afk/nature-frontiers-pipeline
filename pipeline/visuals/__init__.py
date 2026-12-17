@@ -20,11 +20,13 @@ from pathlib import Path
 from .. import config
 
 LOOK = ("photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth "
-        "of field, realistic animal anatomy and fur/scale texture, no text, no watermark, no blood, no injury")
+        "of field, realistic animal anatomy and fur/scale texture, natural real-time speed of movement, "
+        "no text, no watermark, no blood, no injury")
 # Photoreal only (owner rule Dec 17 2026): every stylized look is negated.
 NEGATIVE = ("blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, "
             "painting, watercolor, 3d render, CGI, CG, video game, unreal engine, clay, toy, plastic, "
             "stylized, cel shading, comic, pixar, disney, low quality, blurry, oversaturated, "
+            "slow motion, timelapse, fast forward, sped up, jerky motion, frozen, static, "
             "text, subtitles, watermark, logo, extra limbs, deformed, distorted anatomy, morphing, humans")
 
 

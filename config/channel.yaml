@@ -16,8 +16,9 @@ long_form:
   chapters: [5, 5]            # owner rule: exactly 5 chapters of ~2.5 min
   open_loop_every_seconds: [120, 180]
   first_minute_cut_every_seconds: [3, 4.5]
-  later_cut_every_seconds: [4, 5.5]   # owner rule: no shot over 6 s, a pacing cue about every 4 s
-  max_shot_seconds: 6
+  later_cut_every_seconds: [4, 5]     # owner rule: no shot over 6 s, a pacing cue about every 4 s
+  max_shot_seconds: 5          # = longest real-time AI clip (81 frames at 16 fps), so no shot is ever slowed down
+  natural_speed: true          # owner rule (Dec 17 2026): animal movement at natural real-time pace, no slow-mo/speed-up
   stakes_within_first_seconds: 5      # owner rule: tension within 5 s
   end_tease_seconds: 20        # owner rule: 20-second bridge to a companion episode in the same playlist
   min_sentence_len_stdev: 3.0  # varied sentence lengths (no flat walls of text)

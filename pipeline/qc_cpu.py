@@ -9,8 +9,9 @@ import os
 from functools import lru_cache
 
 STYLES = ["a real wildlife documentary photograph", "a cartoon", "an anime drawing", "an illustration",
-          "a 3D render, CGI", "a painting", "a video game screenshot"]
-PHOTOREAL_MIN = float(os.environ.get("NF_PHOTOREAL_MIN", "0.70"))
+          "a 3D render, CGI", "a painting", "a video game screenshot",
+              "an AI image of an animal with deformed anatomy or extra legs", "a blurry smeared distorted image"]
+PHOTOREAL_MIN = float(os.environ.get("NF_PHOTOREAL_MIN", "0.85"))
 SUBJECT_MIN = float(os.environ.get("NF_SUBJECT_MIN", "0.50"))
 
 

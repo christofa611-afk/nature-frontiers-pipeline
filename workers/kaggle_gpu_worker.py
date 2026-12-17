@@ -121,7 +121,7 @@ def _videos():
         for attempt in range(1 + QC_RETRIES):
             g = torch.Generator("cpu").manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16) + attempt)
             frames = vpipe(prompt=s["prompt"][:800], negative_prompt=s["negative"], height=480, width=832,
-                           num_frames=49, guidance_scale=5.0, num_inference_steps=20, generator=g).frames[0]
+                           num_frames=_frames(s), guidance_scale=5.0, num_inference_steps=20, generator=g).frames[0]
             score = qc.score(frames, s)
             if best is None or score["total"] > best[1]["total"]:
                 best = (frames, score)
@@ -136,8 +136,15 @@ def _videos():
         print(f"  clip {s['id']} in {(time.time() - t) / 60:.1f} min, qc pass={score['pass']}", flush=True)
 
 
+def _frames(s):
+    """Real-time length: 16 fps x shot seconds (+0.3 s spare), as 4k+1 frames for Wan, max 81 (5 s).
+    Owner rule: natural pace, so clips are never stretched into slow motion afterwards."""
+    n = int(16 * (float(s.get("dur", 3)) + 0.3))
+    return min(81, (n // 4) * 4 + 1 + (4 if n % 4 else 0))
+
+
 QC_RETRIES = int(os.environ.get("NF_QC_RETRIES", "2"))
-PHOTOREAL_MIN = float(os.environ.get("NF_PHOTOREAL_MIN", "0.70"))
+PHOTOREAL_MIN = float(os.environ.get("NF_PHOTOREAL_MIN", "0.85"))
 SUBJECT_MIN = float(os.environ.get("NF_SUBJECT_MIN", "0.50"))
 
 
@@ -146,7 +153,8 @@ class _ClipQC:
     animal the narration names actually appear? Owner rule: photoreal only, visuals match narration."""
 
     STYLES = ["a real wildlife documentary photograph", "a cartoon", "an anime drawing", "an illustration",
-              "a 3D render, CGI", "a painting", "a video game screenshot"]
+              "a 3D render, CGI", "a painting", "a video game screenshot",
+              "an AI image of an animal with deformed anatomy or extra legs", "a blurry smeared distorted image"]
 
     def __init__(self):
         from transformers import CLIPModel, CLIPProcessor

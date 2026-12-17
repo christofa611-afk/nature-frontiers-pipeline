@@ -54,9 +54,14 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
     _kaggle("kernels", "push", "-p", str(job / "kernel"))
 
     deadline = time.time() + timeout_hours * 3600
+    t0, last = time.time(), ""
     while time.time() < deadline:
         time.sleep(90)
         status = _kaggle("kernels", "status", f"{user}/{slug}-run").lower()
+        if status != last or int(time.time() - t0) % 900 < 90:
+            print(f"  kaggle {kind} ({len(items)} items) after {(time.time() - t0) / 60:.0f} min: {status.strip()[-60:]}",
+                  flush=True)
+            last = status
         if "complete" in status:
             break
         if "error" in status or "cancel" in status:

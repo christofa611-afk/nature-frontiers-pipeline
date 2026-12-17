@@ -31,6 +31,13 @@ def produce(args) -> int:
     from .script import estimate_timings, write_script
 
     plan = planner.next_episode()
+    if not args.episode and not args.redo:
+        # resume an unfinished episode (script passed, not yet packaged) instead of starting a new date's id
+        open_eps = sorted(p.parent.name for p in (config.ROOT / "state" / "episodes").glob("*/script_passed.json")
+                          if not (p.parent / "metadata.json").exists())
+        if open_eps:
+            args.episode = open_eps[-1]
+            print(f"  resuming unfinished episode {args.episode}", flush=True)
     ep = config.EpisodePaths(args.episode or plan["episode_id"])
     plan["episode_id"] = ep.episode_id
     print(f"== producing {ep.episode_id}: {plan['idea']}")
@@ -61,6 +68,12 @@ def produce(args) -> int:
     from . import checkpoint
     checkpoint.stage("voice")
     checkpoint.restore(ep.episode_id, "voice", ep.build)
+    pv = int(os.environ.get("NF_PREVIEW_SECONDS", "0") or 0)
+    if pv > 0 and tts.voice_mode() != "record" and not (ep.build / f"PREVIEW_{ep.episode_id}.mp4").exists():
+        checkpoint.stage("early preview")
+        _early_preview(script, ep, pv)
+        checkpoint.save(ep.episode_id, "voice", ep.sub("voice"))
+        checkpoint.stage("voice (full)")
     try:
         tts.narrate_script(script, ep.sub("voice"))
         checkpoint.save(ep.episode_id, "voice", ep.sub("voice"))
@@ -92,20 +105,7 @@ def produce(args) -> int:
     if errs:
         print("SHOT GATE FAILED:\n- " + "\n- ".join(errs[:20]))
         return 2
-    licenses = []
-    pv = int(os.environ.get("NF_PREVIEW_SECONDS", "0") or 0)
-    if pv > 0:  # fast watchable preview of the opening minutes before the long full render
-        first = [s for s in shots if s["start"] < pv]
-        first, licenses = visuals.source_all(script, first, ep.sub("visuals"))
-        checkpoint.save(ep.episode_id, "visuals", ep.sub("visuals"))
-        checkpoint.stage("preview render")
-        _preview(script, first, ep, pv)
-        checkpoint.stage("visuals (rest)")
-        rest = [s for s in shots if s["start"] >= pv] + thumb_shots
-        rest, lic2 = visuals.source_all(script, rest, ep.sub("visuals"))
-        allshots, licenses = first + rest, licenses + lic2
-    else:
-        allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
+    allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
     shots = [s for s in allshots if s["beat"] != "thumb"]
     thumb_shots = [s for s in allshots if s["beat"] == "thumb"]
     dup = uniqueness.shots_unique(shots)
@@ -180,6 +180,36 @@ def produce(args) -> int:
     else:
         print(f"review package (local): {review.write_local(ep.build, summary)}")
     return 0
+
+
+def _early_preview(script, ep, seconds) -> None:
+    """Voices and renders only the opening `seconds`, before the long full narration and visuals."""
+    import copy
+    from . import tts, visuals
+    from .script import estimate_timings, iter_beats
+    try:
+        s = copy.deepcopy(script)
+        estimate_timings(s)
+        keep = {b["id"] for _, _, b in iter_beats(s) if b["start"] < seconds}
+        for ch in s["chapters"]:
+            ch["beats"] = [b for b in ch["beats"] if b["id"] in keep]
+        s["chapters"] = [ch for ch in s["chapters"] if ch["beats"]]
+        beats = [b for _, _, b in iter_beats(s)]
+        paths = tts.synth_batch([{"id": b["id"], "text": b["narration"], "delivery": b.get("delivery", "warm")}
+                                 for b in beats], ep.sub("voice"))
+        for b in beats:
+            b["tts_dur"], b["audio"] = round(tts.duration(paths[b["id"]]), 3), str(paths[b["id"]])
+        sil = ep.sub("preview") / "silence.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                        "-t", "0.5", str(sil)], check=True)
+        s["end_tease"] = {"narration": "", "audio": str(sil), "tts_dur": 0.5, "delivery": "warm"}
+        estimate_timings(s)
+        s["runtime_seconds"] = round(s["end_tease"]["start"] + 1.0, 1)
+        shots = visuals.plan_shots(s)
+        shots, _ = visuals.source_all(s, shots, ep.sub("preview_visuals"))
+        _preview(s, shots, ep, s["runtime_seconds"])
+    except Exception as exc:  # noqa: BLE001  the preview must never stop the real episode
+        print(f"early preview failed: {type(exc).__name__}: {exc}", flush=True)
 
 
 def _preview(script, shots, ep, seconds) -> None:

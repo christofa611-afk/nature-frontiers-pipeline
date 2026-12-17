@@ -53,23 +53,40 @@ def visuals():
     # SDXL base 1.0 (CreativeML Open RAIL++-M) + SDXL-Lightning 4-step UNet (OpenRAIL++): ungated, commercial use OK
     base = "stabilityai/stable-diffusion-xl-base-1.0"
     dt = torch.float16 if DEV == "cuda" else torch.bfloat16
-    unet = UNet2DConditionModel.from_config(base, subfolder="unet").to(DEV, dt)
-    unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_unet.safetensors"),
-                                   device=DEV))
-    pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=unet, torch_dtype=dt, variant="fp16").to(DEV)
     w, h = (1344, 768) if DEV == "cuda" else (1024, 576)
+    todo = [s for s in items if not os.path.exists(f"{OUT}/{s['id']}.png")]
+    # Low-memory order (the CPU runner has 8 GB): encode every prompt first, free the text encoders, then load the UNet.
+    pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=None, torch_dtype=dt, variant="fp16").to(DEV)
+    embeds = {}
+    with torch.no_grad():
+        for s in todo:
+            pe, _, ppe, _ = pipe.encode_prompt(s["prompt"][:600], device=DEV, num_images_per_prompt=1,
+                                               do_classifier_free_guidance=False)
+            embeds[s["id"]] = (pe, ppe)
+    pipe.text_encoder = pipe.text_encoder_2 = None
+    import gc
+    gc.collect()
+    with torch.device("meta"):
+        unet = UNet2DConditionModel.from_config(UNet2DConditionModel.load_config(base, subfolder="unet"))
+    unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_unet.safetensors"),
+                                   device="cpu"), assign=True)
+    unet = unet.to(DEV, dt)
+    gc.collect()
+    pipe.unet = unet
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
-    print(f"stills model ready at {(time.time() - T0) / 60:.1f} min; {len(items)} shots", flush=True)
-    for n, s in enumerate(items):
+    print(f"stills model ready at {(time.time() - T0) / 60:.1f} min; {len(todo)} shots", flush=True)
+    for n, s in enumerate(todo):
         if left() < 600:
             break
-        img = pipe(s["prompt"][:600], num_inference_steps=4, guidance_scale=0.0, width=w, height=h,
+        pe, ppe = embeds[s["id"]]
+        img = pipe(prompt_embeds=pe.to(DEV), pooled_prompt_embeds=ppe.to(DEV), num_inference_steps=4,
+                   guidance_scale=0.0, width=w, height=h,
                    generator=torch.Generator(DEV).manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16))
                    ).images[0]
         img.save(f"{OUT}/{s['id']}.png")
         manifest[s["id"]] = {"model": "SDXL-Lightning"}
-        if n % 25 == 0:
-            print(f"  still {n}/{len(items)} at {(time.time() - T0) / 60:.1f} min", flush=True)
+        if n % 5 == 0:
+            print(f"  still {n}/{len(todo)} at {(time.time() - T0) / 60:.1f} min", flush=True)
     del pipe, unet
     torch.cuda.empty_cache()
 

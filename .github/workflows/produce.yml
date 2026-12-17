@@ -52,6 +52,7 @@ jobs:
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY || secrets.FREESOUND_API }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
+          NF_FORCE_LOCAL: ${{ vars.NF_FORCE_LOCAL || '1' }}  # Kaggle weekly GPU quota used up until ~Sat Dec 19
           NF_PREVIEW_SECONDS: ${{ vars.NF_PREVIEW_SECONDS || '150' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

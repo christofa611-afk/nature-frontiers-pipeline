@@ -33,6 +33,14 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
             extra: dict | None = None) -> Path:
     """Uploads job.json (+ extra files) as a private dataset, runs the worker, returns the output folder."""
     user = os.environ["KAGGLE_USERNAME"]
+    if os.environ.get("NF_FORCE_LOCAL") == "1":   # Kaggle GPU quota used up: go straight to the runner CPU
+        d = outdir / f"kaggle_{kind}" / "data"
+        shutil.rmtree(d.parent, ignore_errors=True)
+        d.mkdir(parents=True)
+        (d / "job.json").write_text(json.dumps({"kind": kind, "items": items, **(extra or {})}))
+        for f in extra_files:
+            shutil.copy(f, d / f.name)
+        return run_local(d)
     tag = hashlib.md5(f"{outdir}{kind}{time.time()}".encode()).hexdigest()[:8]
     slug = f"nf-{kind}-{tag}"
     job = outdir / f"kaggle_{kind}"

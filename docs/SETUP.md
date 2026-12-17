@@ -69,3 +69,15 @@ Optional: **Actions > deploy-worker** deploys the nf-brain Worker (MCP endpoint 
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly`
 4. *Step 2* > *Exchange authorization code for tokens*. Copy the **Refresh token** into the `YT_REFRESH_TOKEN` secret.
    (Publish the consent screen to "In production" first, or the token expires after 7 days.)
+
+
+## Cloudflare R2 storage (optional, free up to 10 GB)
+
+Keeps clips, voice lines and renders between the daily runs, uploading only new files.
+1. dash.cloudflare.com > Storage & databases > R2 > complete the R2 sign-up (Cloudflare may ask for a payment
+   method even though usage under the free allowance costs nothing). Create a bucket named `nf-media`.
+2. R2 > Manage API tokens > Create API token > permission **Object Read & Write**, bucket `nf-media`.
+3. Add the shown *Access Key ID* and *Secret Access Key* as the `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` secrets.
+4. Run **Actions > cloudflare-check**.
+
+Without R2 the pipeline keeps using the private draft-release checkpoints, which also cost nothing.

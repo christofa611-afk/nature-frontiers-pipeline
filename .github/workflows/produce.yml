@@ -64,6 +64,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           NF_WORKER_URL: ${{ vars.NF_WORKER_URL }}
           NF_WORKER_KEY: ${{ secrets.NF_WORKER_KEY }}
           NF_PREVIEW_SECONDS: ${{ inputs.preview_seconds || vars.NF_PREVIEW_SECONDS || '150' }}

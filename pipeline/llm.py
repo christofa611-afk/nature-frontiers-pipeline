@@ -34,6 +34,22 @@ def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens
         from .dryrun import fake_llm
         return fake_llm(prompt, system)
     provider = _provider()
+    try:
+        return _complete(provider, prompt, system, temperature, max_tokens, json_mode)
+    except (LLMError, requests.HTTPError) as exc:
+        if provider == "cloudflare" or not _cf_ready():
+            raise
+        # Free fallback when Gemini's free quota is used up: Llama 3.3 70B on Cloudflare Workers AI
+        # (same CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN secrets; 10,000 free neurons a day).
+        print(f"  LLM: {provider} unavailable ({type(exc).__name__}); using Cloudflare Workers AI", flush=True)
+        return _complete("cloudflare", prompt, system, temperature, max_tokens, json_mode)
+
+
+def _cf_ready() -> bool:
+    return bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"))
+
+
+def _complete(provider, prompt, system, temperature, max_tokens, json_mode) -> str:
     for attempt in range(6):
         try:
             if provider == "gemini":
@@ -44,6 +60,13 @@ def complete(prompt: str, system: str = "", temperature: float = 0.8, max_tokens
                     os.environ["GROQ_API_KEY"],
                     os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     prompt, system, temperature, max_tokens,
+                )
+            if provider == "cloudflare":
+                return _openai_compat(
+                    f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID'].strip()}/ai/v1",
+                    os.environ["CLOUDFLARE_API_TOKEN"].strip(),
+                    os.environ.get("CF_LLM_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+                    prompt, system, temperature, min(max_tokens, 8000),
                 )
             if provider == "openai_compatible":
                 return _openai_compat(

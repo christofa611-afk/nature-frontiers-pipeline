@@ -43,7 +43,17 @@ def _release(episode_id: str, create: bool = False) -> dict | None:
 
 
 def save(episode_id: str, name: str, folder: Path) -> None:
-    if not _on() or not folder.exists():
+    if config.dry_run() or not folder.exists():
+        return
+    from . import r2
+    if r2.configured():
+        try:
+            n = r2.sync_up(folder, f"episodes/{episode_id}/{name}")
+            print(f"  checkpoint saved to R2: {name} ({n} new files)", flush=True)
+            return
+        except Exception as exc:  # noqa: BLE001  fall back to the release checkpoint
+            print(f"  R2 save failed ({type(exc).__name__}: {exc}); using the release checkpoint", flush=True)
+    if not _on():
         return
     from .review import _h
     try:
@@ -64,6 +74,17 @@ def save(episode_id: str, name: str, folder: Path) -> None:
 
 
 def restore(episode_id: str, name: str, parent: Path) -> bool:
+    if config.dry_run():
+        return False
+    from . import r2
+    if r2.configured():
+        try:
+            n = r2.sync_down(f"episodes/{episode_id}/{name}", parent / name)
+            if n or (parent / name).exists():
+                print(f"  checkpoint restored from R2: {name} ({n} files)", flush=True)
+                return True
+        except Exception as exc:  # noqa: BLE001
+            print(f"  R2 restore failed ({type(exc).__name__}: {exc}); trying the release checkpoint", flush=True)
     if not _on():
         return False
     from .review import _h

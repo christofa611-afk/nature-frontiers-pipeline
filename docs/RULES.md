@@ -40,3 +40,6 @@ test in `tests/test_rules.py` that breaks the rule on purpose and expects the ga
 
 ## YouTube AI and automation safety guidelines (permanent, Dec 16 2026)
 Rules Y1-Y8 and how each is enforced: see [YOUTUBE_POLICY.md](YOUTUBE_POLICY.md). A weekly policy watch flags YouTube policy changes and proposes updates; the owner approves every change.
+
+## World-class studio standard (permanent, owner rule Dec 17 2026)
+Every production must meet world-class studio production standards. Enforced by: studio voice chain (voicefx.py) to -14 LUFS with ducking; render gate (duration, loudness, licences); no placeholder or missing visuals allowed in a package sent for review (fallbacks are listed in the review issue and must be zero to approve); 1080p output; per-shot AI checks in the human review checklist. A draft that falls short is fixed or re-rendered, never published.

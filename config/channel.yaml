@@ -102,5 +102,5 @@ providers:
   voice_accent: native         # owner chose their natural accent (Dec 16 2026); native (your accent) | neutral_gb | neutral_us (neutral read converted to your voice)
   images: kaggle               # kaggle | comfyui | none
   video: kaggle                # kaggle | comfyui | none
-  stock: [wikimedia, nasa_fws] # CC0 / public domain only by default
+  stock: []   # owner decision Dec 17 2026: AI-only video, no third-party footage of any licence
   sfx: freesound_cc0

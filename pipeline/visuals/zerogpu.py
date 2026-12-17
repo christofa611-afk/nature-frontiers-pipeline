@@ -51,6 +51,12 @@ def still(prompt: str, seed: int, dest: Path) -> Path:
                           json={"prompt": prompt[:2000], "steps": 8, "seed": seed})
         if r.status_code == 429 or "neurons" in r.text.lower() and r.status_code >= 400:
             raise QuotaExhausted("Cloudflare Workers AI daily free allocation used")
+        if r.status_code >= 400:
+            try:
+                errs = [(e.get("code"), e.get("message")) for e in r.json().get("errors", [])]
+            except ValueError:
+                errs = r.text[:200]
+            print(f"  Cloudflare said {r.status_code}: {errs}", flush=True)
         r.raise_for_status()
         raw = base64.b64decode(r.json()["result"]["image"])
     tmp = dest.with_suffix(".raw")

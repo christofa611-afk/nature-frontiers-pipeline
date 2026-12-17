@@ -4,6 +4,16 @@ from pathlib import Path
 
 from pipeline.visuals import NEGATIVE, zerogpu
 
+import os
+
+import requests
+
+v = requests.get("https://api.cloudflare.com/client/v4/user/tokens/verify", timeout=30,
+                 headers={"Authorization": f"Bearer {os.environ.get('CLOUDFLARE_API_TOKEN', '').strip()}"})
+print("Cloudflare token check:", v.status_code, [(e.get("code"), e.get("message")) for e in v.json().get("errors", [])],
+      (v.json().get("result") or {}).get("status"))
+acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+print("account id looks like a 32-char hex id:", len(acct) == 32 and all(c in "0123456789abcdef" for c in acct.lower()))
 out = Path("build/zerogpu_test")
 out.mkdir(parents=True, exist_ok=True)
 shots = [{"id": "test_lioness", "kind": "video", "dur": 5, "negative": NEGATIVE, "species": ["lioness"],

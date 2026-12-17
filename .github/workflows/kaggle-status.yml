@@ -1,6 +1,11 @@
 # Diagnostic: shows the status of recent Kaggle worker notebooks (no secret values printed).
 name: kaggle-status
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      logs: {description: "kernel refs to print log tails for (space separated)", default: ""}
+      delete_kernels: {description: "stale pipeline kernel refs to delete", default: ""}
+      delete_datasets: {description: "stale pipeline dataset refs to delete", default: ""}
 jobs:
   status:
     runs-on: ubuntu-latest
@@ -21,3 +26,17 @@ jobs:
             echo "== $k"; kaggle kernels status "$k" || true
           done
           kaggle datasets list --mine || true
+      - env:
+          LOGS: ${{ inputs.logs }}
+          DK: ${{ inputs.delete_kernels }}
+          DD: ${{ inputs.delete_datasets }}
+        run: |
+          for k in $LOGS; do
+            case "$k" in naturefrontiers/nf-*) ;; *) continue;; esac
+            d="out_$(basename $k)"; kaggle kernels output "$k" -p "$d" >/dev/null 2>&1 || true
+            for f in "$d"/*.log; do echo "==== $k"; python -c "import json,sys;print(''.join(e.get('data','') for e in json.load(open(sys.argv[1])))[-5000:])" "$f" || tail -c 5000 "$f"; done
+            ls -la "$d" | head -20
+          done
+          for k in $DK; do case "$k" in naturefrontiers/nf-*) kaggle kernels delete "$k" -y || true;; esac; done
+          for k in $DD; do case "$k" in naturefrontiers/nf-*) kaggle datasets delete "$k" -y || true;; esac; done
+          kaggle kernels list --mine --sort-by dateRun --page-size 4 || true

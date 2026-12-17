@@ -1,7 +1,7 @@
 # Makes ONE test clip with the free Cloudflare + Hugging Face ZeroGPU route and keeps it as a run artifact.
 name: zerogpu-test
 on: workflow_dispatch
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -29,3 +29,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: zerogpu-test-clip, path: build/zerogpu_test/, if-no-files-found: ignore}
+      - name: Keep the clip on the previews branch (viewable on GitHub)
+        if: success()
+        run: |
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          cp build/zerogpu_test/*.mp4 /tmp/ && git fetch origin previews || true
+          git switch previews 2>/dev/null || git switch --orphan previews
+          mkdir -p zerogpu && cp /tmp/*.mp4 zerogpu/ && git add zerogpu && git commit -m "zerogpu test clip" && git push origin previews

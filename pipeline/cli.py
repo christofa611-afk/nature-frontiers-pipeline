@@ -58,8 +58,12 @@ def produce(args) -> int:
     shutil.copy(script_path, passed_copy)  # survives a later failure (state/ is committed)
 
     # 2. Narration in the owner's voice -> real timings
+    from . import checkpoint
+    checkpoint.stage("voice")
+    checkpoint.restore(ep.episode_id, "voice", ep.build)
     try:
         tts.narrate_script(script, ep.sub("voice"))
+        checkpoint.save(ep.episode_id, "voice", ep.sub("voice"))
     except tts.VoiceMissing as exc:
         if tts.voice_mode() != "record":
             print(f"VOICE MISSING: {exc}")
@@ -78,6 +82,8 @@ def produce(args) -> int:
         return 2
 
     # 3. Visuals
+    checkpoint.stage("visuals")
+    checkpoint.restore(ep.episode_id, "visuals", ep.build)
     shots = visuals.plan_shots(script)
     thumb_shots = [{"id": f"thumbsrc_{i}", "beat": "thumb", "start": 0, "dur": 1, "kind": "image", "prompt": pr,
                     "negative": visuals.NEGATIVE, "species": script.get("species", [])}
@@ -91,7 +97,10 @@ def produce(args) -> int:
     if pv > 0:  # fast watchable preview of the opening minutes before the long full render
         first = [s for s in shots if s["start"] < pv]
         first, licenses = visuals.source_all(script, first, ep.sub("visuals"))
+        checkpoint.save(ep.episode_id, "visuals", ep.sub("visuals"))
+        checkpoint.stage("preview render")
         _preview(script, first, ep, pv)
+        checkpoint.stage("visuals (rest)")
         rest = [s for s in shots if s["start"] >= pv] + thumb_shots
         rest, lic2 = visuals.source_all(script, rest, ep.sub("visuals"))
         allshots, licenses = first + rest, licenses + lic2
@@ -105,7 +114,9 @@ def produce(args) -> int:
         return 2
     _save(ep.build / "shots.json", shots)
 
+    checkpoint.save(ep.episode_id, "visuals", ep.sub("visuals"))
     # 4. Audio layering
+    checkpoint.stage("audio + render")
     stems = audio.build_stems(script, shots, ep.sub("audio"))
     mix = audio.mixdown(stems, ep.sub("audio") / "mix_en.wav")
 

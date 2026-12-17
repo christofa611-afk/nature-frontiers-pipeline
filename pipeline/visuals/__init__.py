@@ -106,7 +106,17 @@ def source_all(script: dict, shots: list[dict], outdir: Path) -> tuple[list[dict
             s["kind"], s["diagram"] = "image", True
 
     # 3) AI images + videos on the configured GPU worker
-    pending = [s for s in shots if s["kind"] in ("image", "video")]
+    for s in shots:  # resume: reuse GPU outputs restored from a checkpoint
+        if s["kind"] in ("image", "video") and not s.get("file"):
+            for ext in (".mp4", ".png", ".jpg"):
+                f = outdir / f"{s['id']}{ext}"
+                if f.exists():
+                    s["file"], s["model"] = str(f), "open-weight"
+                    if ext != ".mp4":
+                        s["kind"] = "image"
+                    s["resumed"] = True
+                    break
+    pending = [s for s in shots if s["kind"] in ("image", "video") and not s.get("resumed")]
     provider_img = os.environ.get("NF_IMAGES") or config.channel()["providers"]["images"]
     provider_vid = os.environ.get("NF_VIDEO") or config.channel()["providers"]["video"]
     if provider_vid == "none":
@@ -119,7 +129,7 @@ def source_all(script: dict, shots: list[dict], outdir: Path) -> tuple[list[dict
     elif pending and "comfyui" in (provider_img, provider_vid):
         from . import comfyui
         comfyui.generate(pending, outdir)
-    for s in pending:
+    for s in pending + [s for s in shots if s.get("resumed")]:
         if not s.get("file") or not Path(s["file"]).exists():
             # Never ship a hole: fall back to stock, then a placeholder that the gate will flag.
             hit = stock.find(s, outdir)

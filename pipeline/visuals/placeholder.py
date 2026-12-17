@@ -37,6 +37,6 @@ def make(shot: dict, outdir: Path, size=(1920, 1080)) -> Path:
     lines.append(line)
     for i, l in enumerate(lines[:5]):
         d.text((80, 80 + i * 46), l, font=font, fill=(255, 255, 255))
-    p = outdir / f"{shot['id']}.png"
+    p = outdir / f"{shot['id']}_placeholder.png"
     img.save(p)
     return p

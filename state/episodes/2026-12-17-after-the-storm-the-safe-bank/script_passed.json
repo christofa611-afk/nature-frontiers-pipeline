@@ -1,0 +1,2056 @@
+{
+ "episode_id": "2026-12-17-after-the-storm-the-safe-bank",
+ "series": "lion-vs-croc",
+ "series_title": "Lion vs Crocodile Files",
+ "episode_number": 7,
+ "region": "africa",
+ "idea": "After the storm: the safe bank floods overnight and the lioness must re-read the river",
+ "species": [
+  "lion",
+  "nile crocodile"
+ ],
+ "previous_cliffhanger": null,
+ "outline": {
+  "logline": "A lioness must choose where her cubs drink.",
+  "question": "Which bank is safe?",
+  "universal_theme": "parental defense",
+  "range_check": "Lions and Nile crocodiles share rivers across East and southern Africa.",
+  "characters": [
+   {
+    "name_or_role": "lioness",
+    "species": "lion",
+    "age_or_size": "adult",
+    "distinctive_look": "scar on left ear"
+   }
+  ],
+  "setting": {
+   "place": "Luangwa River",
+   "season": "dry season",
+   "time_of_day": "dusk",
+   "why_danger_exists": "Water shrinks to a few pools."
+  },
+  "framework": {
+   "name": "the flood tells",
+   "rule_of_three": [
+    "slope",
+    "cover",
+    "depth"
+   ],
+   "how_applied_twice": "x"
+  },
+  "false_resolution": "x",
+  "climax": "the bank collapses and the jaws miss",
+  "thesis": "New water, new rules.",
+  "bridge": {
+   "companion_episode": "Hippo pool politics",
+   "line": "x"
+  },
+  "chapters": [
+   {
+    "title": "The night the river rose",
+    "summary": "x",
+    "target_words": 340,
+    "ending_twist": "x"
+   },
+   {
+    "title": "Reading new water",
+    "summary": "x",
+    "target_words": 340,
+    "ending_twist": "x"
+   },
+   {
+    "title": "The false calm",
+    "summary": "x",
+    "target_words": 340,
+    "ending_twist": "x"
+   },
+   {
+    "title": "The countdown",
+    "summary": "x",
+    "target_words": 340,
+    "ending_twist": "x"
+   },
+   {
+    "title": "What the flood taught",
+    "summary": "x",
+    "target_words": 340,
+    "ending_twist": "x"
+   }
+  ],
+  "facts": [
+   {
+    "claim": "fact 0",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.0"
+   },
+   {
+    "claim": "fact 1",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.1"
+   },
+   {
+    "claim": "fact 2",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.2"
+   },
+   {
+    "claim": "fact 3",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.3"
+   },
+   {
+    "claim": "fact 4",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.4"
+   },
+   {
+    "claim": "fact 5",
+    "source": "Journal of Zoology",
+    "url": "https://doi.org/10.1111/jzo.5"
+   }
+  ],
+  "titles": [
+   "Why Lions Fear Floodwater More Than Crocodiles",
+   "What Happens When a Crocodile Hunts a Flooded Bank",
+   "The Lioness Who Had to Re-Read the River"
+  ],
+  "thumbnail_concepts": [
+   {
+    "predator": "crocodile",
+    "predator_action": "surging from water",
+    "threat": "lioness",
+    "threat_reaction": "recoiling",
+    "lighting": "storm light",
+    "text": "",
+    "completes_title": 0
+   },
+   {
+    "predator": "crocodile",
+    "predator_action": "surging from water",
+    "threat": "lioness",
+    "threat_reaction": "recoiling",
+    "lighting": "storm light",
+    "text": "TOO LATE",
+    "completes_title": 0
+   },
+   {
+    "predator": "crocodile",
+    "predator_action": "surging from water",
+    "threat": "lioness",
+    "threat_reaction": "recoiling",
+    "lighting": "storm light",
+    "text": "NEW WATER",
+    "completes_title": 0
+   }
+  ],
+  "short_ctas": [
+   "See how it ends: the full story is linked below.",
+   "Tap the related video to find out if the cub made it."
+  ]
+ },
+ "chapters": [
+  {
+   "title": "Cold open",
+   "cold_open": true,
+   "beats": [
+    {
+     "narration": "The river rose overnight. Now one cub may not survive.",
+     "delivery": "tense",
+     "pause_after": 0.3,
+     "visual": "crocodile at the heat, chapter 0 beat 0",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b001",
+     "start": 0.0,
+     "dur": 4.94
+    },
+    {
+     "narration": "Floodwater hides everything.",
+     "delivery": "warm",
+     "pause_after": 0.0,
+     "visual": "crocodile at the drought, chapter 0 beat 1",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b002",
+     "start": 4.94,
+     "dur": 1.64
+    },
+    {
+     "narration": "Somewhere under it, a crocodile is waiting.",
+     "delivery": "warm",
+     "pause_after": 0.0,
+     "visual": "cub at the bank, chapter 0 beat 2",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b003",
+     "start": 6.57,
+     "dur": 3.35
+    },
+    {
+     "narration": "Which bank can she trust now?",
+     "delivery": "awe",
+     "pause_after": 0.3,
+     "visual": "crocodile at the depth, chapter 0 beat 3",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b004",
+     "start": 9.92,
+     "dur": 3.22
+    }
+   ]
+  },
+  {
+   "title": "The night the river rose",
+   "beats": [
+    {
+     "narration": "Instinct ripple trail. Ridge edge jaw reeds cover river instinct bank cub thirst water wind drought shadow river.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "lioness at the season, chapter 1 beat 0",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b005",
+     "start": 13.14,
+     "dur": 8.86
+    },
+    {
+     "narration": "Jaw heat lioness. River ridge reeds mud lioness depth slope cover bank dusk patience shadow reeds pressure water.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "lioness at the cover, chapter 1 beat 1",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b006",
+     "start": 22.01,
+     "dur": 8.06
+    },
+    {
+     "narration": "Depth ridge cover. Shadow lioness bank wind ripple edge cub patience slope trail pressure wind distance cub wind.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "crocodile at the trail, chapter 1 beat 2",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b007",
+     "start": 30.07,
+     "dur": 8.06
+    },
+    {
+     "narration": "Reeds season thirst. Shallows gravel dust heat heat gravel lioness wind slope edge reeds season crocodile depth silence.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "cub at the dusk, chapter 1 beat 3",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b008",
+     "start": 38.14,
+     "dur": 8.86
+    },
+    {
+     "narration": "Drought herd thirst. Thirst shallows herd dust bank gravel distance jaw bank dusk wind ridge thirst water pool.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the depth, chapter 1 beat 4",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b009",
+     "start": 47.0,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shadow wind bank. Dust trail dust drought mud herd crocodile water scent distance crocodile river trail scent heat.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the trail, chapter 1 beat 5",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b010",
+     "start": 55.06,
+     "dur": 8.06
+    },
+    {
+     "narration": "Ripple cub season. Crocodile scent heat trail dusk herd river trail trail lioness dust gravel shallows river wind.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "crocodile at the edge, chapter 1 beat 6",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b011",
+     "start": 63.13,
+     "dur": 8.86
+    },
+    {
+     "narration": "Bank shallows edge. River trail thirst lioness shadow crocodile bank herd instinct crocodile cover gravel silence cub scent.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "cub at the jaw, chapter 1 beat 7",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b012",
+     "start": 71.99,
+     "dur": 8.06
+    },
+    {
+     "narration": "Wind silence current. Patience thirst cover trail crocodile instinct jaw edge shadow lioness crocodile shallows instinct herd ridge.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "cub at the scent, chapter 1 beat 8",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b013",
+     "start": 80.06,
+     "dur": 8.06
+    },
+    {
+     "narration": "Crocodile silence pressure. Crocodile wind river herd distance dust ridge depth mud mud pool depth pool scent edge.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "lioness at the crocodile, chapter 1 beat 9",
+     "shot": "aerial",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": true,
+     "tension": 5,
+     "climax": false,
+     "id": "b014",
+     "start": 88.12,
+     "dur": 8.86
+    },
+    {
+     "narration": "Patience shallows heat. Scent trail ripple dust current mud thirst jaw edge distance jaw cub distance silence patience.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the bank, chapter 1 beat 10",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b015",
+     "start": 96.99,
+     "dur": 8.06
+    },
+    {
+     "narration": "Lioness shallows mud. Scent dusk drought depth wind distance reeds depth ripple silence drought scent crocodile mud reeds.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "crocodile at the wind, chapter 1 beat 11",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b016",
+     "start": 105.05,
+     "dur": 8.06
+    },
+    {
+     "narration": "Depth pool pressure. Current jaw distance jaw cub herd reeds pressure bank cub distance depth pool pool heat.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "crocodile at the pool, chapter 1 beat 12",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b017",
+     "start": 113.11,
+     "dur": 8.86
+    },
+    {
+     "narration": "Edge heat herd. Distance current dusk scent silence dusk scent silence water crocodile instinct cover ripple cub shallows.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the distance, chapter 1 beat 13",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b018",
+     "start": 121.98,
+     "dur": 8.06
+    },
+    {
+     "narration": "Thirst instinct depth. Herd river depth pool shallows wind water patience jaw bank edge wind ridge instinct gravel.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the heat, chapter 1 beat 14",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b019",
+     "start": 130.04,
+     "dur": 8.06
+    },
+    {
+     "narration": "Depth silence dust. Wind dusk jaw pressure cub slope heat wind dust silence shadow wind river ridge pool.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "crocodile at the slope, chapter 1 beat 15",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b020",
+     "start": 138.11,
+     "dur": 8.86
+    },
+    {
+     "narration": "Edge cub distance. Distance bank gravel dusk jaw pressure heat herd lioness instinct shadow instinct water season jaw.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "cub at the current, chapter 1 beat 16",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b021",
+     "start": 146.97,
+     "dur": 8.06
+    },
+    {
+     "narration": "River pool heat. Lioness depth lioness depth thirst herd mud shadow wind drought slope silence trail drought mud.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "crocodile at the pool, chapter 1 beat 17",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b022",
+     "start": 155.04,
+     "dur": 8.06
+    },
+    {
+     "narration": "Dust dusk patience. Dust crocodile shadow season ridge reeds shadow edge slope mud ripple wind dusk reeds reeds.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the slope, chapter 1 beat 18",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": true,
+     "tension": 4,
+     "climax": false,
+     "id": "b023",
+     "start": 163.1,
+     "dur": 8.86
+    }
+   ]
+  },
+  {
+   "title": "Reading new water",
+   "beats": [
+    {
+     "narration": "Trail depth cover. River shadow drought scent thirst pressure reeds patience instinct bank depth patience depth jaw reeds.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "lioness at the gravel, chapter 2 beat 0",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b024",
+     "start": 171.96,
+     "dur": 8.86
+    },
+    {
+     "narration": "Trail jaw thirst. Edge pressure dust slope bank lioness instinct ripple bank slope season scent ripple wind edge.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "lioness at the slope, chapter 2 beat 1",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b025",
+     "start": 180.83,
+     "dur": 8.06
+    },
+    {
+     "narration": "Current current herd. Heat drought cub shallows dusk patience heat slope wind current wind dust patience pressure bank.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "lioness at the gravel, chapter 2 beat 2",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b026",
+     "start": 188.89,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shadow cover pool. Slope shallows gravel pressure heat slope cub ridge pressure patience pressure bank slope mud ripple.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "crocodile at the edge, chapter 2 beat 3",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b027",
+     "start": 196.96,
+     "dur": 8.86
+    },
+    {
+     "narration": "Depth pressure distance. Water dusk silence dust bank herd ripple bank dusk water crocodile water drought heat trail.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "cub at the season, chapter 2 beat 4",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b028",
+     "start": 205.82,
+     "dur": 8.06
+    },
+    {
+     "narration": "Jaw depth silence. Trail wind ripple crocodile patience bank cover ripple cub lioness current patience wind drought gravel.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "lioness at the scent, chapter 2 beat 5",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b029",
+     "start": 213.89,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shadow edge shallows. Pressure pool wind river scent distance ridge cub herd edge instinct edge ridge pressure trail.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "crocodile at the crocodile, chapter 2 beat 6",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b030",
+     "start": 221.95,
+     "dur": 8.86
+    },
+    {
+     "narration": "Drought mud jaw. Season river cover patience jaw edge patience trail herd distance patience pressure scent depth instinct.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the cover, chapter 2 beat 7",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b031",
+     "start": 230.81,
+     "dur": 8.06
+    },
+    {
+     "narration": "Thirst herd trail. Dust reeds distance heat depth mud slope crocodile depth scent ridge scent slope pressure lioness.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "lioness at the shallows, chapter 2 beat 8",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b032",
+     "start": 238.88,
+     "dur": 8.06
+    },
+    {
+     "narration": "Mud crocodile river. Jaw patience mud silence patience slope heat shallows thirst edge trail gravel dusk slope drought.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "lioness at the shadow, chapter 2 beat 9",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 2,
+     "climax": false,
+     "id": "b033",
+     "start": 246.94,
+     "dur": 8.86
+    },
+    {
+     "narration": "Silence wind slope. Shadow slope crocodile distance dusk slope trail thirst cub trail edge crocodile wind ripple ripple.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the lioness, chapter 2 beat 10",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b034",
+     "start": 255.81,
+     "dur": 8.06
+    },
+    {
+     "narration": "Lioness depth dust. Crocodile cub water edge herd lioness dusk crocodile dusk scent cover silence water ridge water.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "cub at the scent, chapter 2 beat 11",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b035",
+     "start": 263.87,
+     "dur": 8.06
+    },
+    {
+     "narration": "Reeds distance patience. Wind trail instinct heat trail cub bank river scent pressure herd edge silence trail reeds.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "crocodile at the gravel, chapter 2 beat 12",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b036",
+     "start": 271.94,
+     "dur": 8.86
+    },
+    {
+     "narration": "Wind river pressure. Instinct wind bank river reeds slope instinct reeds wind wind slope wind mud patience instinct.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the distance, chapter 2 beat 13",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b037",
+     "start": 280.8,
+     "dur": 8.06
+    },
+    {
+     "narration": "Drought season trail. Season pressure current depth edge instinct instinct mud pressure water lioness dusk silence current cub.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the silence, chapter 2 beat 14",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b038",
+     "start": 288.86,
+     "dur": 8.06
+    },
+    {
+     "narration": "Reeds distance current. Shadow pool river season edge heat lioness silence gravel distance edge shadow edge pressure scent.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the cub, chapter 2 beat 15",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b039",
+     "start": 296.93,
+     "dur": 8.86
+    },
+    {
+     "narration": "Jaw silence bank. Gravel dusk current gravel ridge ridge season crocodile heat season distance distance distance dusk ripple.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "cub at the cub, chapter 2 beat 16",
+     "shot": "aerial",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b040",
+     "start": 305.79,
+     "dur": 8.06
+    },
+    {
+     "narration": "Thirst pressure edge. Bank crocodile pool edge pressure ridge jaw pressure shallows cub shallows shallows herd bank dusk.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "crocodile at the lioness, chapter 2 beat 17",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b041",
+     "start": 313.86,
+     "dur": 8.06
+    },
+    {
+     "narration": "Mud trail thirst. Trail mud wind thirst dusk river shadow lioness distance ridge river heat edge reeds silence.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "lioness at the wind, chapter 2 beat 18",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": true,
+     "tension": 3,
+     "climax": false,
+     "id": "b042",
+     "start": 321.92,
+     "dur": 8.86
+    }
+   ]
+  },
+  {
+   "title": "The false calm",
+   "beats": [
+    {
+     "narration": "Pool current shadow. Cover distance cover thirst silence lioness current dust slope edge drought river shadow cover mud.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "lioness at the herd, chapter 3 beat 0",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b043",
+     "start": 330.79,
+     "dur": 8.86
+    },
+    {
+     "narration": "Pressure gravel herd. Herd reeds cover current thirst slope bank thirst river instinct pressure crocodile depth pool heat.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the ridge, chapter 3 beat 1",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b044",
+     "start": 339.65,
+     "dur": 8.06
+    },
+    {
+     "narration": "Dust crocodile dusk. Crocodile depth herd shallows slope mud distance thirst water cub shadow bank ripple pool mud.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the lioness, chapter 3 beat 2",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b045",
+     "start": 347.71,
+     "dur": 8.06
+    },
+    {
+     "narration": "Distance distance mud. Lioness lioness slope river scent jaw crocodile season dust mud herd river pool edge pressure.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "crocodile at the depth, chapter 3 beat 3",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b046",
+     "start": 355.78,
+     "dur": 8.86
+    },
+    {
+     "narration": "Scent lioness gravel. Trail patience herd bank dusk scent season jaw dusk silence drought gravel heat trail season.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "cub at the crocodile, chapter 3 beat 4",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b047",
+     "start": 364.64,
+     "dur": 8.06
+    },
+    {
+     "narration": "Dust thirst water. Mud herd dusk drought herd water silence edge reeds lioness distance shadow herd scent patience.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "crocodile at the silence, chapter 3 beat 5",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b048",
+     "start": 372.71,
+     "dur": 8.06
+    },
+    {
+     "narration": "Pressure dusk crocodile. Thirst jaw gravel depth lioness instinct patience silence gravel gravel season cub depth slope reeds.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "cub at the reeds, chapter 3 beat 6",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b049",
+     "start": 380.77,
+     "dur": 8.86
+    },
+    {
+     "narration": "Reeds jaw silence. Silence pool jaw current crocodile ripple silence instinct mud scent reeds depth cover thirst season.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "lioness at the dust, chapter 3 beat 7",
+     "shot": "aerial",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b050",
+     "start": 389.64,
+     "dur": 8.06
+    },
+    {
+     "narration": "Crocodile patience water. Pool pool instinct depth shallows cub patience thirst thirst water thirst jaw scent herd thirst.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "cub at the pool, chapter 3 beat 8",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b051",
+     "start": 397.7,
+     "dur": 8.06
+    },
+    {
+     "narration": "Edge current drought. Ridge dust gravel river silence thirst mud slope ridge bank scent water lioness current silence.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "crocodile at the season, chapter 3 beat 9",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 3,
+     "climax": false,
+     "id": "b052",
+     "start": 405.76,
+     "dur": 8.86
+    },
+    {
+     "narration": "Trail current reeds. Drought herd ridge shallows shadow current shadow crocodile trail shadow season instinct bank slope thirst.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "crocodile at the pressure, chapter 3 beat 10",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b053",
+     "start": 414.63,
+     "dur": 8.06
+    },
+    {
+     "narration": "Cover drought heat. Mud slope herd wind gravel distance patience slope slope cover depth gravel instinct current shallows.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "crocodile at the shadow, chapter 3 beat 11",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b054",
+     "start": 422.69,
+     "dur": 8.06
+    },
+    {
+     "narration": "Water bank river. River heat edge drought mud shadow lioness ridge river thirst shadow pressure patience cover season.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "cub at the wind, chapter 3 beat 12",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b055",
+     "start": 430.76,
+     "dur": 8.86
+    },
+    {
+     "narration": "Shadow reeds cover. Cub edge wind ripple mud pressure trail edge silence mud heat water edge season pressure.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the shadow, chapter 3 beat 13",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b056",
+     "start": 439.62,
+     "dur": 8.06
+    },
+    {
+     "narration": "Mud shallows shallows. Reeds ripple reeds cover dust season depth herd crocodile jaw shallows silence reeds bank pressure.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the edge, chapter 3 beat 14",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b057",
+     "start": 447.69,
+     "dur": 8.06
+    },
+    {
+     "narration": "Bank shallows wind. Season dusk cub shadow bank river current ripple dust dust wind crocodile pool mud crocodile.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the depth, chapter 3 beat 15",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b058",
+     "start": 455.75,
+     "dur": 8.86
+    },
+    {
+     "narration": "Scent edge slope. Shallows water crocodile reeds patience instinct ridge heat mud herd crocodile scent thirst slope cover.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "cub at the ridge, chapter 3 beat 16",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b059",
+     "start": 464.61,
+     "dur": 8.06
+    },
+    {
+     "narration": "Gravel mud gravel. Depth season pressure ripple scent shallows drought mud season cover thirst cub drought pressure edge.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "cub at the crocodile, chapter 3 beat 17",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b060",
+     "start": 472.68,
+     "dur": 8.06
+    },
+    {
+     "narration": "Thirst pressure ripple. Edge lioness shadow instinct dusk ridge herd dusk distance ridge edge heat instinct mud edge.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "cub at the pressure, chapter 3 beat 18",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 10,
+     "climax": false,
+     "id": "b061",
+     "start": 480.74,
+     "dur": 8.86
+    }
+   ]
+  },
+  {
+   "title": "The countdown",
+   "beats": [
+    {
+     "narration": "Herd dusk instinct. Cub reeds drought current jaw mud drought cub shadow dusk pool instinct slope gravel drought.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the depth, chapter 4 beat 0",
+     "shot": "close",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b062",
+     "start": 489.61,
+     "dur": 8.86
+    },
+    {
+     "narration": "Ridge silence scent. Patience current heat river pressure reeds instinct ripple thirst depth herd herd scent trail river.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "lioness at the wind, chapter 4 beat 1",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b063",
+     "start": 498.47,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shallows water bank. Cover gravel wind pool jaw dusk heat shallows patience cover slope instinct drought edge cub.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the silence, chapter 4 beat 2",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b064",
+     "start": 506.54,
+     "dur": 8.06
+    },
+    {
+     "narration": "Jaw depth wind. Wind thirst instinct jaw jaw crocodile scent cub wind edge dust dust ripple slope crocodile.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "lioness at the mud, chapter 4 beat 3",
+     "shot": "close",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b065",
+     "start": 514.6,
+     "dur": 8.86
+    },
+    {
+     "narration": "Dusk pool river. Cover drought pressure edge water herd pool drought silence wind scent herd trail patience silence.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "crocodile at the pool, chapter 4 beat 4",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b066",
+     "start": 523.46,
+     "dur": 8.06
+    },
+    {
+     "narration": "Pressure patience silence. Pool trail ripple shallows patience slope silence jaw cover slope instinct dusk patience instinct gravel.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "cub at the shallows, chapter 4 beat 5",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b067",
+     "start": 531.53,
+     "dur": 8.06
+    },
+    {
+     "narration": "Patience depth current. Crocodile herd pool instinct crocodile reeds heat shadow ridge instinct patience trail trail scent pressure.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "lioness at the drought, chapter 4 beat 6",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b068",
+     "start": 539.59,
+     "dur": 8.86
+    },
+    {
+     "narration": "Trail instinct shallows. River water mud ridge river shadow river season river bank drought crocodile distance depth pressure.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the water, chapter 4 beat 7",
+     "shot": "medium",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b069",
+     "start": 548.46,
+     "dur": 8.06
+    },
+    {
+     "narration": "Lioness lioness dusk. Scent ridge instinct season river gravel thirst ripple cub gravel pool herd bank ripple depth.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "crocodile at the jaw, chapter 4 beat 8",
+     "shot": "medium",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 10,
+     "climax": false,
+     "id": "b070",
+     "start": 556.52,
+     "dur": 8.06
+    },
+    {
+     "narration": "Distance dust herd. Pool crocodile edge ridge reeds water distance herd water river silence gravel instinct silence edge.",
+     "delivery": "hushed",
+     "pause_after": 0.8,
+     "visual": "lioness at the wind, chapter 4 beat 9",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 6,
+     "climax": false,
+     "id": "b071",
+     "start": 564.59,
+     "dur": 8.86
+    },
+    {
+     "narration": "Cover shadow trail. Dust distance lioness mud shadow distance reeds river depth silence distance mud season ridge shadow.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the current, chapter 4 beat 10",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b072",
+     "start": 573.45,
+     "dur": 8.06
+    },
+    {
+     "narration": "Reeds pool reeds. Patience dust depth shallows pressure dusk dust cover dusk cub silence dusk dust dust current.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the heat, chapter 4 beat 11",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b073",
+     "start": 581.51,
+     "dur": 8.06
+    },
+    {
+     "narration": "River scent edge. Cub crocodile water trail pool river trail edge crocodile herd instinct jaw crocodile heat cub.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "cub at the water, chapter 4 beat 12",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": true,
+     "id": "b074",
+     "start": 589.58,
+     "dur": 8.86
+    },
+    {
+     "narration": "Scent drought scent. Bank pressure scent pressure dusk drought edge current heat trail mud drought patience thirst ripple.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the lioness, chapter 4 beat 13",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b075",
+     "start": 598.44,
+     "dur": 8.06
+    },
+    {
+     "narration": "Gravel depth reeds. Depth river pool season dust herd jaw bank cover season silence ridge river distance heat.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "crocodile at the silence, chapter 4 beat 14",
+     "shot": "wide",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b076",
+     "start": 606.51,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shadow scent lioness. Trail river drought current shadow thirst pressure pressure scent pool patience cub dust pool trail.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "crocodile at the shallows, chapter 4 beat 15",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b077",
+     "start": 614.57,
+     "dur": 8.86
+    },
+    {
+     "narration": "Mud slope instinct. Trail gravel distance edge current lioness wind crocodile patience thirst water shallows silence ripple gravel.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the distance, chapter 4 beat 16",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b078",
+     "start": 623.44,
+     "dur": 8.06
+    },
+    {
+     "narration": "Crocodile wind instinct. Wind patience trail patience patience wind river depth river shadow crocodile edge mud pool instinct.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "crocodile at the gravel, chapter 4 beat 17",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b079",
+     "start": 631.5,
+     "dur": 8.06
+    },
+    {
+     "narration": "Shadow water ridge. Gravel thirst drought river depth patience pool instinct river ridge depth ridge cub wind water.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "crocodile at the ridge, chapter 4 beat 18",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": true,
+     "tension": 4,
+     "climax": false,
+     "id": "b080",
+     "start": 639.56,
+     "dur": 8.86
+    }
+   ]
+  },
+  {
+   "title": "What the flood taught",
+   "beats": [
+    {
+     "narration": "Drought season pool. Ridge jaw scent pool pressure reeds patience season edge trail pressure jaw silence water bank.",
+     "delivery": "tense",
+     "pause_after": 0.8,
+     "visual": "cub at the water, chapter 5 beat 0",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b081",
+     "start": 648.43,
+     "dur": 8.86
+    },
+    {
+     "narration": "Instinct heat lioness. Distance edge wind instinct shallows dust drought wind thirst bank bank scent cover crocodile shallows.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "cub at the current, chapter 5 beat 1",
+     "shot": "macro",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b082",
+     "start": 657.29,
+     "dur": 8.06
+    },
+    {
+     "narration": "Gravel jaw shadow. Trail drought cover thirst trail edge silence shallows wind trail silence water shallows river reeds.",
+     "delivery": "awe",
+     "pause_after": 0,
+     "visual": "lioness at the drought, chapter 5 beat 2",
+     "shot": "medium",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b083",
+     "start": 665.36,
+     "dur": 8.06
+    },
+    {
+     "narration": "Patience pool drought. Jaw slope herd bank cover cover distance distance crocodile water trail scent current pressure silence.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "lioness at the heat, chapter 5 beat 3",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b084",
+     "start": 673.42,
+     "dur": 8.86
+    },
+    {
+     "narration": "Bank bank slope. Patience heat gravel instinct gravel scent mud current reeds slope river ridge jaw current water.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "crocodile at the silence, chapter 5 beat 4",
+     "shot": "close",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b085",
+     "start": 682.29,
+     "dur": 8.06
+    },
+    {
+     "narration": "Depth bank reeds. Cover thirst mud current ripple season dusk depth pressure depth depth herd trail crocodile pressure.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "crocodile at the dusk, chapter 5 beat 5",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b086",
+     "start": 690.35,
+     "dur": 8.06
+    },
+    {
+     "narration": "Water pressure crocodile. Lioness thirst current ridge season patience ridge shallows shallows heat bank heat distance depth bank.",
+     "delivery": "warm",
+     "pause_after": 0.8,
+     "visual": "crocodile at the dust, chapter 5 beat 6",
+     "shot": "aerial",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b087",
+     "start": 698.41,
+     "dur": 8.86
+    },
+    {
+     "narration": "Herd shallows distance. Edge current shadow shallows river thirst drought edge jaw scent dusk herd heat herd heat.",
+     "delivery": "tense",
+     "pause_after": 0,
+     "visual": "lioness at the distance, chapter 5 beat 7",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b088",
+     "start": 707.28,
+     "dur": 8.06
+    },
+    {
+     "narration": "Crocodile heat bank. Ridge ridge herd jaw scent edge scent silence gravel herd depth drought pool ridge gravel.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "cub at the slope, chapter 5 beat 8",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b089",
+     "start": 715.34,
+     "dur": 8.06
+    },
+    {
+     "narration": "Season scent crocodile. Herd trail river cub bank shadow distance river pool bank crocodile drought cover cover lioness.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "lioness at the ripple, chapter 5 beat 9",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": true,
+     "tension": 5,
+     "climax": false,
+     "id": "b090",
+     "start": 723.41,
+     "dur": 8.86
+    },
+    {
+     "narration": "Distance pressure reeds. Edge dusk gravel scent shadow ripple patience mud scent heat edge scent silence depth crocodile.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "crocodile at the depth, chapter 5 beat 10",
+     "shot": "wide",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b091",
+     "start": 732.27,
+     "dur": 8.06
+    },
+    {
+     "narration": "Trail herd season. Cover jaw river ripple water shadow bank dust distance distance wind mud shallows silence lioness.",
+     "delivery": "hushed",
+     "pause_after": 0,
+     "visual": "lioness at the bank, chapter 5 beat 11",
+     "shot": "close",
+     "ambient": "savanna",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 2,
+     "climax": false,
+     "id": "b092",
+     "start": 740.34,
+     "dur": 8.06
+    },
+    {
+     "narration": "Current pool pool. Gravel slope mud depth pool ridge herd water wind season distance crocodile ridge wind thirst.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the cover, chapter 5 beat 12",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 6,
+     "climax": false,
+     "id": "b093",
+     "start": 748.4,
+     "dur": 8.86
+    },
+    {
+     "narration": "Jaw dusk pool. Cover current drought silence reeds trail slope crocodile jaw lioness season thirst cover dust crocodile.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "crocodile at the crocodile, chapter 5 beat 13",
+     "shot": "macro",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "splash"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b094",
+     "start": 757.26,
+     "dur": 8.06
+    },
+    {
+     "narration": "Patience wind slope. Thirst season reeds dusk cover cover current heat instinct bank trail instinct heat lioness edge.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "lioness at the ripple, chapter 5 beat 14",
+     "shot": "close",
+     "ambient": "reeds",
+     "music": "calm",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 4,
+     "climax": false,
+     "id": "b095",
+     "start": 765.33,
+     "dur": 8.06
+    },
+    {
+     "narration": "Ridge shadow distance. Cub river season lioness cover instinct edge dust scent patience herd current slope water wind.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0.8,
+     "visual": "crocodile at the drought, chapter 5 beat 15",
+     "shot": "macro",
+     "ambient": "savanna",
+     "music": "calm",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b096",
+     "start": 773.39,
+     "dur": 8.86
+    },
+    {
+     "narration": "Heat crocodile shadow. Thirst pressure ridge dusk river instinct shallows depth river dusk season instinct mud pressure slope.",
+     "delivery": "warm",
+     "pause_after": 0,
+     "visual": "lioness at the herd, chapter 5 beat 16",
+     "shot": "wide",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b097",
+     "start": 782.26,
+     "dur": 8.06
+    },
+    {
+     "narration": "Slope pressure current. Jaw patience cover pool scent pool scent ripple instinct ripple pool silence edge river gravel.",
+     "delivery": "matter-of-fact",
+     "pause_after": 0,
+     "visual": "cub at the bank, chapter 5 beat 17",
+     "shot": "aerial",
+     "ambient": "river",
+     "music": "pulse",
+     "sfx": [
+      "reeds"
+     ],
+     "open_loop": false,
+     "tension": 3,
+     "climax": false,
+     "id": "b098",
+     "start": 790.32,
+     "dur": 8.06
+    },
+    {
+     "narration": "Season cover gravel. Pressure wind wind mud thirst wind dusk bank patience herd river thirst ripple gravel gravel.",
+     "delivery": "awe",
+     "pause_after": 0.8,
+     "visual": "cub at the patience, chapter 5 beat 18",
+     "shot": "aerial",
+     "ambient": "reeds",
+     "music": "tension",
+     "sfx": [
+      "whoosh"
+     ],
+     "open_loop": false,
+     "tension": 5,
+     "climax": false,
+     "id": "b099",
+     "start": 798.39,
+     "dur": 8.86
+    }
+   ]
+  }
+ ],
+ "end_tease": {
+  "narration": "The flood decided this river. But downstream, the hippos are about to decide the next one, and the lioness will need them to cross. Watch that episode next, on the end screen. Will they let her through?",
+  "pause_after": 0.8,
+  "start": 807.25,
+  "dur": 17.36
+ },
+ "titles": [
+  "Why Lions Fear Floodwater More Than Crocodiles",
+  "What Happens When a Crocodile Hunts a Flooded Bank",
+  "The Lioness Who Had to Re-Read the River"
+ ],
+ "facts": [
+  {
+   "claim": "fact 0",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.0"
+  },
+  {
+   "claim": "fact 1",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.1"
+  },
+  {
+   "claim": "fact 2",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.2"
+  },
+  {
+   "claim": "fact 3",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.3"
+  },
+  {
+   "claim": "fact 4",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.4"
+  },
+  {
+   "claim": "fact 5",
+   "source": "Journal of Zoology",
+   "url": "https://doi.org/10.1111/jzo.5"
+  }
+ ],
+ "thumbnail_concepts": [
+  {
+   "predator": "crocodile",
+   "predator_action": "surging from water",
+   "threat": "lioness",
+   "threat_reaction": "recoiling",
+   "lighting": "storm light",
+   "text": "",
+   "completes_title": 0
+  },
+  {
+   "predator": "crocodile",
+   "predator_action": "surging from water",
+   "threat": "lioness",
+   "threat_reaction": "recoiling",
+   "lighting": "storm light",
+   "text": "TOO LATE",
+   "completes_title": 0
+  },
+  {
+   "predator": "crocodile",
+   "predator_action": "surging from water",
+   "threat": "lioness",
+   "threat_reaction": "recoiling",
+   "lighting": "storm light",
+   "text": "NEW WATER",
+   "completes_title": 0
+  }
+ ],
+ "short_ctas": [
+  "See how it ends: the full story is linked below.",
+  "Tap the related video to find out if the cub made it."
+ ],
+ "factcheck": {
+  "matchup_real": true,
+  "matchup_note": "documented",
+  "issues": []
+ },
+ "runtime_seconds": 828.6,
+ "quality": {
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "runtime_seconds": 828.6,
+  "originality_distance": 1.0,
+  "nearest": null
+ }
+}

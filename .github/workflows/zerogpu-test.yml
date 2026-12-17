@@ -11,6 +11,15 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers
+      - name: Which keys are present (true/false only, never values)
+        env:
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          B: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          C: ${{ secrets.HF_TOKEN }}
+        run: |
+          echo "CLOUDFLARE_ACCOUNT_ID=$([ -n "$A" ] && echo true || echo false)"
+          echo "CLOUDFLARE_API_TOKEN=$([ -n "$B" ] && echo true || echo false)"
+          echo "HF_TOKEN=$([ -n "$C" ] && echo true || echo false)"
       - name: One clip
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

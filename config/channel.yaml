@@ -115,7 +115,7 @@ providers:
   # Free extra clips before the GPU worker (owner request Dec 17 2026): Cloudflare Workers AI first frame ->
   # Hugging Face ZeroGPU image-to-video. Needs secrets CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, HF_TOKEN.
   extra_video: [zerogpu]
-  kaggle_i2v_ready: false      # Kaggle worker is text-to-video until the HunyuanVideo 1.5 I2V benchmark passes
+  kaggle_i2v_ready: true       # Kaggle: SDXL-Lightning first frame -> LTX-Video 2B image-to-video (every clip QC-gated)
   zerogpu_spaces: ["zerogpu-aoti/wan2-2-fp8da-aoti-faster"]   # Wan 2.2 I2V A14B, public ZeroGPU Space
   stock: []   # owner decision Dec 17 2026: AI-only video, no third-party footage of any licence
   sfx: freesound_cc0

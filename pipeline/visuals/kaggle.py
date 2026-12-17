@@ -127,16 +127,17 @@ def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> N
         # Owner rule: image-to-video only. Until the Kaggle worker's I2V model is verified, Kaggle makes no clips.
         print("  Kaggle made 0 clips (image-to-video rule: Kaggle I2V model not enabled yet)", flush=True)
         return
-    if max_video is None:
-        max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "6"))
+    if max_video is None:   # the daily GPU time budget is the real limit; give the worker every pending scene
+        max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "0")) or len(shots)
     # One daily slice of GPU time that fits inside the 6-hour GitHub job (Kaggle ~30 h/week = ~4.3 h/day).
     budget = float(os.environ.get("NF_GPU_BUDGET_S", 4 * 3600))
     out = run_job("visuals", [{k: s.get(k) for k in ("id", "kind", "prompt", "negative", "dur", "species")} for s in shots], outdir,
                   timeout_hours=budget / 3600 + 0.6,
                   extra={"max_video": max_video, "budget_s": budget,
+                         "i2v": bool(config.channel()["policy"].get("image_to_video")),
                          "video_only": bool(config.channel()["policy"].get("video_only"))})
     manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
-    print(f"  Kaggle made {sum(1 for v in manifest.values() if 'Wan' in str(v.get('model', '')))} clips", flush=True)
+    print(f"  Kaggle made {sum(1 for v in manifest.values() if 'I2V' in str(v.get('model', '')) or 'Wan' in str(v.get('model', '')))} clips", flush=True)
     for s in shots:
         for ext in (".mp4", ".png", ".jpg"):
             f = next(out.rglob(f"{s['id']}{ext}"), None)

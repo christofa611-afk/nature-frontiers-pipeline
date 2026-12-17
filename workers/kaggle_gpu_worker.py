@@ -55,11 +55,19 @@ def visuals():
     dt = torch.float16 if DEV == "cuda" else torch.bfloat16
     w, h = (1344, 768) if DEV == "cuda" else (1024, 576)
     todo = [s for s in items if not os.path.exists(f"{OUT}/{s['id']}.png")]
+    ffdir = None
     if job.get("video_only"):
-        todo = []   # owner rule: no still images at all; go straight to video
+        todo = []   # owner rule: no still images as footage
+    if job.get("i2v"):
+        # Owner rule: every scene = clean AI still -> image-to-video. Stills are FIRST FRAMES only (kept apart,
+        # never returned as footage).
+        ffdir = f"{OUT}/firstframes"
+        os.makedirs(ffdir, exist_ok=True)
+        todo = [s for s in items if s["kind"] == "video" and not os.path.exists(f"{ffdir}/{s['id']}.png")][
+            : int(job.get("max_video") or len(items))]
     # Low-memory order (the CPU runner has 8 GB): encode every prompt first, free the text encoders, then load the UNet.
     if not todo:
-        return _videos()
+        return _videos_i2v(ffdir) if ffdir else _videos()
     pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=None, torch_dtype=dt, variant="fp16").to(DEV)
     embeds = {}
     with torch.no_grad():
@@ -87,13 +95,16 @@ def visuals():
                    guidance_scale=0.0, width=w, height=h,
                    generator=torch.Generator(DEV).manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16))
                    ).images[0]
-        img.save(f"{OUT}/{s['id']}.png")
-        manifest[s["id"]] = {"model": "SDXL-Lightning"}
+        if ffdir:
+            img.save(f"{ffdir}/{s['id']}.png")
+        else:
+            img.save(f"{OUT}/{s['id']}.png")
+            manifest[s["id"]] = {"model": "SDXL-Lightning"}
         if n % 5 == 0:
             print(f"  still {n}/{len(todo)} at {(time.time() - T0) / 60:.1f} min", flush=True)
     del pipe, unet
     torch.cuda.empty_cache() if DEV == "cuda" else None
-    return _videos()
+    return _videos_i2v(ffdir) if ffdir else _videos()
 
 
 def _videos():
@@ -134,6 +145,65 @@ def _videos():
         manifest[s["id"]] = {"model": "Wan2.1-T2V-1.3B", "qc": score}
         per_clip = (time.time() - t) / (attempt + 1)
         print(f"  clip {s['id']} in {(time.time() - t) / 60:.1f} min, qc pass={score['pass']}", flush=True)
+
+
+def _videos_i2v(ffdir):
+    """LTX-Video (2B, open weights) image-to-video from each scene's first frame, at real-time length (24 fps).
+    Every clip passes the photoreal + subject check, else it is retried with a new seed or left out."""
+    if DEV != "cuda":
+        print("no GPU: video generation skipped", flush=True)
+        return
+    from diffusers import LTXImageToVideoPipeline
+    from diffusers.utils import export_to_video
+    from PIL import Image
+
+    vids = [s for s in items if s["kind"] == "video" and os.path.exists(f"{ffdir}/{s['id']}.png")]
+    if not vids:
+        return
+    pipe = LTXImageToVideoPipeline.from_pretrained(LTX_MODEL, torch_dtype=torch.float16)
+    pipe.vae.to(torch.float32)
+    pipe.enable_model_cpu_offload()
+    pipe.vae.enable_tiling()
+    qc = _ClipQC()
+    first_qc = {}
+    per_clip = None
+    print(f"I2V model ready at {(time.time() - T0) / 60:.1f} min; {len(vids)} scenes", flush=True)
+    for s in vids:
+        if per_clip and left() < per_clip * 1.3 + 300:
+            break
+        img = Image.open(f"{ffdir}/{s['id']}.png").convert("RGB").resize((832, 480), Image.LANCZOS)
+        fq = qc.score([img], s)
+        first_qc[s["id"]] = fq
+        if not fq["pass"]:
+            print(f"  {s['id']}: first frame failed check {fq}; skipped", flush=True)
+            continue
+        t = time.time()
+        best = None
+        for attempt in range(1 + QC_RETRIES):
+            g = torch.Generator("cpu").manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16) + attempt)
+            frames = pipe(image=img, prompt=s["prompt"][:800], negative_prompt=s["negative"], width=832, height=480,
+                          num_frames=_frames24(s), num_inference_steps=40, guidance_scale=3.0,
+                          decode_timestep=0.03, decode_noise_scale=0.025, generator=g).frames[0]
+            score = qc.score(frames, s)
+            if best is None or score["total"] > best[1]["total"]:
+                best = (frames, score)
+            if score["pass"] or left() < 900:
+                break
+        frames, score = best
+        if score["pass"]:
+            export_to_video(frames, f"{OUT}/{s['id']}.mp4", fps=24)
+            manifest[s["id"]] = {"model": "LTX-Video-2B I2V + SDXL-Lightning first frame", "qc": score}
+        per_clip = (time.time() - t) / (attempt + 1)
+        print(f"  {s['id']} I2V in {(time.time() - t) / 60:.1f} min, qc {score}", flush=True)
+
+
+LTX_MODEL = os.environ.get("NF_LTX_MODEL", "Lightricks/LTX-Video")
+
+
+def _frames24(s):
+    """Real-time length at 24 fps (+0.3 s spare), as 8k+1 frames for LTX, max 161 (6.7 s)."""
+    n = int(24 * (float(s.get("dur", 3)) + 0.3))
+    return min(161, (n // 8) * 8 + 1 + (8 if n % 8 else 0))
 
 
 def _frames(s):

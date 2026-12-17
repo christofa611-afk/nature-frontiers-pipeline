@@ -48,7 +48,7 @@ def still(prompt: str, seed: int, dest: Path) -> Path:
         url = (f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
                f"/ai/run/{CF_MODEL}")
         r = requests.post(url, timeout=120, headers={"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"},
-                          json={"prompt": prompt[:2000], "steps": 8, "seed": seed})
+                          json={"prompt": f"{prompt[:1900]} [v{seed % 100000}]", "steps": 8})
         if r.status_code == 429 or "neurons" in r.text.lower() and r.status_code >= 400:
             raise QuotaExhausted("Cloudflare Workers AI daily free allocation used")
         if r.status_code >= 400:

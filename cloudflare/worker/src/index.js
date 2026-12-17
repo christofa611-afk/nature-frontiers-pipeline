@@ -10,9 +10,8 @@ const PHOTOREAL = "photorealistic wildlife documentary footage, shot on a cinema
 
 async function still(env, prompt, seed) {
   const out = await env.AI.run(MODEL, {
-    prompt: `${prompt}. ${PHOTOREAL}`.slice(0, 2000),
+    prompt: `${prompt}. ${PHOTOREAL} [v${seed ?? Math.floor(Math.random() * 1e5)}]`.slice(0, 2000),
     steps: 8,
-    seed: seed ?? Math.floor(Math.random() * 2 ** 31),
   });
   return out.image; // base64 JPEG
 }

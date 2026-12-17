@@ -311,3 +311,13 @@ def test_daily_status_report():
     assert (s["clips_done"], s["clips_total"], s["zerogpu_today"], s["kaggle_today"]) == (40, 160, 5, 20)
     assert "In progress" in status.render(s)
     assert "failed" in status.render(status.summarize("Traceback\nValueError: x", 1))
+
+
+def test_owner_production_method():
+    from pipeline import quality
+    cfg = config.channel()
+    assert cfg["quality_bar"] == {"title": 98, "thumbnail": 98, "description": 100, "retention_percent": 60}
+    assert cfg["policy"]["image_to_video"] and cfg["providers"]["stock"] == []
+    t2v = {"id": "a", "beat": "b1", "file": "a.mp4", "model": "Wan2.1-T2V-1.3B"}
+    i2v = {"id": "b", "beat": "b1", "file": "b.mp4", "model": "Wan2.2-I2V-A14B (ZeroGPU) + FLUX.1-schnell frame"}
+    assert quality.check_image_to_video([i2v]) == [] and quality.check_image_to_video([t2v])

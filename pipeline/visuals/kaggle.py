@@ -122,6 +122,11 @@ def _show_log(user: str, slug: str, job: Path) -> None:
 
 
 def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> None:
+    prov, pol = config.channel()["providers"], config.channel()["policy"]
+    if pol.get("image_to_video") and not prov.get("kaggle_i2v_ready"):
+        # Owner rule: image-to-video only. Until the Kaggle worker's I2V model is verified, Kaggle makes no clips.
+        print("  Kaggle made 0 clips (image-to-video rule: Kaggle I2V model not enabled yet)", flush=True)
+        return
     if max_video is None:
         max_video = int(os.environ.get("NF_MAX_VIDEO_SHOTS", "6"))
     # One daily slice of GPU time that fits inside the 6-hour GitHub job (Kaggle ~30 h/week = ~4.3 h/day).

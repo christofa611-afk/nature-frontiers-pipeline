@@ -53,7 +53,8 @@ markets:
   dubbed_audio: [de, fr, ja, ko, es]       # uploaded in Studio (no public API, see docs/LIMITS.md)
 
 policy:
-  video_only: true   # owner rule Dec 17 2026 (permanent): every shot is AI video footage; still images are forbidden
+  video_only: true
+  image_to_video: true         # owner rule (Dec 17 2026): every scene = clean AI still -> image-to-video, scene by scene   # owner rule Dec 17 2026 (permanent): every shot is AI video footage; still images are forbidden
   # Owner rule: EVERY video discloses that it was generated with AI, in four places:
   #  1. YouTube "altered or synthetic content" flag (status.containsSyntheticMedia = true)
   #  2. first line of the description
@@ -99,6 +100,12 @@ targets:                       # targets with tracking, NOT guarantees
   months: [3, 5]
   daily_views: 10000          # owner stretch target, tracked weekly
 
+quality_bar:                   # owner production standard (Dec 17 2026), AI-rubric scores (see pipeline/scoring.py)
+  title: 98
+  thumbnail: 98
+  description: 100
+  retention_percent: 60        # predicted average view percentage the script is engineered for (non-negotiable)
+
 providers:
   llm: gemini                  # gemini | groq | openai_compatible (e.g. Ollama)
   tts: owner                   # owner (your recordings, else your cloned voice) | edge | kokoro
@@ -108,6 +115,7 @@ providers:
   # Free extra clips before the GPU worker (owner request Dec 17 2026): Cloudflare Workers AI first frame ->
   # Hugging Face ZeroGPU image-to-video. Needs secrets CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, HF_TOKEN.
   extra_video: [zerogpu]
+  kaggle_i2v_ready: false      # Kaggle worker is text-to-video until the HunyuanVideo 1.5 I2V benchmark passes
   zerogpu_spaces: ["zerogpu-aoti/wan2-2-fp8da-aoti-faster"]   # Wan 2.2 I2V A14B, public ZeroGPU Space
   stock: []   # owner decision Dec 17 2026: AI-only video, no third-party footage of any licence
   sfx: freesound_cc0

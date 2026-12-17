@@ -366,6 +366,15 @@ def check_video_only(shots: list[dict]) -> list[str]:
     return [f"{len(bad)} shots are not video footage (video-only rule): {bad[:8]}"] if bad else []
 
 
+def check_image_to_video(shots: list[dict]) -> list[str]:
+    """Owner rule (Dec 17 2026): every scene is a clean AI still turned into video by an image-to-video model."""
+    if not config.channel()["policy"].get("image_to_video"):
+        return []
+    bad = [s["id"] for s in shots if s.get("beat") != "thumb" and s.get("file") and not s.get("missing")
+           and "I2V" not in str(s.get("model", ""))]
+    return [f"{len(bad)} clips were not made image-to-video: {bad[:8]}"] if bad else []
+
+
 def check_photoreal(shots: list[dict]) -> list[str]:
     """Owner rule (Dec 17 2026): photoreal only, no cartoon/CGI look, and the animal the narration names must be
     on screen. The GPU worker scores each clip with CLIP and retries on new seeds; any clip that still fails

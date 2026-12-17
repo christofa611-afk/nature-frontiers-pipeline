@@ -132,6 +132,18 @@ def source_all(script: dict, shots: list[dict], outdir: Path, max_video: int | N
             if s["kind"] == "video":
                 s["kind"] = "image"
     from . import zerogpu
+    # Thumbnail sources are AI stills (thumbnails are images by nature; never used as footage)
+    if zerogpu.cf_available():
+        for s in pending:
+            if s.get("beat") == "thumb" and not s.get("file"):
+                try:
+                    s["file"] = str(zerogpu.still(s["prompt"], 7 + len(s["id"]), outdir / f"{s['id']}.jpg"))
+                    s["model"] = "FLUX.1-schnell (Cloudflare Workers AI)"
+                    licenses.append({"file": Path(s["file"]).name, "source": f"AI ({s['model']})",
+                                     "license": "generated", "prompt": s["prompt"][:300]})
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  thumbnail still {s['id']} failed: {exc}", flush=True)
+        pending = [s for s in pending if not s.get("file")]
     if pending and zerogpu.available():
         try:
             zerogpu.generate(pending, outdir)   # free daily clips first; the GPU worker fills the rest

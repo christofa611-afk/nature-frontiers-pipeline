@@ -29,6 +29,11 @@ class QuotaExhausted(Exception):
     pass
 
 
+def cf_available() -> bool:
+    return bool((os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) or
+                (os.environ.get("NF_WORKER_URL") and os.environ.get("NF_WORKER_KEY")))
+
+
 def available() -> bool:
     cf = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")) or \
          (os.environ.get("NF_WORKER_URL") and os.environ.get("NF_WORKER_KEY"))

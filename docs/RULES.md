@@ -46,3 +46,19 @@ Every production must meet world-class studio production standards. Enforced by:
 
 ## Strictly video footage (permanent, owner rule Dec 17 2026)
 Every shot is AI-generated video. Still images, stock photos, Ken Burns moves on stills and placeholders are forbidden. `policy.video_only: true` makes every planned shot a video clip, the GPU worker skips its stills stage, and the video-only gate blocks any package (and any preview) containing a non-video shot. Thumbnails are images by nature and are not footage.
+
+
+## Production method (owner rule, Dec 17 2026, permanent)
+
+- **Titles** scored 98/100 or higher, **thumbnails** 98/100 or higher, **description and tags** 100/100, on the fixed
+  rubrics in `pipeline/scoring.py`. Items below the bar are rewritten/regenerated; any still below is flagged in review.
+- **Scripts** follow the channel's own style and format, and are engineered for **60% average view percentage**:
+  an AI retention audit finds weak beats and rewrites them; a script predicted below 60% does not pass.
+- **Every scene is made scene by scene: clean AI still -> image-to-video** (Cloudflare FLUX first frame,
+  Wan 2.2 I2V on Hugging Face ZeroGPU; Kaggle joins once its I2V model is verified). Stills are never footage.
+- **Visuals exactly in sync with the narration**: every clip must show the animal its beat names (subject check)
+  and is cut to its beat's real timing; no flawed scene (photoreal >= 0.85, anatomy/smear check) and no
+  irrelevant scene.
+- **Clear voice**: owner's cloned voice with the studio clean-up chain.
+- **No Google Drive, no Pexels/Pixabay or any stock**: `providers.stock: []`; every scene is AI generated.
+- Scores are internal AI rubric scores that steer quality; they do not guarantee YouTube CTR or retention.

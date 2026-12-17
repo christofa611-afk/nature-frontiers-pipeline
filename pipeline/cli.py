@@ -70,6 +70,21 @@ def produce(args) -> int:
         shutil.copy(script_path, ep.state / "script_failed.json")  # kept for diagnosis; next run writes afresh
         return 2
 
+    # Owner rule (Dec 17 2026): every script engineered for >= 60% average view percentage, non-negotiable.
+    from . import scoring
+    if not script.get("retention_audit") and not config.dry_run():
+        from .checkpoint import stage
+        stage("retention engineering")
+        scoring.engineer_retention(script)
+        _save(script_path, script)
+    ra = script.get("retention_audit") or {}
+    if not config.dry_run() and float(ra.get("predicted_avd_percent") or 0) < ra.get("bar", 60):
+        print(f"RETENTION GATE FAILED: predicted {ra.get('predicted_avd_percent')}% < {ra.get('bar', 60)}%")
+        ep.state.mkdir(parents=True, exist_ok=True)
+        shutil.copy(script_path, ep.state / "script_failed.json")
+        passed_copy.unlink(missing_ok=True)
+        return 2
+
     ep.state.mkdir(parents=True, exist_ok=True)
     shutil.copy(script_path, passed_copy)  # survives a later failure (state/ is committed)
 
@@ -77,6 +92,11 @@ def produce(args) -> int:
     from . import checkpoint
     checkpoint.stage("voice")
     checkpoint.restore(ep.episode_id, "voice", ep.build)
+    for bid in script.pop("_changed_beats", []):   # retention rewrites: re-voice those beats
+        for f in ep.sub("voice").glob(f"{bid}*.wav"):
+            f.unlink()
+    _save(script_path, script)
+    shutil.copy(script_path, passed_copy)
     pv = int(os.environ.get("NF_PREVIEW_SECONDS", "0") or 0)
     if pv > 0 and tts.voice_mode() != "record" and not (ep.build / f"PREVIEW_{ep.episode_id}.mp4").exists():
         checkpoint.stage("early preview")
@@ -124,7 +144,7 @@ def produce(args) -> int:
         print(f"VISUALS IN PROGRESS: {len(shots) - len(missing)}/{len(shots)} clips done; "
               f"continuing on the next run", flush=True)
         return 0
-    vo = quality.check_video_only(shots) + quality.check_photoreal(shots)
+    vo = quality.check_video_only(shots) + quality.check_photoreal(shots) + quality.check_image_to_video(shots)
     if vo and not config.dry_run():
         print("VIDEO-ONLY / PHOTOREAL GATE FAILED:\n- " + "\n- ".join(vo))
         return 2
@@ -150,14 +170,33 @@ def produce(args) -> int:
         return 2
 
     # 6. Thumbnails: 3 briefs from the script (predator mid-action, threat reacting, high-contrast light)
-    thumbs = thumbnails.make_variants(script, [Path(s["file"]) for s in thumb_shots], ep.sub("thumbs"))
-
-    # 7. SEO + Short + dubbing
+    # 7. SEO: owner bar titles >= 98/100, description + tags 100/100, thumbnails >= 98/100 (AI rubric scores)
+    titles, title_scores = scoring.best_titles(script)
+    script["titles"] = titles
     meta = seo.build(script)
+    meta["description"], meta["tags"], desc_score = scoring.polish_description(meta["description"], meta["tags"], script)
     derrs = quality.check_description(meta["description"], seo.search_terms(script))
     if derrs:
         print("DESCRIPTION GATE FAILED:\n- " + "\n- ".join(derrs))
         return 2
+    thumbs = thumbnails.make_variants(script, [Path(s["file"]) for s in thumb_shots], ep.sub("thumbs"))
+    thumb_scores = [scoring.score_thumbnail(p, meta["title"]) for p in thumbs]
+    from .visuals import zerogpu
+    for rnd in range(2):   # regenerate weak thumbnail sources with a fresh AI still
+        weak = [i for i, sc in enumerate(thumb_scores) if 0 <= float(sc.get("score", 0)) < 98]
+        if not weak or not zerogpu.cf_available():
+            break
+        for i in weak:
+            zerogpu.still(thumb_shots[i]["prompt"] + f". {thumb_scores[i].get('fix', '')}", 1000 * (rnd + 1) + i,
+                          Path(thumb_shots[i]["file"]))
+        thumbs = thumbnails.make_variants(script, [Path(s["file"]) for s in thumb_shots], ep.sub("thumbs"))
+        thumb_scores = [scoring.score_thumbnail(p, meta["title"]) for p in thumbs]
+    meta["quality_scores"] = {
+        "titles": [{"title": v["item"], "score": v.get("score")} for v in title_scores[:5]],
+        "description": desc_score.get("score"), "thumbnails": [sc.get("score") for sc in thumb_scores],
+        "predicted_retention_percent": (script.get("retention_audit") or {}).get("predicted_avd_percent"),
+        "note": "internal AI rubric scores, not YouTube numbers"}
+    print(f"QUALITY SCORES: {json.dumps(meta['quality_scores'])}", flush=True)
     short_list = shorts.make_all(script, final, ep.sub("shorts"), lambda text, path: tts.synth(text, path, "en", "urgent"))
     if not all(s["passed"] for s in short_list):
         print(f"SHORTS GATE FAILED: durations {[s['duration'] for s in short_list]}")
@@ -180,7 +219,8 @@ def produce(args) -> int:
     summary = {"title": meta["title"], "test_titles": meta["test_titles"], "series_title": script["series_title"],
                "episode_number": script["episode_number"], "runtime_seconds": rt, "slot": slot.isoformat(),
                "short_slot": short_slot.isoformat(), "quality": script["quality"], "render": render,
-               "fallbacks": ", ".join(fallbacks[:20]), "dubs": dubs}
+               "fallbacks": ", ".join(fallbacks[:20]), "dubs": dubs,
+               "quality_scores": meta.get("quality_scores")}
     _save(ep.build / "metadata.json", {"long": meta, "shorts": short_metas, "short_cuts": short_list,
                                        "summary": summary, "uniqueness": uniq["fingerprint"]})
     (ep.build / "script.md").write_text(review.script_markdown(script))

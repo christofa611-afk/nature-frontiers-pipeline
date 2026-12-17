@@ -34,14 +34,13 @@ shorts:
 
 schedule:                      # publish slots in UTC (owner is on Africa/Johannesburg, UTC+2)
   timezone: UTC
-  long:                        # owner rule (Dec 16 2026): long videos every Wednesday and Saturday
+  long:                        # owner decision (Dec 17 2026): ONE long video a week (free GPU budget, EP.6 quality)
     - {weekday: wednesday, time: "16:00"}  # 18:00 SAST / 17:00 CET / 01:00 JST next day
-    - {weekday: saturday,  time: "16:00"}
-  shorts:                      # the day after each long video, so every Short links to a live episode
+  shorts:                      # both Shorts of the week's episode; each links to the live long video
     - {weekday: thursday, time: "11:00"}   # 13:00 SAST / 12:00 CET / 20:00 JST
     - {weekday: sunday,   time: "11:00"}
   skip_dates: ["2026-12-19"]   # owner decision Dec 17 2026: first episode moves to Wed Dec 23 (video-only rule, GPU quota)
-  produce_days_ahead: 5        # production runs this many days before the slot
+  produce_days_ahead: 6        # a full week of free GPU per episode (Kaggle ~30 h + Colab)
 
 markets:
   # Tier 1/2 Europe + Asia + English hubs. Used for metadata localisation and dubbing.

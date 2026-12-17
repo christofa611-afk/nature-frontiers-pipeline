@@ -16,7 +16,7 @@ free tools, with your voice, and with a human approval gate before anything is u
 
 | Workflow | When | What |
 |---|---|---|
-| `produce` | Sun + Wed 06:00 UTC, or manual | Builds the next episode and opens a review issue. Never uploads. |
+| `produce` | Thursdays 06:00 UTC, or manual | Builds the next episode and opens a review issue. Never uploads. |
 | `publish` | When you add `approved` | Checks it was you and every box is ticked, uploads + schedules long video and both Shorts |
 | `refresh` | 1st of each month | Proposes new titles only for videos under 6.5% CTR that aren't rising |
 | `kpi` | Mondays | Updates `docs/KPI.md` |

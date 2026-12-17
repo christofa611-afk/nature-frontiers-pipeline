@@ -181,9 +181,10 @@ def test_N12_no_engagement_automation():
     assert not re.search(r"commentThreads\(\)|comments\(\)\.insert|\.reply_to_comment", code)
 
 
-def test_schedule_two_long_two_shorts_a_week():
+def test_schedule_one_long_two_shorts_a_week():
+    # Owner decision Dec 17 2026: one long video a week (free GPU budget), two Shorts from it.
     cfg = config.channel()["schedule"]
-    assert len(cfg["long"]) == 2 and len(cfg["shorts"]) == 2
+    assert [s["weekday"] for s in cfg["long"]] == ["wednesday"] and len(cfg["shorts"]) == 2
 
 
 def test_no_scraping_sources():

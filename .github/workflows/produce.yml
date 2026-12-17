@@ -3,7 +3,7 @@
 name: produce
 on:
   schedule:
-    - cron: "0 6 * * 0,3"
+    - cron: "0 6 * * 4"    # Thursdays 08:00 SAST, for the next Wednesday (1 long video a week)
   workflow_dispatch:
     inputs:
       episode: {description: "Episode id to (re)build (blank = next in backlog)", required: false}

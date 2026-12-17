@@ -40,6 +40,7 @@ schedule:                      # publish slots in UTC (owner is on Africa/Johann
   shorts:                      # the day after each long video, so every Short links to a live episode
     - {weekday: thursday, time: "11:00"}   # 13:00 SAST / 12:00 CET / 20:00 JST
     - {weekday: sunday,   time: "11:00"}
+  skip_dates: ["2026-12-19"]   # owner decision Dec 17 2026: first episode moves to Wed Dec 23 (video-only rule, GPU quota)
   produce_days_ahead: 5        # production runs this many days before the slot
 
 markets:

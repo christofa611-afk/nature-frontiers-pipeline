@@ -38,8 +38,9 @@ def book(t: dt.datetime) -> None:
 def next_free(kind: str, after: dt.datetime | None = None, min_lead_hours: int = 6) -> dt.datetime:
     after = (after or dt.datetime.now(dt.timezone.utc)) + dt.timedelta(hours=min_lead_hours)
     taken = booked()
+    skip = set(map(str, config.channel()["schedule"].get("skip_dates", [])))
     for t in _slots(kind, after):
-        if t.isoformat() not in taken:
+        if t.isoformat() not in taken and t.date().isoformat() not in skip:
             return t
     raise RuntimeError("no free slot in the next 4 weeks")
 

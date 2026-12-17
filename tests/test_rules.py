@@ -215,3 +215,11 @@ def test_video_only_gate_blocks_stills():
     shots = [{"id": "s1", "beat": "b001", "file": "s1.mp4"}, {"id": "s2", "beat": "b002", "file": "s2.png"}]
     assert quality.check_video_only(shots)
     assert not quality.check_video_only(shots[:1])
+
+
+def test_dry_run_never_writes_real_state():
+    import subprocess
+    import sys
+    out = subprocess.run([sys.executable, "-c", "from pipeline import config; print(config.STATE_DIR)"],
+                         env={**os.environ, "NF_DRY_RUN": "1"}, capture_output=True, text=True, cwd=ROOT).stdout
+    assert "_dryrun_state" in out

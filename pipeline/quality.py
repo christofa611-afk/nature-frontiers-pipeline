@@ -316,7 +316,7 @@ def policy_hits(text: str, section: str) -> list[str]:
 
 def _past_runtimes(limit: int = 4) -> list[float]:
     out = []
-    for p in sorted((config.ROOT / "state").glob("*/metadata.json"))[-limit:]:
+    for p in sorted((config.STATE_DIR / "episodes").glob("*/metadata.json"))[-limit:]:
         try:
             out.append(float(json.loads(p.read_text())["summary"]["runtime_seconds"]))
         except Exception:  # noqa: BLE001

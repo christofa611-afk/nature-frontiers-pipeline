@@ -309,7 +309,7 @@ def write_script(plan: dict, max_repairs: int = 2) -> dict:
         f"companion episode \"{outline.get('bridge', {}).get('companion_episode')}\" in the same playlist, pointing to "
         "the end screen, ending on a question. New wording, not a template.\nOUTLINE:\n" + outline_txt, system=_sys())
 
-    script = {**plan, "outline": outline, "chapters": chapters, "end_tease": tease,
+    script = {**plan, "dry_run": config.dry_run(), "outline": outline, "chapters": chapters, "end_tease": tease,
               "titles": outline.get("titles", []), "facts": outline.get("facts", []),
               "thumbnail_concepts": outline.get("thumbnail_concepts", []),
               "short_ctas": outline.get("short_ctas", [])}

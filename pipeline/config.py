@@ -11,6 +11,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 STATE_DIR = ROOT / "state"
+if os.environ.get("NF_DRY_RUN", "0") == "1":   # dry runs must never write the real, committed state
+    STATE_DIR = ROOT / "build" / "_dryrun_state"
 BUILD_DIR = Path(os.environ.get("NF_BUILD_DIR", ROOT / "build"))
 
 

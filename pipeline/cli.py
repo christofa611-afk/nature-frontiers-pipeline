@@ -33,7 +33,7 @@ def produce(args) -> int:
     plan = planner.next_episode()
     if not args.episode and not args.redo:
         # resume an unfinished episode (script passed, not yet packaged) instead of starting a new date's id
-        open_eps = sorted(p.parent.name for p in (config.ROOT / "state" / "episodes").glob("*/script_passed.json")
+        open_eps = sorted(p.parent.name for p in (config.STATE_DIR / "episodes").glob("*/script_passed.json")
                           if not (p.parent / "metadata.json").exists())
         if open_eps:
             args.episode = open_eps[-1]
@@ -51,6 +51,9 @@ def produce(args) -> int:
         print("  re-using the script that passed all gates in an earlier run", flush=True)
     if script_path.exists() and not args.redo:
         script = json.loads(script_path.read_text())
+        if script.get("dry_run") and not config.dry_run():
+            print("  ignoring a dry-run script", flush=True)
+            script = write_script(plan)
     else:
         from .script import resume_failed
         script = (None if args.redo else resume_failed(ep.state / "script_failed.json")) or write_script(plan)

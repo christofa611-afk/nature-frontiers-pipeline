@@ -4,3 +4,6 @@ __pycache__/
 assets/cache/
 client_secret*.json
 .env
+# Owner's voice: only the encrypted copies (*.enc) are committed; the key is the NF_VOICE_KEY secret.
+assets/voice/*.wav
+assets/voice/*.m4a

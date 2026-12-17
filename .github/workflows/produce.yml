@@ -42,6 +42,9 @@ jobs:
             EP=$(git diff --name-only HEAD~1 HEAD -- voice/inbox | head -1 | cut -d/ -f3)
           fi
           echo "id=$EP" >> "$GITHUB_OUTPUT"
+      - name: Decrypt the owner's voice reference (repo is public; only *.enc is committed)
+        env: {NF_VOICE_KEY: "${{ secrets.NF_VOICE_KEY }}"}
+        run: bash scripts/voice_decrypt.sh
       - name: Kaggle credentials
         env:
           NF_KAGGLE_RAW: ${{ secrets.NATURE_FRONTIERS_KAGGLE_API }}

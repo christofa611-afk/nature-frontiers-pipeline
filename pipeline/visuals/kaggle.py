@@ -131,6 +131,7 @@ def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> N
                   extra={"max_video": max_video, "budget_s": budget,
                          "video_only": bool(config.channel()["policy"].get("video_only"))})
     manifest = json.loads((out / "manifest.json").read_text()) if (out / "manifest.json").exists() else {}
+    print(f"  Kaggle made {sum(1 for v in manifest.values() if 'Wan' in str(v.get('model', '')))} clips", flush=True)
     for s in shots:
         for ext in (".mp4", ".png", ".jpg"):
             f = next(out.rglob(f"{s['id']}{ext}"), None)

@@ -302,3 +302,12 @@ def test_natural_speed_no_slow_motion():
     assert cfg["natural_speed"] and cfg["max_shot_seconds"] <= 5
     from pipeline.visuals import LOOK, NEGATIVE
     assert "natural real-time speed" in LOOK and "slow motion" in NEGATIVE
+
+
+def test_daily_status_report():
+    from pipeline import status
+    s = status.summarize("== producing ep1: idea\n  ZeroGPU made 5 clips\n  Kaggle made 20 clips\n"
+                         "VISUALS IN PROGRESS: 40/160 clips done", 0)
+    assert (s["clips_done"], s["clips_total"], s["zerogpu_today"], s["kaggle_today"]) == (40, 160, 5, 20)
+    assert "In progress" in status.render(s)
+    assert "failed" in status.render(status.summarize("Traceback\nValueError: x", 1))

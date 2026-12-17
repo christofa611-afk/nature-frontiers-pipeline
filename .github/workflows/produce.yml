@@ -52,6 +52,7 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: python -I scripts/kaggle_auth.py
       - name: Produce
+        id: produce
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -74,7 +75,12 @@ jobs:
           ARGS=""
           [ -n "${{ steps.ep.outputs.id }}" ] && ARGS="--episode ${{ steps.ep.outputs.id }}"
           [ "${{ inputs.redo }}" = "true" ] && ARGS="$ARGS --redo"
-          python -m pipeline.cli produce $ARGS
+          mkdir -p build && set -o pipefail
+          python -m pipeline.cli produce $ARGS 2>&1 | tee build/produce.log
+      - name: Daily status report (one comment on the "Daily production status" issue)
+        if: always()
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: python -m pipeline.status build/produce.log ${{ steps.produce.outcome == 'success' && '0' || '1' }}
       - name: Save script/state (small text files only)
         if: always()
         run: |

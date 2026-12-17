@@ -37,3 +37,21 @@ Create labels `review`, `approved`, `changes-requested`, `record`, `refresh`.
 NF_DRY_RUN=1 python -m pipeline.cli produce --skip-dubs
 pytest -q
 ```
+
+## Free extra clips: Cloudflare + Hugging Face ZeroGPU (added Dec 17 2026)
+
+Each day the produce run first makes up to ~5 free clips: a Cloudflare Workers AI still (FLUX.1-schnell) is the
+first frame, and a public Hugging Face ZeroGPU Space (Wan 2.2 image-to-video) turns it into real AI motion.
+Stills are never used as footage. Every frame and clip passes the photoreal/subject check. Kaggle fills the rest.
+
+Repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret | Where to get it |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com > any page, right sidebar "Account ID" (free account) |
+| `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com > My Profile > API Tokens > Create Token > "Workers AI" template (add "Workers Scripts: Edit" if you want the nf-brain Worker deployed) |
+| `HF_TOKEN` | huggingface.co > Settings > Access Tokens > New token, type **Read** (free account) |
+| `NF_WORKER_KEY` | optional: any long random password you make up; protects the nf-brain Worker |
+
+Then run **Actions > zerogpu-test** once: it makes one test clip and attaches it to the run.
+Optional: **Actions > deploy-worker** deploys the nf-brain Worker (MCP endpoint `/mcp`, still endpoint `/still`).

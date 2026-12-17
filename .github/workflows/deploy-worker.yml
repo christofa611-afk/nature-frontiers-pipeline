@@ -1,0 +1,23 @@
+# Deploys the nf-brain Cloudflare Worker (free plan). Run it manually once the Cloudflare secrets exist.
+name: deploy-worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["cloudflare/worker/**"]
+permissions: {contents: read}
+jobs:
+  deploy:
+    if: vars.NF_WORKER_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/worker
+          secrets: |
+            NF_WORKER_KEY
+        env:
+          NF_WORKER_KEY: ${{ secrets.NF_WORKER_KEY }}

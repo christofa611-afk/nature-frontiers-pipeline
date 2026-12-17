@@ -1,0 +1,22 @@
+# Makes ONE test clip with the free Cloudflare + Hugging Face ZeroGPU route and keeps it as a run artifact.
+name: zerogpu-test
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers
+      - name: One clip
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/zerogpu_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: zerogpu-test-clip, path: build/zerogpu_test/, if-no-files-found: ignore}

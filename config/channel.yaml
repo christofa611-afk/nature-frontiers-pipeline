@@ -42,6 +42,7 @@ schedule:                      # publish slots in UTC (owner is on Africa/Johann
     - {weekday: thursday, time: "18:00"}   # 20:00 SAST, before Thursday's 21:00 peak
     - {weekday: saturday, time: "23:00"}   # Sunday 01:00 SAST, before Sunday's 02:00 peak
   skip_dates: ["2026-12-19"]   # owner decision Dec 17 2026: first episode moves to Wed Dec 23 (video-only rule, GPU quota)
+  new_episode_weekday: thursday   # produce runs daily; a NEW episode only starts on this day, other days resume clips
   produce_days_ahead: 6        # a full week of free GPU per episode (Kaggle ~30 h + Colab)
 
 markets:
@@ -103,5 +104,9 @@ providers:
   voice_accent: native         # owner chose their natural accent (Dec 16 2026); native (your accent) | neutral_gb | neutral_us (neutral read converted to your voice)
   images: kaggle               # kaggle | comfyui | none
   video: kaggle                # kaggle | comfyui | none
+  # Free extra clips before the GPU worker (owner request Dec 17 2026): Cloudflare Workers AI first frame ->
+  # Hugging Face ZeroGPU image-to-video. Needs secrets CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, HF_TOKEN.
+  extra_video: [zerogpu]
+  zerogpu_spaces: ["zerogpu-aoti/wan2-2-fp8da-aoti-faster"]   # Wan 2.2 I2V A14B, public ZeroGPU Space
   stock: []   # owner decision Dec 17 2026: AI-only video, no third-party footage of any licence
   sfx: freesound_cc0

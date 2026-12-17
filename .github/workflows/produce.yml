@@ -3,7 +3,7 @@
 name: produce
 on:
   schedule:
-    - cron: "0 6 * * 4"    # Thursdays 08:00 SAST, for the next Wednesday (1 long video a week)
+    - cron: "0 6 * * *"    # daily 08:00 SAST: new episode on Thursdays, other days add clips with that day's free GPU quota
   workflow_dispatch:
     inputs:
       episode: {description: "Episode id to (re)build (blank = next in backlog)", required: false}
@@ -28,7 +28,7 @@ jobs:
       - name: Free runner disk (CPU model fallback needs ~15 GB)
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - run: pip install -r requirements.txt faster-whisper
+      - run: pip install -r requirements.txt faster-whisper && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers
       - uses: actions/cache@v4
         with:
           path: assets/cache
@@ -55,7 +55,13 @@ jobs:
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY || secrets.FREESOUND_API }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           NF_VOICE_MODE: ${{ vars.NF_VOICE_MODE || 'clone' }}
-          NF_FORCE_LOCAL: ${{ vars.NF_FORCE_LOCAL || '1' }}  # Kaggle weekly GPU quota used up until ~Sat Dec 19
+          NF_FORCE_LOCAL: ${{ vars.NF_FORCE_LOCAL || '0' }}
+          NF_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NF_WORKER_URL: ${{ vars.NF_WORKER_URL }}
+          NF_WORKER_KEY: ${{ secrets.NF_WORKER_KEY }}
           NF_PREVIEW_SECONDS: ${{ inputs.preview_seconds || vars.NF_PREVIEW_SECONDS || '150' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

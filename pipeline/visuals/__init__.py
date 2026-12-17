@@ -129,6 +129,17 @@ def source_all(script: dict, shots: list[dict], outdir: Path, max_video: int | N
         for s in pending:
             if s["kind"] == "video":
                 s["kind"] = "image"
+    from . import zerogpu
+    if pending and zerogpu.available():
+        try:
+            zerogpu.generate(pending, outdir)   # free daily clips first; the GPU worker fills the rest
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ZeroGPU step skipped: {type(exc).__name__}: {exc}", flush=True)
+        done = [s for s in pending if s.get("file")]
+        for s in done:
+            licenses.append({"file": Path(s["file"]).name, "source": f"AI ({s['model']})", "license": "generated",
+                             "prompt": s["prompt"][:300]})
+        pending = [s for s in pending if not s.get("file")]
     if pending and "kaggle" in (provider_img, provider_vid):
         from . import kaggle
         kaggle.generate(pending, outdir, max_video)

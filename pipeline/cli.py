@@ -37,7 +37,13 @@ def produce(args) -> int:
                           if not (p.parent / "metadata.json").exists())
         if open_eps:
             args.episode = open_eps[-1]
+            os.environ["NF_PREVIEW_SECONDS"] = "0"   # the preview was made on the episode's first run
             print(f"  resuming unfinished episode {args.episode}", flush=True)
+        elif os.environ.get("NF_SCHEDULED") == "1":
+            day = config.channel()["schedule"].get("new_episode_weekday", "thursday")
+            if dt.date.today().strftime("%A").lower() != day:
+                print(f"  nothing to resume; a new episode starts on {day}", flush=True)
+                return 0
     ep = config.EpisodePaths(args.episode or plan["episode_id"])
     plan["episode_id"] = ep.episode_id
     print(f"== producing {ep.episode_id}: {plan['idea']}")
@@ -111,6 +117,13 @@ def produce(args) -> int:
     allshots, licenses = visuals.source_all(script, shots + thumb_shots, ep.sub("visuals"))
     shots = [s for s in allshots if s["beat"] != "thumb"]
     thumb_shots = [s for s in allshots if s["beat"] == "thumb"]
+    missing = [s["id"] for s in shots if s.get("missing")]
+    if missing and os.environ.get("NF_INCREMENTAL", "1") == "1" and not config.dry_run():
+        # Free GPU time is rationed per day/week: keep what was made and continue on the next daily run.
+        checkpoint.save(ep.episode_id, "visuals", ep.sub("visuals"))
+        print(f"VISUALS IN PROGRESS: {len(shots) - len(missing)}/{len(shots)} clips done; "
+              f"continuing on the next run", flush=True)
+        return 0
     vo = quality.check_video_only(shots) + quality.check_photoreal(shots)
     if vo and not config.dry_run():
         print("VIDEO-ONLY / PHOTOREAL GATE FAILED:\n- " + "\n- ".join(vo))

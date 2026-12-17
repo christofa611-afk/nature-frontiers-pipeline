@@ -242,3 +242,53 @@ def test_planner_only_picks_existing_pillars():
     active = {s["id"] for s in config.series()["series"] if s.get("active")}
     assert active == {"lion-vs-croc", "honey-badger-wars", "built-different"}
     assert planner.next_episode()["series"] in active
+
+
+def test_zerogpu_fills_only_passing_clips(tmp_path, monkeypatch):
+    import sys
+    import types
+    from pipeline import qc_cpu
+    from pipeline.visuals import zerogpu
+    fake = types.ModuleType("gradio_client")
+    fake.Client = lambda *a, **k: object()
+    monkeypatch.setitem(sys.modules, "gradio_client", fake)
+    monkeypatch.setenv("HF_TOKEN", "test")
+    from PIL import Image
+
+    def fake_still(prompt, seed, dest):
+        Image.new("RGB", (64, 36)).save(dest)
+        return dest
+
+    def fake_i2v(client, image, prompt, negative, seconds, seed):
+        p = tmp_path / f"out_{prompt}.mp4"
+        p.write_bytes(b"mp4")
+        return p
+    monkeypatch.setattr(zerogpu, "still", fake_still)
+    monkeypatch.setattr(zerogpu, "_i2v", fake_i2v)
+    monkeypatch.setattr(qc_cpu, "score_images", lambda imgs, s: {"pass": True, "photoreal": .9, "subject": .9})
+    monkeypatch.setattr(qc_cpu, "score_video",
+                        lambda p, s: {"pass": "good" in s["prompt"], "photoreal": .9, "subject": .9})
+    shots = [{"id": "a", "kind": "video", "prompt": "good lion", "negative": "", "dur": 4, "species": []},
+             {"id": "b", "kind": "video", "prompt": "bad lion", "negative": "", "dur": 4, "species": []}]
+    assert zerogpu.generate(shots, tmp_path) == 1
+    assert shots[0]["file"].endswith("a.mp4") and "file" not in shots[1]
+    assert not list(tmp_path.glob("*_firstframe.jpg"))   # stills never stay as footage
+
+
+def test_zerogpu_stops_on_quota(tmp_path, monkeypatch):
+    import sys
+    import types
+    from pipeline import qc_cpu
+    from pipeline.visuals import zerogpu
+    fake = types.ModuleType("gradio_client")
+    fake.Client = lambda *a, **k: object()
+    monkeypatch.setitem(sys.modules, "gradio_client", fake)
+    monkeypatch.setenv("HF_TOKEN", "test")
+    calls = []
+
+    def boom(*a):
+        calls.append(1)
+        raise zerogpu.QuotaExhausted("quota")
+    monkeypatch.setattr(zerogpu, "still", boom)
+    shots = [{"id": str(i), "kind": "video", "prompt": "lion", "negative": "", "dur": 4} for i in range(5)]
+    assert zerogpu.generate(shots, tmp_path) == 0 and len(calls) == 1

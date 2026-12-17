@@ -187,6 +187,8 @@ def _early_preview(script, ep, seconds) -> None:
     import copy
     from . import tts, visuals
     from .script import estimate_timings, iter_beats
+    old_q = os.environ.get("NF_KAGGLE_QUEUE_MAX_MIN")
+    os.environ["NF_KAGGLE_QUEUE_MAX_MIN"] = os.environ.get("NF_PREVIEW_QUEUE_MAX_MIN", "15")
     try:
         s = copy.deepcopy(script)
         estimate_timings(s)
@@ -210,6 +212,11 @@ def _early_preview(script, ep, seconds) -> None:
         _preview(s, shots, ep, s["runtime_seconds"])
     except Exception as exc:  # noqa: BLE001  the preview must never stop the real episode
         print(f"early preview failed: {type(exc).__name__}: {exc}", flush=True)
+    finally:
+        if old_q is None:
+            os.environ.pop("NF_KAGGLE_QUEUE_MAX_MIN", None)
+        else:
+            os.environ["NF_KAGGLE_QUEUE_MAX_MIN"] = old_q
 
 
 def _preview(script, shots, ep, seconds) -> None:

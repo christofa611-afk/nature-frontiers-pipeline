@@ -15,6 +15,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 import zipfile
 from pathlib import Path
@@ -56,6 +57,7 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
 
     deadline = time.time() + timeout_hours * 3600
     t0, last = time.time(), ""
+    qmax = float(os.environ.get("NF_KAGGLE_QUEUE_MAX_MIN", "0") or 0) * 60
     while time.time() < deadline:
         time.sleep(90)
         status = _kaggle("kernels", "status", f"{user}/{slug}-run").lower()
@@ -65,6 +67,15 @@ def run_job(kind: str, items: list[dict], outdir: Path, extra_files: list[Path] 
             last = status
         if "complete" in status:
             break
+        if qmax and "queued" in status and time.time() - t0 > qmax:
+            print(f"  Kaggle kept the {kind} job queued for {qmax / 60:.0f} min: running it on this machine's CPU",
+                  flush=True)
+            try:
+                _kaggle("kernels", "delete", f"{user}/{slug}-run", "-y")
+            except subprocess.CalledProcessError:
+                pass
+            _cleanup(user, slug)
+            return run_local(job / "data")
         if "error" in status or "cancel" in status:
             _show_log(user, slug, job)
             _cleanup(user, slug)
@@ -119,3 +130,30 @@ def generate(shots: list[dict], outdir: Path, max_video: int | None = None) -> N
                 if ext != ".mp4" and s["kind"] == "video":
                     s["kind"] = "image"   # worker fell back to a still (quota/time)
                 break
+
+
+def run_local(data_dir: Path) -> Path:
+    """CPU fallback: runs the same worker on the GitHub runner in an isolated venv (slow, but no queue)."""
+    job = json.loads((data_dir / "job.json").read_text())
+    kind = "voice" if job["kind"] in ("voice", "vc") else "visuals"
+    venv = Path(f"/tmp/nf-venv-{kind}")
+    py = venv / "bin" / "python"
+    if not py.exists():
+        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+        pip = [str(py), "-m", "pip", "install", "-q"]
+        cpu = ["--index-url", "https://download.pytorch.org/whl/cpu"]
+        if kind == "voice":
+            subprocess.run(pip + ["torch==2.6.0", "torchaudio==2.6.0", *cpu], check=True)
+            subprocess.run(pip + ["chatterbox-tts"], check=True)
+        else:
+            subprocess.run(pip + ["torch", *cpu], check=True)
+            subprocess.run(pip + ["diffusers", "transformers", "accelerate", "safetensors", "huggingface_hub",
+                                  "sentencepiece", "pillow"], check=True)
+    out = data_dir.parent / "out"
+    out.mkdir(exist_ok=True)
+    env = {**os.environ, "NF_WORKER_IN": str(data_dir), "NF_WORKER_OUT": str(out), "NF_DEVICE": "cpu",
+           "NF_GPU_BUDGET_S": "14400"}
+    t = time.time()
+    subprocess.run([str(py), str(WORKER)], env=env, check=True)
+    print(f"  local CPU {kind} job done in {(time.time() - t) / 60:.0f} min", flush=True)
+    return out

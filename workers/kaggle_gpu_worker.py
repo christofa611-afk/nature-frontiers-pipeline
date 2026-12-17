@@ -21,10 +21,11 @@ import time
 T0 = time.time()
 BUDGET_S = float(os.environ.get("NF_GPU_BUDGET_S", 8 * 3600))
 MAX_VIDEO = int(os.environ.get("NF_MAX_VIDEO_SHOTS", 6))
-OUT = "/kaggle/working"
-IN = os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
+OUT = os.environ.get("NF_WORKER_OUT", "/kaggle/working")
+IN = os.environ.get("NF_WORKER_IN") or os.path.dirname(glob.glob("/kaggle/input/**/job.json", recursive=True)[0])
+DEV = os.environ.get("NF_DEVICE", "cuda")   # "cpu" when run as a local fallback on the GitHub runner
 job = json.load(open(f"{IN}/job.json"))
-if job["kind"] in ("voice", "vc"):
+if job["kind"] in ("voice", "vc") and DEV == "cuda":
     # Install BEFORE torch is imported: chatterbox pins its own torch/numpy versions.
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "chatterbox-tts"], capture_output=True, text=True)
     print("pip chatterbox-tts:", r.returncode, r.stderr[-1500:], flush=True)
@@ -43,24 +44,27 @@ def left():
 
 def visuals():
     """Stills for EVERY shot first (fast), then hero video clips in the time left (mp4 wins over png)."""
-    os.system("pip install -q -U diffusers transformers accelerate sentencepiece imageio imageio-ffmpeg ftfy")
+    if DEV == "cuda":
+        os.system("pip install -q -U diffusers transformers accelerate sentencepiece imageio imageio-ffmpeg ftfy")
     from diffusers import EulerDiscreteScheduler, StableDiffusionXLPipeline, UNet2DConditionModel
     from huggingface_hub import hf_hub_download
     from safetensors.torch import load_file
 
     # SDXL base 1.0 (CreativeML Open RAIL++-M) + SDXL-Lightning 4-step UNet (OpenRAIL++): ungated, commercial use OK
     base = "stabilityai/stable-diffusion-xl-base-1.0"
-    unet = UNet2DConditionModel.from_config(base, subfolder="unet").to("cuda", torch.float16)
+    dt = torch.float16 if DEV == "cuda" else torch.bfloat16
+    unet = UNet2DConditionModel.from_config(base, subfolder="unet").to(DEV, dt)
     unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning", "sdxl_lightning_4step_unet.safetensors"),
-                                   device="cuda"))
-    pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=unet, torch_dtype=torch.float16, variant="fp16").to("cuda")
+                                   device=DEV))
+    pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=unet, torch_dtype=dt, variant="fp16").to(DEV)
+    w, h = (1344, 768) if DEV == "cuda" else (1024, 576)
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
     print(f"stills model ready at {(time.time() - T0) / 60:.1f} min; {len(items)} shots", flush=True)
     for n, s in enumerate(items):
         if left() < 600:
             break
-        img = pipe(s["prompt"][:600], num_inference_steps=4, guidance_scale=0.0, width=1344, height=768,
-                   generator=torch.Generator("cuda").manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16))
+        img = pipe(s["prompt"][:600], num_inference_steps=4, guidance_scale=0.0, width=w, height=h,
+                   generator=torch.Generator(DEV).manual_seed(int(hashlib.md5(s["id"].encode()).hexdigest()[:6], 16))
                    ).images[0]
         img.save(f"{OUT}/{s['id']}.png")
         manifest[s["id"]] = {"model": "SDXL-Lightning"}
@@ -69,7 +73,7 @@ def visuals():
     del pipe, unet
     torch.cuda.empty_cache()
 
-    max_video = int(job.get("max_video", MAX_VIDEO))
+    max_video = int(job.get("max_video", MAX_VIDEO)) if DEV == "cuda" else 0
     videos = [s for s in items if s["kind"] == "video"][:max_video]
     if not videos:
         return
@@ -101,7 +105,7 @@ def voice():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
     ref = f"{IN}/voice_reference.wav"
-    model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
+    model = ChatterboxMultilingualTTS.from_pretrained(device=DEV)
     print(f"voice model loaded in {(time.time() - T0) / 60:.1f} min; {len(items)} lines", flush=True)
     for n, it in enumerate(items):   # {id, text, lang, delivery}
         if n % 20 == 0:
@@ -119,7 +123,7 @@ def vc():
     from chatterbox.vc import ChatterboxVC
 
     ref = f"{IN}/voice_reference.wav"
-    model = ChatterboxVC.from_pretrained("cuda")
+    model = ChatterboxVC.from_pretrained(DEV)
     for it in items:   # {id, src}
         wav = model.generate(f"{IN}/{it['src']}", target_voice_path=ref)
         ta.save(f"{OUT}/{it['id']}.wav", wav, model.sr)

@@ -62,6 +62,8 @@ def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
             kind = "diagram" if b.get("shot") == "diagram" and k == 0 else ("video" if hero else "image")
             if kind == "image" and b.get("shot") in ("wide", "aerial") and k == 0:
                 kind = "stock_or_image"
+            if config.channel()["policy"].get("video_only"):
+                kind = "video"
             shots.append({
                 "id": f"{b['id']}_{k}", "beat": b["id"], "start": round(t, 2), "dur": round(d, 2),
                 "kind": kind, "angle": angle, "sfx": b.get("sfx", []) if k == 0 else [],
@@ -72,7 +74,8 @@ def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
             t += d
     tease = script["end_tease"]
     shots.append({"id": "tease_0", "beat": "tease", "start": tease["start"],
-                  "dur": round(script["runtime_seconds"] - tease["start"], 2), "kind": "image", "angle": "wide",
+                  "dur": round(script["runtime_seconds"] - tease["start"], 2),
+                  "kind": "video" if config.channel()["policy"].get("video_only") else "image", "angle": "wide",
                   "sfx": [], "move": "pull_out", "negative": NEGATIVE, "species": script.get("species", []),
                   "prompt": f"wide establishing shot, {place}, golden hour, the {script['species'][0]} in the distance. {LOOK}"})
     return shots

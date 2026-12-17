@@ -55,7 +55,11 @@ def visuals():
     dt = torch.float16 if DEV == "cuda" else torch.bfloat16
     w, h = (1344, 768) if DEV == "cuda" else (1024, 576)
     todo = [s for s in items if not os.path.exists(f"{OUT}/{s['id']}.png")]
+    if job.get("video_only"):
+        todo = []   # owner rule: no still images at all; go straight to video
     # Low-memory order (the CPU runner has 8 GB): encode every prompt first, free the text encoders, then load the UNet.
+    if not todo:
+        return _videos()
     pipe = StableDiffusionXLPipeline.from_pretrained(base, unet=None, torch_dtype=dt, variant="fp16").to(DEV)
     embeds = {}
     with torch.no_grad():
@@ -88,9 +92,15 @@ def visuals():
         if n % 5 == 0:
             print(f"  still {n}/{len(todo)} at {(time.time() - T0) / 60:.1f} min", flush=True)
     del pipe, unet
-    torch.cuda.empty_cache()
+    torch.cuda.empty_cache() if DEV == "cuda" else None
+    return _videos()
 
-    max_video = int(job.get("max_video", MAX_VIDEO)) if DEV == "cuda" else 0
+
+def _videos():
+    max_video = len(items) if job.get("video_only") else int(job.get("max_video", MAX_VIDEO))
+    if DEV != "cuda":
+        print("no GPU: video generation skipped", flush=True)
+        return
     videos = [s for s in items if s["kind"] == "video"][:max_video]
     if not videos:
         return

@@ -357,6 +357,15 @@ def check_description(desc: str, primary_terms: list[str]) -> list[str]:
     return errs
 
 
+def check_video_only(shots: list[dict]) -> list[str]:
+    """Owner rule (Dec 17 2026): strictly video footage. Any still, stock photo or placeholder blocks the episode."""
+    if not config.channel()["policy"].get("video_only"):
+        return []
+    bad = [s["id"] for s in shots if s.get("beat") != "thumb" and
+           (s.get("missing") or not str(s.get("file", "")).lower().endswith((".mp4", ".mov", ".webm")))]
+    return [f"{len(bad)} shots are not video footage (video-only rule): {bad[:8]}"] if bad else []
+
+
 def check_render(video_path, expected_seconds: float, licenses: list[dict]) -> dict:
     """Checks the finished file: duration, loudness, and that every asset has a usable licence (N1)."""
     import subprocess

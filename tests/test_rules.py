@@ -208,3 +208,10 @@ def test_y8_no_headless_browser_or_scraper_in_pipeline():
 def test_y4_ymyl_terms_caught():
     from pipeline import quality
     assert quality.policy_hits("This is not financial advice", "ymyl")
+
+
+def test_video_only_gate_blocks_stills():
+    from pipeline import quality
+    shots = [{"id": "s1", "beat": "b001", "file": "s1.mp4"}, {"id": "s2", "beat": "b002", "file": "s2.png"}]
+    assert quality.check_video_only(shots)
+    assert not quality.check_video_only(shots[:1])

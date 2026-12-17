@@ -49,6 +49,7 @@ markets:
   dubbed_audio: [de, fr, ja, ko, es]       # uploaded in Studio (no public API, see docs/LIMITS.md)
 
 policy:
+  video_only: true   # owner rule Dec 17 2026 (permanent): every shot is AI video footage; still images are forbidden
   # Owner rule: EVERY video discloses that it was generated with AI, in four places:
   #  1. YouTube "altered or synthetic content" flag (status.containsSyntheticMedia = true)
   #  2. first line of the description

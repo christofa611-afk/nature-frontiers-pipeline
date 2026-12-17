@@ -43,3 +43,6 @@ Rules Y1-Y8 and how each is enforced: see [YOUTUBE_POLICY.md](YOUTUBE_POLICY.md)
 
 ## World-class studio standard (permanent, owner rule Dec 17 2026)
 Every production must meet world-class studio production standards. Enforced by: studio voice chain (voicefx.py) to -14 LUFS with ducking; render gate (duration, loudness, licences); no placeholder or missing visuals allowed in a package sent for review (fallbacks are listed in the review issue and must be zero to approve); 1080p output; per-shot AI checks in the human review checklist. A draft that falls short is fixed or re-rendered, never published.
+
+## Strictly video footage (permanent, owner rule Dec 17 2026)
+Every shot is AI-generated video. Still images, stock photos, Ken Burns moves on stills and placeholders are forbidden. `policy.video_only: true` makes every planned shot a video clip, the GPU worker skips its stills stage, and the video-only gate blocks any package (and any preview) containing a non-video shot. Thumbnails are images by nature and are not footage.

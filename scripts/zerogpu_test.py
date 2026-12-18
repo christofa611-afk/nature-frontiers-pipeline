@@ -19,6 +19,11 @@ out.mkdir(parents=True, exist_ok=True)
 shots = [{"id": "test_lioness", "kind": "video", "dur": 5, "negative": NEGATIVE, "species": ["lioness"],
           "prompt": "a lioness walking along a muddy riverbank at golden hour, low angle telephoto, Luangwa river, "
                     "photorealistic wildlife documentary footage, shot on a cinema camera"}]
-n = zerogpu.generate(shots, out, max_clips=1)
+sample = Path("scripts/sample_shots.json")
+if sample.exists():   # real EP.7 scenes
+    shots = json.loads(sample.read_text())
+    for s in shots:
+        s["kind"], s.pop("file", None) = "video", None
+n = zerogpu.generate(shots, out, max_clips=len(shots))
 print(json.dumps(shots, indent=1, default=str))
 raise SystemExit(0 if n else 1)

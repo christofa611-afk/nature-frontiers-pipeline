@@ -44,6 +44,18 @@ def _shot_lengths(total: float, start: float, cfg: dict, tense: bool) -> list[fl
     return [round(d, 2) for d in out]
 
 
+import re as _re
+
+_FRAMING = _re.compile(r"\b(close-up|close up|macro|wide|aerial|drone|medium|low[- ]angle|overhead|tracking)\b", _re.I)
+_SPEED = _re.compile(r"\b(slow[- ]?motion|slow-mo|time[- ]?lapse|sped[- ]up|fast[- ]forward|in slow motion)\b,?\s*", _re.I)
+
+
+def _clean_visual(text: str) -> str:
+    """Owner rule: natural real-time pace, so speed effects are removed from scene descriptions."""
+    out = _SPEED.sub("", text).strip()
+    return out[0].upper() + out[1:] if out else out
+
+
 def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
     from ..script import iter_beats
 
@@ -69,10 +81,18 @@ def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
                 kind = "stock_or_image"
             if config.channel()["policy"].get("video_only"):
                 kind = "video"
+            visual = _clean_visual(b["visual"])
+            has_framing = bool(_FRAMING.search(visual))
+            if k == 0:
+                lead = "" if has_framing else f"{angle} shot. "
+            else:   # a different camera angle of the same moment: drop the first cut's framing words
+                visual = _re.sub(r"\s{2,}", " ", _re.sub(r"\b(shot|view)\s+of\b", "", _FRAMING.sub("", visual),
+                                                          count=1, flags=_re.I)).strip(" ,.")
+                lead = f"{angle} shot, a different camera angle of the same moment: "
             shots.append({
                 "id": f"{b['id']}_{k}", "beat": b["id"], "start": round(t, 2), "dur": round(d, 2),
                 "kind": kind, "angle": angle, "sfx": b.get("sfx", []) if k == 0 else [],
-                "prompt": f"{angle} shot. {b['visual']}. Setting: {place}. Characters: {chars}. {LOOK}",
+                "prompt": f"{lead}{visual}. Setting: {place}. Characters: {chars}. {LOOK}",
                 "negative": NEGATIVE, "species": script.get("species", []),
                 "move": random.choice(["push_in", "pull_out", "pan_left", "pan_right", "tilt_up"]),
             })

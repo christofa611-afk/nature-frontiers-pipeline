@@ -1,0 +1,36 @@
+# Owner-approved PAID test: 3 EP.7 scenes via Higgsfield image-to-video. Hard spend cap per run (default $2).
+name: higgsfield-test
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd: {description: "Hard spend cap in USD for this run", default: "2.00"}
+      video_model: {description: "Higgsfield video model id", default: "kling-video/v2.1/pro/image-to-video"}
+permissions: {contents: write}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt higgsfield-client && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers
+      - name: Which keys are present (true/false only, never values)
+        env: {A: "${{ secrets.HIGGSFIELD_KEY }}"}
+        run: echo "HIGGSFIELD_KEY=$([ -n "$A" ] && echo true || echo false)"
+      - name: Three reviewed clips
+        env:
+          HIGGSFIELD_KEY: ${{ secrets.HIGGSFIELD_KEY }}
+          NF_HIGGSFIELD_MAX_USD: ${{ inputs.max_usd }}
+          NF_HIGGSFIELD_VIDEO_MODEL: ${{ inputs.video_model }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
+        run: python -m scripts.higgsfield_test
+      - name: Keep passing clips on the previews branch
+        if: success()
+        run: |
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/clips && cp build/higgsfield_test/*.mp4 build/higgsfield_test/*.json /tmp/clips/ 2>/dev/null || true && git fetch origin previews || true
+          git switch previews 2>/dev/null || git switch --orphan previews
+          mkdir -p higgsfield && cp /tmp/clips/* higgsfield/ && git add higgsfield && git commit -m "higgsfield test clips" && git push origin previews

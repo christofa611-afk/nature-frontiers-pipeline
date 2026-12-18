@@ -62,3 +62,12 @@ Every shot is AI-generated video. Still images, stock photos, Ken Burns moves on
 - **Clear voice**: owner's cloned voice with the studio clean-up chain.
 - **No Google Drive, no Pexels/Pixabay or any stock**: `providers.stock: []`; every scene is AI generated.
 - Scores are internal AI rubric scores that steer quality; they do not guarantee YouTube CTR or retention.
+
+## No sloppy footage, ever (owner rule, Dec 18 2026, permanent, non-negotiable)
+
+- Badly made, unpresentable or sloppy AI footage is **rejected and prohibited**: wrong or merged anatomy, CGI/plastic or
+  oversaturated look, cartoon style, smears, or a scene that does not match the narration.
+- It is never used in an episode, a Short, a thumbnail, a preview **or any sample shown to the owner**.
+- Every first frame and clip passes the reviewer-grade vision check (`pipeline/vision.py`); if no reviewer can run, the
+  clip is rejected (fail-closed). If too few clips pass, the episode waits instead of shipping weaker footage.
+- The EP.7 sample clips of Dec 18 (crocodile with merged heads, orange CGI-looking lioness) are rejected examples.

@@ -43,6 +43,10 @@ STILL_MODELS = {   # Cloudflare-hosted, chosen by a side-by-side photorealism ba
     "klein": "@cf/black-forest-labs/flux-2-klein-4b",   # ~90 neurons/frame: ~100 free frames a day (workhorse)
     "phoenix": "@cf/leonardo/phoenix-1.0",              # ~1,700 neurons: hero shots and thumbnails only
     "schnell": "@cf/black-forest-labs/flux-1-schnell",  # fallback
+    # candidates under test (strict-review bake-off, scripts/still_review.py)
+    "klein9b": "@cf/black-forest-labs/flux-2-klein-9b",
+    "dev": "@cf/black-forest-labs/flux-2-dev",
+    "lucid": "@cf/leonardo/lucid-origin",
 }
 
 

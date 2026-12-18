@@ -1,0 +1,23 @@
+# Strict-review bake-off of Cloudflare image models (free). Keeps only passing images; scores in results.json.
+name: still-review
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers
+      - env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
+        run: python -m scripts.still_review
+      - if: always()
+        run: |
+          git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
+          cp -r build/still_review /tmp/ 2>/dev/null || exit 0
+          git fetch origin previews && git switch previews
+          mkdir -p still_review && cp /tmp/still_review/* still_review/ && git add still_review && git commit -m "still review bake-off" && git push origin previews

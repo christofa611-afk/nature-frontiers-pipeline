@@ -11,6 +11,7 @@ import base64
 import io
 import json
 import os
+import time
 
 import requests
 
@@ -45,11 +46,15 @@ def _gemini(prompt: str, images) -> dict:
         if model in llm._dead:
             continue
         try:
-            llm._pace()
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              params={"key": key}, timeout=120, json={
-                                  "contents": [{"role": "user", "parts": parts}],
-                                  "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"}})
+            for wait in (0, 30, 60):   # free tier: per-minute limits, so wait and retry the same model
+                time.sleep(wait)
+                llm._pace()
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, timeout=120, json={
+                                      "contents": [{"role": "user", "parts": parts}],
+                                      "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"}})
+                if r.status_code != 429:
+                    break
             if r.status_code in (404, 429):
                 last = f"{model}: {r.status_code}"
                 continue
@@ -68,7 +73,7 @@ def _cloudflare(prompt: str, images) -> dict:
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{_jpeg_b64(i)}"}} for i in images[:1]]
     r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/v1/chat/completions", timeout=120,
                       headers={"Authorization": f"Bearer {tok}"},
-                      json={"model": "@cf/meta/llama-3.2-11b-vision-instruct", "temperature": 0,
+                      json={"model": os.environ.get("CF_VISION_MODEL", "@cf/mistralai/mistral-small-3.1-24b-instruct"), "temperature": 0,
                             "messages": [{"role": "user", "content": content}]})
     r.raise_for_status()
     return llm.parse_json(r.json()["choices"][0]["message"]["content"])

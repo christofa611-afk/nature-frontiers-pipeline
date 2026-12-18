@@ -3,14 +3,14 @@
   "id": "b001_0",
   "beat": "b001",
   "start": 0.0,
-  "dur": 3.14,
+  "dur": 3.39,
   "kind": "video",
   "angle": "close",
   "sfx": [
    "splash",
    "low_hit"
   ],
-  "prompt": "Close-up macro shot of an enormous Nile crocodile breaking the turbid brown river surface, jaw agape in morning light.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: Kali: lion, 7 years old, adult female, A small notch in her left ear and a faint scar across her right muzzle.; The Cubs: lion, Fourteen months old, One retains heavy rosette spots on its flanks; the other has a distinctly lighter coat.; The Crocodiles: nile crocodile, Adults ranging from 3 to 4.5 meters in length, Broad, heavily scarred osteoderms visible just above the swirling waterline.. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural real-time speed of movement, no text, no watermark, no blood, no injury",
+  "prompt": "Close-up macro shot of an enormous Nile crocodile breaking the turbid brown river surface, jaw agape in morning light.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: The Crocodiles: nile crocodile, Adults ranging from 3 to 4.5 meters in length, Broad, heavily scarred osteoderms visible just above the swirling waterline.; one Nile crocodile with a single head, natural olive-grey scales, realistic eyes. Only the animals described, no extra animals. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural muted colours, soft natural light, natural real-time speed of movement, no text, no watermark, no blood, no injury",
   "negative": "blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, painting, watercolor, 3d render, CGI, CG, video game, unreal engine, clay, toy, plastic, stylized, cel shading, comic, pixar, disney, low quality, blurry, oversaturated, slow motion, timelapse, fast forward, sped up, jerky motion, frozen, static, text, subtitles, watermark, logo, extra limbs, deformed, distorted anatomy, morphing, humans",
   "species": [
    "lion",
@@ -29,30 +29,30 @@
    "growl",
    "whoosh"
   ],
-  "prompt": "Wide shot of lioness Kali springing from a crumbling mud bank directly toward the churning current.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: Kali: lion, 7 years old, adult female, A small notch in her left ear and a faint scar across her right muzzle.; The Cubs: lion, Fourteen months old, One retains heavy rosette spots on its flanks; the other has a distinctly lighter coat.; The Crocodiles: nile crocodile, Adults ranging from 3 to 4.5 meters in length, Broad, heavily scarred osteoderms visible just above the swirling waterline.. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural real-time speed of movement, no text, no watermark, no blood, no injury",
+  "prompt": "Wide shot of lioness Kali springing from a crumbling mud bank directly toward the churning current.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: Kali: lion, 7 years old, adult female, A small notch in her left ear and a faint scar across her right muzzle.; adult female African lion (lioness) with NO mane, sleek short fur. Only the animals described, no extra animals. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural muted colours, soft natural light, natural real-time speed of movement, no text, no watermark, no blood, no injury",
   "negative": "blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, painting, watercolor, 3d render, CGI, CG, video game, unreal engine, clay, toy, plastic, stylized, cel shading, comic, pixar, disney, low quality, blurry, oversaturated, slow motion, timelapse, fast forward, sped up, jerky motion, frozen, static, text, subtitles, watermark, logo, extra limbs, deformed, distorted anatomy, morphing, humans",
   "species": [
    "lion",
    "nile crocodile"
   ],
-  "move": "pan_left"
+  "move": "pull_out"
  },
  {
   "id": "b005_0",
   "beat": "b005",
   "start": 25.39,
-  "dur": 3.91,
+  "dur": 3.29,
   "kind": "video",
   "angle": "medium",
   "sfx": [
    "wind_gust"
   ],
-  "prompt": "Medium shot of Kali the lioness standing on a mud patch, rain plastering her fur, ears twitching, cold morning mist rising from the water.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: Kali: lion, 7 years old, adult female, A small notch in her left ear and a faint scar across her right muzzle.; The Cubs: lion, Fourteen months old, One retains heavy rosette spots on its flanks; the other has a distinctly lighter coat.; The Crocodiles: nile crocodile, Adults ranging from 3 to 4.5 meters in length, Broad, heavily scarred osteoderms visible just above the swirling waterline.. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural real-time speed of movement, no text, no watermark, no blood, no injury",
+  "prompt": "Medium shot of Kali the lioness standing on a mud patch, rain plastering her fur, ears twitching, cold morning mist rising from the water.. Setting: The Luangwa River floodplain, Zambia, Early wet season, Dawn after a torrential overnight downpour. Characters: Kali: lion, 7 years old, adult female, A small notch in her left ear and a faint scar across her right muzzle.; adult female African lion (lioness) with NO mane, sleek short fur. Only the animals described, no extra animals. photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth of field, realistic animal anatomy and fur/scale texture, natural muted colours, soft natural light, natural real-time speed of movement, no text, no watermark, no blood, no injury",
   "negative": "blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, painting, watercolor, 3d render, CGI, CG, video game, unreal engine, clay, toy, plastic, stylized, cel shading, comic, pixar, disney, low quality, blurry, oversaturated, slow motion, timelapse, fast forward, sped up, jerky motion, frozen, static, text, subtitles, watermark, logo, extra limbs, deformed, distorted anatomy, morphing, humans",
   "species": [
    "lion",
    "nile crocodile"
   ],
-  "move": "tilt_up"
+  "move": "pan_right"
  }
 ]

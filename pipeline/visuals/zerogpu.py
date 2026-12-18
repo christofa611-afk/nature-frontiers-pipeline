@@ -148,19 +148,22 @@ def generate(shots: list[dict], outdir: Path, max_clips: int | None = None) -> i
         try:
             # first frame: up to 3 seeds until the STILL itself passes the photoreal/subject check
             frame, sq = outdir / f"{s['id']}_firstframe.jpg", None
-            for k in range(3):
+            avoid = ""
+            for k in range(4):   # the reviewer's notes steer each retry; the last try uses the premium model
                 seed = random.randint(1, 2**31 - 1)
-                still(s["prompt"], seed, frame)
+                still(s["prompt"] + (f" Must avoid: {avoid}." if avoid else ""), seed, frame,
+                      tier="phoenix" if k == 3 else "klein")
                 from PIL import Image
                 img = Image.open(frame).convert("RGB")
                 sq = qc_cpu.score_images([img], s)
                 if sq["pass"]:
                     vr = vision.review([img], s)
                     sq = {**sq, "vision": vr, "pass": vr["pass"]}
+                    avoid = vr.get("issues", "")[:300]
                 if sq["pass"]:
                     break
             if not sq["pass"]:
-                print(f"  {s['id']}: no photoreal first frame after 3 tries {sq}", flush=True)
+                print(f"  {s['id']}: no photoreal first frame after 4 tries {sq}", flush=True)
                 fails += 1
                 continue
             vid = _i2v(client, frame, s["prompt"], s["negative"], min(5.0, max(2.0, float(s["dur"]) + 0.3)), seed)

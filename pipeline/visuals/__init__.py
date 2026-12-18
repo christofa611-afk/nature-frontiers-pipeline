@@ -57,6 +57,31 @@ def _clean_visual(text: str) -> str:
     return out[0].upper() + out[1:] if out else out
 
 
+SPECIES_LOOK = {   # anatomy cues that image models often get wrong
+    "lioness": "adult female African lion (lioness) with NO mane, sleek short fur",
+    "nile crocodile": "one Nile crocodile with a single head, natural olive-grey scales, realistic eyes",
+    "crocodile": "one crocodile with a single head, natural olive-grey scales, realistic eyes",
+}
+
+
+def _cast(visual: str, outline: dict) -> str:
+    """Only the characters this scene actually shows (listing everyone adds extra animals to the frame)."""
+    v = visual.lower()
+    def hit(c):
+        name = _re.sub(r"^(the|a|an)\s+", "", str(c.get("name_or_role", "")).lower()).strip()
+        sp = str(c.get("species", "")).lower().strip()
+        return any(x and _re.search(rf"\b{_re.escape(x)}\b", v) for x in (name, name.rstrip("s"), sp))
+    keep = [c for c in outline.get("characters", []) if hit(c)]
+    bits = [f"{c.get('name_or_role')}: {c.get('species')}, {c.get('age_or_size')}, {c.get('distinctive_look')}"
+            for c in keep]
+    for k in sorted(SPECIES_LOOK, key=len, reverse=True):   # most specific match only
+        if k in v:
+            bits.append(SPECIES_LOOK[k])
+            v = v.replace(k, "")
+    n = "Only the animals described, no extra animals. "
+    return (("Characters: " + "; ".join(bits) + ". ") if bits else "") + n
+
+
 def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
     from ..script import iter_beats
 
@@ -93,7 +118,7 @@ def plan_shots(script: dict, seed: int | None = None) -> list[dict]:
             shots.append({
                 "id": f"{b['id']}_{k}", "beat": b["id"], "start": round(t, 2), "dur": round(d, 2),
                 "kind": kind, "angle": angle, "sfx": b.get("sfx", []) if k == 0 else [],
-                "prompt": f"{lead}{visual}. Setting: {place}. Characters: {chars}. {LOOK}",
+                "prompt": f"{lead}{visual}. Setting: {place}. {_cast(visual, outline)}{LOOK}",
                 "negative": NEGATIVE, "species": script.get("species", []),
                 "move": random.choice(["push_in", "pull_out", "pan_left", "pan_right", "tilt_up"]),
             })

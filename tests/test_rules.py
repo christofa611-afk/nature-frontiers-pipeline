@@ -255,7 +255,7 @@ def test_zerogpu_fills_only_passing_clips(tmp_path, monkeypatch):
     monkeypatch.setenv("HF_TOKEN", "test")
     from PIL import Image
 
-    def fake_still(prompt, seed, dest):
+    def fake_still(prompt, seed, dest, tier="klein"):
         Image.new("RGB", (64, 36)).save(dest)
         return dest
 
@@ -289,7 +289,7 @@ def test_zerogpu_stops_on_quota(tmp_path, monkeypatch):
     monkeypatch.setenv("HF_TOKEN", "test")
     calls = []
 
-    def boom(*a):
+    def boom(*a, **k):
         calls.append(1)
         raise zerogpu.QuotaExhausted("quota")
     monkeypatch.setattr(zerogpu, "still", boom)

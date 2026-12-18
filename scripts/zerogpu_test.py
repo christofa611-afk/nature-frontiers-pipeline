@@ -23,8 +23,10 @@ sample = Path("scripts/sample_shots.json")
 if sample.exists():   # real EP.7 scenes
     shots = json.loads(sample.read_text())
     for s in shots:
+        s["id"] = s["id"] + "_v2"
         s["kind"] = "video"
         s.pop("file", None)
 n = zerogpu.generate(shots, out, max_clips=len(shots))
 print(json.dumps(shots, indent=1, default=str))
+(out / "results_v2.json").write_text(json.dumps(shots, indent=1, default=str))
 raise SystemExit(0 if n else 1)

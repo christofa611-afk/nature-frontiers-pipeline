@@ -25,6 +25,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.AI_STUDIO_NATURE_FRONTIERS_AUTOMATION }}
         run: python -m scripts.zerogpu_test
       - uses: actions/upload-artifact@v4
         if: always()
@@ -33,6 +34,6 @@ jobs:
         if: success()
         run: |
           git config user.name "nf-pipeline" && git config user.email "actions@users.noreply.github.com"
-          cp build/zerogpu_test/*.mp4 /tmp/ && git fetch origin previews || true
+          mkdir -p /tmp/clips && cp build/zerogpu_test/*.mp4 build/zerogpu_test/*.json /tmp/clips/ 2>/dev/null || true && git fetch origin previews || true
           git switch previews 2>/dev/null || git switch --orphan previews
-          mkdir -p zerogpu && cp /tmp/*.mp4 zerogpu/ && git add zerogpu && git commit -m "zerogpu test clip" && git push origin previews
+          mkdir -p zerogpu && cp /tmp/clips/* zerogpu/ && git add zerogpu && git commit -m "zerogpu test clip" && git push origin previews

@@ -1,0 +1,63 @@
+[
+ {
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "shot": "b001_0",
+  "error": "Cloudflare Workers AI daily free allocation used"
+ },
+ {
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "shot": "b002_0",
+  "error": "Cloudflare Workers AI daily free allocation used"
+ },
+ {
+  "model": "@cf/black-forest-labs/flux-2-klein-9b",
+  "shot": "b002_0",
+  "error": "Cloudflare Workers AI daily free allocation used"
+ },
+ {
+  "model": "@cf/leonardo/phoenix-1.0",
+  "shot": "b002_0",
+  "error": "Cloudflare Workers AI daily free allocation used"
+ },
+ {
+  "model": "@cf/leonardo/lucid-origin",
+  "shot": "b002_0",
+  "error": "Cloudflare Workers AI daily free allocation used"
+ },
+ {
+  "model": "models/gemini-2.5-flash-image",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ },
+ {
+  "model": "models/gemini-3-pro-image-preview",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ },
+ {
+  "model": "models/gemini-3-pro-image",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ },
+ {
+  "model": "models/gemini-3.1-flash-image-preview",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ },
+ {
+  "model": "models/gemini-3.1-flash-image",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ },
+ {
+  "model": "models/gemini-3.1-flash-lite-image",
+  "shot": "b002_0",
+  "http": 429,
+  "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+ }
+]

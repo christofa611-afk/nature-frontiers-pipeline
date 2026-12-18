@@ -268,6 +268,9 @@ def test_zerogpu_fills_only_passing_clips(tmp_path, monkeypatch):
     monkeypatch.setattr(qc_cpu, "score_images", lambda imgs, s: {"pass": True, "photoreal": .9, "subject": .9})
     monkeypatch.setattr(qc_cpu, "score_video",
                         lambda p, s: {"pass": "good" in s["prompt"], "photoreal": .9, "subject": .9})
+    from pipeline import vision
+    monkeypatch.setattr(qc_cpu, "video_frames", lambda p: [])
+    monkeypatch.setattr(vision, "review", lambda imgs, s: {"pass": True})
     shots = [{"id": "a", "kind": "video", "prompt": "good lion", "negative": "", "dur": 4, "species": []},
              {"id": "b", "kind": "video", "prompt": "bad lion", "negative": "", "dur": 4, "species": []}]
     assert zerogpu.generate(shots, tmp_path) == 1
@@ -321,3 +324,18 @@ def test_owner_production_method():
     t2v = {"id": "a", "beat": "b1", "file": "a.mp4", "model": "Wan2.1-T2V-1.3B"}
     i2v = {"id": "b", "beat": "b1", "file": "b.mp4", "model": "Wan2.2-I2V-A14B (ZeroGPU) + FLUX.1-schnell frame"}
     assert quality.check_image_to_video([i2v]) == [] and quality.check_image_to_video([t2v])
+
+
+def test_vision_review_fails_closed(monkeypatch):
+    from pipeline import vision
+    monkeypatch.setattr(vision.config, "dry_run", lambda: False)
+
+    def down(*a):
+        raise RuntimeError("down")
+    monkeypatch.setattr(vision, "_gemini", down)
+    monkeypatch.setattr(vision, "_cloudflare", down)
+    assert vision.review([], {"prompt": "lion", "species": ["lion"]})["pass"] is False
+    monkeypatch.setattr(vision, "_gemini", lambda p, i: {"realism": 95, "anatomy_ok": False, "matches_scene": True})
+    assert vision.review([], {"prompt": "lion"})["pass"] is False
+    monkeypatch.setattr(vision, "_gemini", lambda p, i: {"realism": 95, "anatomy_ok": True, "matches_scene": True})
+    assert vision.review([], {"prompt": "lion"})["pass"] is True

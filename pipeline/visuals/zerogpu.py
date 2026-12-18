@@ -21,7 +21,6 @@ import requests
 
 from .. import config
 
-CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"   # Apache-2.0
 DEFAULT_SPACES = ["zerogpu-aoti/wan2-2-fp8da-aoti-faster"]   # Wan 2.2 I2V A14B (Apache-2.0 weights)
 
 
@@ -40,9 +39,38 @@ def available() -> bool:
     return bool(cf and os.environ.get("HF_TOKEN")) and "zerogpu" in config.channel()["providers"].get("extra_video", [])
 
 
-def still(prompt: str, seed: int, dest: Path) -> Path:
-    """1024x1024 FLUX still, centre-cropped to 16:9 (1024x576) so the I2V Space renders landscape 832x480."""
+STILL_MODELS = {   # Cloudflare-hosted, chosen by a side-by-side photorealism bake-off (Dec 18 2026)
+    "klein": "@cf/black-forest-labs/flux-2-klein-4b",   # ~90 neurons/frame: ~100 free frames a day (workhorse)
+    "phoenix": "@cf/leonardo/phoenix-1.0",              # ~1,700 neurons: hero shots and thumbnails only
+    "schnell": "@cf/black-forest-labs/flux-1-schnell",  # fallback
+}
+
+
+def _cf_run(model: str, body: dict) -> bytes:
+    url = (f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID'].strip()}"
+           f"/ai/run/{model}")
+    h = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}"}
+    r = requests.post(url, timeout=180, headers=h, json=body)
+    if r.status_code >= 400 and r.status_code != 429:   # some models only take multipart form data
+        r = requests.post(url, timeout=180, headers=h, files={k: (None, str(v)) for k, v in body.items()})
+    if r.status_code == 429 or ("neurons" in r.text.lower() and r.status_code >= 400):
+        raise QuotaExhausted("Cloudflare Workers AI daily free allocation used")
+    if r.headers.get("content-type", "").startswith("image/"):
+        return r.content
+    if r.status_code >= 400:
+        try:
+            errs = [(e.get("code"), e.get("message")) for e in r.json().get("errors", [])]
+        except ValueError:
+            errs = r.text[:200]
+        print(f"  Cloudflare said {r.status_code}: {errs}", flush=True)
+    r.raise_for_status()
+    return base64.b64decode(r.json()["result"]["image"])
+
+
+def still(prompt: str, seed: int, dest: Path, tier: str = "klein") -> Path:
+    """Photoreal 16:9 first frame (1024x576). Never footage on its own: it is the start of an image-to-video clip."""
     from PIL import Image
+    tagged = f"{prompt[:1900]} [v{seed % 100000}]"
     if os.environ.get("NF_WORKER_URL"):
         r = requests.post(os.environ["NF_WORKER_URL"].rstrip("/") + "/still", timeout=120,
                           headers={"Authorization": f"Bearer {os.environ['NF_WORKER_KEY']}"},
@@ -50,26 +78,29 @@ def still(prompt: str, seed: int, dest: Path) -> Path:
         r.raise_for_status()
         raw = r.content
     else:
-        url = (f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
-               f"/ai/run/{CF_MODEL}")
-        r = requests.post(url, timeout=120, headers={"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"},
-                          json={"prompt": f"{prompt[:1900]} [v{seed % 100000}]", "steps": 8})
-        if r.status_code == 429 or "neurons" in r.text.lower() and r.status_code >= 400:
-            raise QuotaExhausted("Cloudflare Workers AI daily free allocation used")
-        if r.status_code >= 400:
+        raw = None
+        for name in ([tier] if tier in STILL_MODELS else []) + ["klein", "schnell"]:
+            model = STILL_MODELS[name]
+            body = {"prompt": tagged, "steps": 8} if name == "schnell" else \
+                {"prompt": tagged, "width": 1024, "height": 576, "steps": 25 if name == "phoenix" else 8}
             try:
-                errs = [(e.get("code"), e.get("message")) for e in r.json().get("errors", [])]
-            except ValueError:
-                errs = r.text[:200]
-            print(f"  Cloudflare said {r.status_code}: {errs}", flush=True)
-        r.raise_for_status()
-        raw = base64.b64decode(r.json()["result"]["image"])
+                raw = _cf_run(model, body)
+                break
+            except QuotaExhausted:
+                if name == "schnell":
+                    raise
+            except requests.HTTPError:
+                continue
+        if raw is None:
+            raise QuotaExhausted("no Cloudflare image model answered")
     tmp = dest.with_suffix(".raw")
     tmp.write_bytes(raw)
     im = Image.open(tmp).convert("RGB")
     w, h = im.size
-    ch = int(w * 9 / 16)
-    im.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch)).save(dest, quality=95)
+    if abs(w / h - 16 / 9) > 0.02:
+        ch = int(w * 9 / 16)
+        im = im.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
+    im.save(dest, quality=95)
     tmp.unlink()
     return dest
 
@@ -94,7 +125,7 @@ def generate(shots: list[dict], outdir: Path, max_clips: int | None = None) -> i
     """Fills shot['file'] for as many pending video shots as today's free quota allows. Returns clips made."""
     from gradio_client import Client
 
-    from .. import qc_cpu
+    from .. import qc_cpu, vision
     spaces = config.channel()["providers"].get("zerogpu_spaces") or DEFAULT_SPACES
     client = None
     for sp in spaces:
@@ -121,7 +152,11 @@ def generate(shots: list[dict], outdir: Path, max_clips: int | None = None) -> i
                 seed = random.randint(1, 2**31 - 1)
                 still(s["prompt"], seed, frame)
                 from PIL import Image
-                sq = qc_cpu.score_images([Image.open(frame).convert("RGB")], s)
+                img = Image.open(frame).convert("RGB")
+                sq = qc_cpu.score_images([img], s)
+                if sq["pass"]:
+                    vr = vision.review([img], s)
+                    sq = {**sq, "vision": vr, "pass": vr["pass"]}
                 if sq["pass"]:
                     break
             if not sq["pass"]:
@@ -132,6 +167,9 @@ def generate(shots: list[dict], outdir: Path, max_clips: int | None = None) -> i
             dest = outdir / f"{s['id']}.mp4"
             shutil.copy(vid, dest)
             qc = qc_cpu.score_video(dest, s)
+            if qc["pass"]:
+                vr = vision.review(qc_cpu.video_frames(dest), s)
+                qc = {**qc, "vision": vr, "pass": vr["pass"]}
             if not qc["pass"]:
                 print(f"  {s['id']}: clip failed photoreal/subject check {qc}; left for the GPU worker", flush=True)
                 dest.unlink()

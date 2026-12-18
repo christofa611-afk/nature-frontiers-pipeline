@@ -20,7 +20,8 @@ from pathlib import Path
 from .. import config
 
 LOOK = ("photorealistic wildlife documentary footage, telephoto lens, natural light, shallow depth "
-        "of field, realistic animal anatomy and fur/scale texture, natural real-time speed of movement, "
+        "of field, realistic animal anatomy and fur/scale texture, natural muted colours, soft natural light, "
+        "natural real-time speed of movement, "
         "no text, no watermark, no blood, no injury")
 # Photoreal only (owner rule Dec 17 2026): every stylized look is negated.
 NEGATIVE = ("blood, gore, wound, injury, dead animal, cartoon, anime, manga, illustration, drawing, sketch, "
@@ -157,7 +158,8 @@ def source_all(script: dict, shots: list[dict], outdir: Path, max_video: int | N
         for s in pending:
             if s.get("beat") == "thumb" and not s.get("file"):
                 try:
-                    s["file"] = str(zerogpu.still(s["prompt"], 7 + len(s["id"]), outdir / f"{s['id']}.jpg"))
+                    s["file"] = str(zerogpu.still(s["prompt"], 7 + len(s["id"]), outdir / f"{s['id']}.jpg",
+                                                tier="phoenix"))
                     s["model"] = "FLUX.1-schnell (Cloudflare Workers AI)"
                     licenses.append({"file": Path(s["file"]).name, "source": f"AI ({s['model']})",
                                      "license": "generated", "prompt": s["prompt"][:300]})

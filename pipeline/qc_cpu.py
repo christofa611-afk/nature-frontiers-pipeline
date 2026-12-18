@@ -44,6 +44,11 @@ def score_images(images, shot: dict) -> dict:
 
 def score_video(path, shot: dict) -> dict:
     """Scores 3 frames (1/6, 1/2, 5/6 of the clip)."""
+    return score_images(video_frames(path), shot)
+
+
+def video_frames(path) -> list:
+    """3 frames (1/6, 1/2, 5/6 of the clip) as PIL images."""
     import subprocess
     import tempfile
     from pathlib import Path
@@ -57,5 +62,5 @@ def score_video(path, shot: dict) -> dict:
             out = Path(td) / f"f{i}.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{dur * frac:.2f}", "-i", str(path),
                             "-frames:v", "1", str(out)], check=True)
-            imgs.append(Image.open(out).convert("RGB"))
-    return score_images(imgs, shot)
+            imgs.append(Image.open(out).convert("RGB").copy())
+    return imgs

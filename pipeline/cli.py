@@ -188,7 +188,7 @@ def produce(args) -> int:
             break
         for i in weak:
             zerogpu.still(thumb_shots[i]["prompt"] + f". {thumb_scores[i].get('fix', '')}", 1000 * (rnd + 1) + i,
-                          Path(thumb_shots[i]["file"]))
+                          Path(thumb_shots[i]["file"]), tier="phoenix")
         thumbs = thumbnails.make_variants(script, [Path(s["file"]) for s in thumb_shots], ep.sub("thumbs"))
         thumb_scores = [scoring.score_thumbnail(p, meta["title"]) for p in thumbs]
     meta["quality_scores"] = {
